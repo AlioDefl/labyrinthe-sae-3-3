@@ -15,8 +15,8 @@ Le labyrinthe est représenté sous forme de **grille**, où chaque cellule peut
 - Alex MARESCAUX  
 - Aliocha DEFLOU  
 - Emile CAMARD  
-- Mattiheu CALESSE  
-- Enzo DEWAMME  
+- Matthieu CALESSE  
+- Enzo DEWAME  
 </span>  
 
 ---
@@ -51,8 +51,8 @@ Le labyrinthe est représenté sous forme de **grille**, où chaque cellule peut
 |-------------------------------|-----------------------------|
 | <span style="background-color:#f5f5f5; padding:2px 6px; border-radius:4px;">Création du dépôt Git</span> | Alex MARESCAUX              | 
 | <span style="background-color:#f5f5f5; padding:2px 6px; border-radius:4px;">Prototype Figma</span>       | Aliocha DEFLOU              |
-| <span style="background-color:#f5f5f5; padding:2px 6px; border-radius:4px;">Fiche descriptive</span>     | Emile CAMARD, Enzo DEWAMME  |
-| <span style="background-color:#f5f5f5; padding:2px 6px; border-radius:4px;">Diagramme de classe</span>   | Mattiheu CALESSE, Alex MARESCAUX |
+| <span style="background-color:#f5f5f5; padding:2px 6px; border-radius:4px;">Fiche descriptive</span>     | Emile CAMARD, Enzo DEWAME  |
+| <span style="background-color:#f5f5f5; padding:2px 6px; border-radius:4px;">Diagramme de classe</span>   | Matthieu CALESSE, Alex MARESCAUX |
 | <span style="background-color:#f5f5f5; padding:2px 6px; border-radius:4px;">Diagramme de CU</span>       | Matthieu CALESSE            |
 
 
