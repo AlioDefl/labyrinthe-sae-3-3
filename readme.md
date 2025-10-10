@@ -68,3 +68,28 @@ Le labyrinthe est représenté sous forme de **grille**, où chaque cellule peut
 - **`Cellule`** : représente chaque case du labyrinthe (mur, entrée, sortie).  
 - **`Joueur`** : stocke les informations permanentes comme le score et les défis réussis.  
 - Cette organisation rend le projet **clair, modulable et facile à faire évoluer**.
+
+
+### Semaine du 10 octore
+<span style="background-color:#eef2f7; padding:6px 10px; border-radius:6px; display:block;">  
+- Re-Structuration du git
+- pom.xml changé
+- avancé sur l'uml 
+- finalisation de la maquette figma
+- finalisation du rendu Analyse
+- test de logique pour générer et affiché un labyrinthe
+</span>  
+
+---
+
+### Tâches attribuées
+
+| Tâche                                                                                                                | Membre du groupe                 |
+|----------------------------------------------------------------------------------------------------------------------|----------------------------------|
+| <span style="background-color:#f5f5f5; padding:2px 6px; border-radius:4px;">Restructuration du git et pom.xml</span> | Alex MARESCAUX                   | 
+| <span style="background-color:#f5f5f5; padding:2px 6px; border-radius:4px;">Prototype Figma Finalisé</span>          | Aliocha DEFLOU                   |
+| <span style="background-color:#f5f5f5; padding:2px 6px; border-radius:4px;">Rendu Analyse</span>                     | Enzo DEWAME                      |
+| <span style="background-color:#f5f5f5; padding:2px 6px; border-radius:4px;">Diagramme de classe</span>               | Matthieu CALESSE, Alex MARESCAUX |
+| <span style="background-color:#f5f5f5; padding:2px 6px; border-radius:4px;">Test de logique code</span>              | Emile CAMARD                     |
+
+
