@@ -1,0 +1,44 @@
+package controleur;
+
+public class Joueur {
+    
+    public String nom;
+    public int score;
+    public int etapeMax;
+    
+    
+    public Joueur(String nom, int score, int etapeMax) {
+        this.nom = nom;
+        this.score = score;
+        this.etapeMax = etapeMax;
+    }
+
+    public String getNom() {
+        return nom;
+    }
+
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
+
+    public int getScore() {
+        return score;
+    }
+
+    public int getEtapeMax() {
+        return etapeMax;
+    }
+
+    public void setEtapeMax(int etapeMax) {
+        this.etapeMax = etapeMax;
+    }
+
+    public void ajouterScore(int point) {
+        this.score += point;
+    }
+    
+    // TODO 
+    //public void ValiderDefi(Defi d) {
+        
+    //}
+}
