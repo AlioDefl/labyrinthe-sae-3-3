@@ -16,7 +16,7 @@ public class UseLaby {
         Labyrinthe labFalse = new Labyrinthe(labF, 5, 5);
         Labyrinthe labTrue = new Labyrinthe(labT, 5, 5);
 
-        System.out.println(labFalse.afficheLaby());
-        System.out.println(labTrue.afficheLaby());
+        System.out.println(labFalse.afficheLaby(5,5));
+        System.out.println(labTrue.afficheLaby(5,5));
     }
 }

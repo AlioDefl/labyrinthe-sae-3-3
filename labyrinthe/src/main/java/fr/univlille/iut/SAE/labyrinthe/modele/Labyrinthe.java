@@ -106,7 +106,7 @@ public class Labyrinthe{
                 case 'Q': newY--; break;
                 case 'D': newY++; break;
                 default:
-                    System.out.println("❌ Touche invalide !");
+                    System.out.println("Touche invalide !");
                     continue;
             }
 
@@ -115,7 +115,7 @@ public class Labyrinthe{
                 playerX = newX;
                 playerY = newY;
             } else {
-                System.out.println("⛔ Mur ou sortie du labyrinthe !");
+                System.out.println(" Mur ou sortie du labyrinthe !");
             }
         }
         sc.close();
