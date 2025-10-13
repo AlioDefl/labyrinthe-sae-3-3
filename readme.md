@@ -92,4 +92,27 @@ Le labyrinthe est représenté sous forme de **grille**, où chaque cellule peut
 | <span style="background-color:#f5f5f5; padding:2px 6px; border-radius:4px;">Diagramme de classe</span>               | Matthieu CALESSE, Alex MARESCAUX |
 | <span style="background-color:#f5f5f5; padding:2px 6px; border-radius:4px;">Test de logique code</span>              | Emile CAMARD                     |
 
+### Semaine du 13 octore
+<span style="background-color:#eef2f7; padding:6px 10px; border-radius:6px; display:block;">  
+- Correction arboresence du projet
+- pom.xml changé et deplacer a la racine
+- création des classes principales de l'uml
+- creation du fichier csv pour le mode progression
+</span>  
 
+---
+
+### Tâches attribuées
+
+| Tâche                                                                                                              | Membre du groupe                          |
+|--------------------------------------------------------------------------------------------------------------------|-------------------------------------------|
+| <span style="background-color:#f5f5f5; padding:2px 6px; border-radius:4px;">Creation classe</span>                 | Alex MARESCAUX, Emile CAMARD, Enzo DEWAME | 
+| <span style="background-color:#f5f5f5; padding:2px 6px; border-radius:4px;">pom xml + organisation dossier</span>  | Alex MARESCAUX, Matthieu Calesse          |
+| <span style="background-color:#f5f5f5; padding:2px 6px; border-radius:4px;">Csv mode progression</span>            | Alex MARESCAUX                            |
+| <span style="background-color:#f5f5f5; padding:2px 6px; border-radius:4px;">Creation de la premier vue test</span> | Matthieu Calesse                          |
+
+
+
+### Sur quoi avons nous bloqué
+
+Nous avons un peu de mal à organiser nos branches mais avec de la communication, cela rend le projet plus facile à gérer et rend tout cela plus propre
