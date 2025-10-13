@@ -1,4 +1,7 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
+import java.util.List;
+import java.util.ArrayList;
+
 
 public class ModeProgression extends ModeDeJeu {
         private List<Etape> etapes;
@@ -9,7 +12,9 @@ public class ModeProgression extends ModeDeJeu {
             this.labyrintheActuel = null;
         }
 
-        public voic chargerEtape(int numero){
+        public void chargerEtape(int numero){
             //TODO
         }
+
+
 }

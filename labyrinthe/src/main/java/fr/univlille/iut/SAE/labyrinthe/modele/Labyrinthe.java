@@ -3,32 +3,36 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class Labyrinthe{
-    private boolean[][] laby;
-    private int length;
-    private int width;
-    private boolean canSeeAll;
+    private boolean[][] grille;
+    private int largeur;
+    private int hauteur;
+    private double pourcentageMur;
+    private Coordonnee entree;
+    private Coordonnee sortie;
+    private Coordonnee positionJoueur;
     Random rand = new Random();
 
 
-    public Labyrinthe(double PourcentageMur, int length, int width){
-        this.laby = genererLaby(PourcentageMur, length, width);
-        this.length=length;
-        this.width=width;
-        this.canSeeAll=true;
+    public Labyrinthe(int largeur, int hauteur, double pourcentageMur){
+        this.largeur = largeur;
+        this.hauteur = hauteur;
+        this.pourcentageMur = pourcentageMur;
+        this.entree = new Coordonne(0,0);
+        this.sortie = null;
+        this.positionJoueur = new Coordonne(0,0);
     }
 
-    public Labyrinthe(boolean[][]laby,int length, int width){
+    public Labyrinthe(boolean[][]laby, int largeur, int hauteur){
         this.laby = laby;
-        this.length=length;
-        this.width=width;
-        this.canSeeAll=true;
+        this.largeur=largeur;
+        this.hauteur=hauteur;
     }
 
-    public String afficheLaby(int playerX, int playerY){
+    public String afficheLaby(){
         String lab="";
-        for (int i = 0;i<this.length;i++){
-            for (int j = 0; j<this.width;j++){
-                if (i == playerX && j == playerY){
+        for (int i = 0;i<this.largeur;i++){
+            for (int j = 0; j<this.hauteur;j++){
+                if (i == positionJoueur.getX() && j == positionJoueur.getY()){
                     lab=lab+("P");
                 }
                 else if(this.laby[i][j]==true){
@@ -43,25 +47,25 @@ public class Labyrinthe{
         return lab;
     }
 
-    public boolean[][] genererLaby(double pourcentageMur, int length, int width) {
-        boolean[][] lab = new boolean[length][width];
+    public boolean[][] genererLaby(double pourcentageMur, int largeur, int hauteur) {
+        boolean[][] lab = new boolean[largeur][hauteur];
         Random rand = new Random();
 
         int l = 0;
         int w = 0;
         lab[l][w] = true;
 
-        while (l != length - 1 || w != width - 1) {
+        while (l != largeur - 1 || w != hauteur - 1) {
             int direction = rand.nextInt(2);
-            if (direction == 0 && l < length - 1) {
+            if (direction == 0 && l < largeur - 1) {
                 l++;
-            } else if (direction == 1 && w < width - 1) {
+            } else if (direction == 1 && w < hauteur - 1) {
                 w++;
             }
             lab[l][w] = true;
         }
-        for (int i = 0; i < length; i++) {
-            for (int j = 0; j < width; j++) {
+        for (int i = 0; i < largeur; i++) {
+            for (int j = 0; j < hauteur; j++) {
                 if (!lab[i][j]) {
                     double randomValue = rand.nextDouble();
                     lab[i][j] = randomValue > pourcentageMur;
@@ -72,91 +76,52 @@ public class Labyrinthe{
         return lab;
     }
 
-    public void jouerLaby() {
-        Scanner sc = new Scanner(System.in);
-        int playerX = 0;
-        int playerY = 0;
 
-        while (true) {
-
-            // Afficher le labyrinthe avec le joueur
-            System.out.println(afficheLaby(playerX, playerY));
-
-            // Vérifier si le joueur est arrivé
-            if (playerX == length - 1 && playerY == width - 1) {
-                System.out.println("🎉 Bravo ! Tu as terminé le labyrinthe !");
-                break;
-            }
-
-            // Lecture de la commande
-            System.out.print("Déplace-toi (ZQSD, X pour quitter) : ");
-            char input = sc.next().toUpperCase().charAt(0);
-
-            if (input == 'X') {
-                System.out.println("Fin du jeu !");
-                break;
-            }
-
-            // Calcul du prochain mouvement
-            int newX = playerX;
-            int newY = playerY;
-            switch (input) {
-                case 'Z': newX--; break;
-                case 'S': newX++; break;
-                case 'Q': newY--; break;
-                case 'D': newY++; break;
-                default:
-                    System.out.println("Touche invalide !");
-                    continue;
-            }
-
-            // Vérifie si le mouvement est valide
-            if (newX >= 0 && newX < length && newY >= 0 && newY < width && laby[newX][newY]) {
-                playerX = newX;
-                playerY = newY;
-            } else {
-                System.out.println(" Mur ou sortie du labyrinthe !");
-            }
-        }
-        sc.close();
+    public int getLargeur() {
+        return largeur;
     }
 
-
-
-
-
-
-
-    public boolean[][] getLaby() {
-        return laby;
+    public void setLargeur(int largeur) {
+        this.largeur = largeur;
     }
 
-    public void setLaby(boolean[][] laby) {
-        this.laby = laby;
+    public int getHauteur() {
+        return hauteur;
     }
 
-    public int getLength() {
-        return length;
+    public void setHauteur(int hauteur) {
+        this.hauteur = hauteur;
     }
 
-    public void setLength(int length) {
-        this.length = length;
+    public double getPourcentageMur() {
+        return pourcentageMur;
     }
 
-    public int getWidth() {
-        return width;
+    public void setPourcentageMur(double pourcentageMur) {
+        this.pourcentageMur = pourcentageMur;
     }
 
-    public void setWidth(int width) {
-        this.width = width;
+    public Coordonnee getEntree() {
+        return entree;
     }
 
-    public boolean isCanSeeAll() {
-        return canSeeAll;
+    public void setEntree(Coordonnee entree) {
+        this.entree = entree;
     }
 
-    public void setCanSeeAll(boolean canSeeAll) {
-        this.canSeeAll = canSeeAll;
+    public Coordonnee getSortie() {
+        return sortie;
     }
 
+    public void setSortie(Coordonnee sortie) {
+        this.sortie = sortie;
+    }
+
+    public Coordonnee getPositionJoueur() {
+        return positionJoueur;
+    }
+
+    public void setPositionJoueur(Coordonnee positionJoueur) {
+        this.positionJoueur = positionJoueur;
+    }
 }

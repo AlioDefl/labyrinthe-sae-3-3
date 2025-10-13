@@ -1,4 +1,4 @@
-package fr.univlille.iut.SAE.labyrinthe.controleur;
+package fr.univlille.iut.SAE.labyrinthe.modele;
 
 public enum Difficulte {
     FACILE,

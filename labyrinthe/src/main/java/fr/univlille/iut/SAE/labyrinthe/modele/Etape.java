@@ -1,4 +1,8 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
+import java.util.List;
+import java.util.ArrayList;
+
+
 
 public class Etape {
     private int numero;
