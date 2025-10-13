@@ -1,6 +1,5 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 import java.util.Random;
-import java.util.Scanner;
 
 public class Labyrinthe{
     private boolean[][] grille;
@@ -17,34 +16,34 @@ public class Labyrinthe{
         this.largeur = largeur;
         this.hauteur = hauteur;
         this.pourcentageMur = pourcentageMur;
-        this.entree = new Coordonne(0,0);
+        this.entree = new Coordonnee(0,0);
         this.sortie = null;
-        this.positionJoueur = new Coordonne(0,0);
+        this.positionJoueur = new Coordonnee(0,0);
     }
 
     public Labyrinthe(boolean[][]laby, int largeur, int hauteur){
-        this.laby = laby;
+        this.grille = laby;
         this.largeur=largeur;
         this.hauteur=hauteur;
     }
 
     public String afficheLaby(){
-        String lab="";
+        StringBuilder lab= new StringBuilder();
         for (int i = 0;i<this.largeur;i++){
             for (int j = 0; j<this.hauteur;j++){
                 if (i == positionJoueur.getX() && j == positionJoueur.getY()){
-                    lab=lab+("P");
+                    lab.append("P");
                 }
-                else if(this.laby[i][j]==true){
-                    lab=lab+"□";
+                else if(this.grille[i][j]){
+                    lab.append("□");
                 }else{
-                    lab=lab+"■";
+                    lab.append("■");
 
                 }
             }
-            lab=lab+"\n";
+            lab.append("\n");
         }
-        return lab;
+        return lab.toString();
     }
 
     public boolean[][] genererLaby(double pourcentageMur, int largeur, int hauteur) {

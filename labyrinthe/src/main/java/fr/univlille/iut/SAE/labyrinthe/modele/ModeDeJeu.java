@@ -1,13 +1,12 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 
-
-public abstract class ModeDeJeu {
-
+abstract public class ModeDeJeu {
 
 
     //TODO
-    protected labyrinthe lancerLabyrinthe() {
+    protected Labyrinthe lancerLabyrinthe() {
         //TODO
+        return null;
     }
 
 

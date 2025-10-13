@@ -36,8 +36,7 @@ public class Joueur {
     public void ajouterScore(int point) {
         this.score += point;
     }
-    
-    // TODO 
+
     //public void ValiderDefi(Defi d) {
         
     //}
