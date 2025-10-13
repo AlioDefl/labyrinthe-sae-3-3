@@ -1,10 +1,1 @@
-fr\univlille\iut\SAE\labyrinthe\modele\Joueur.class
-fr\univlille\iut\SAE\labyrinthe\modele\Jeu.class
-fr\univlille\iut\SAE\labyrinthe\modele\Difficulte.class
-fr\univlille\iut\SAE\labyrinthe\modele\ModeDeJeu.class
-fr\univlille\iut\SAE\labyrinthe\modele\Defi.class
-fr\univlille\iut\SAE\labyrinthe\modele\Coordonnee.class
-fr\univlille\iut\SAE\labyrinthe\modele\ModeLibre.class
-fr\univlille\iut\SAE\labyrinthe\modele\Partie.class
-fr\univlille\iut\SAE\labyrinthe\modele\Etape.class
-fr\univlille\iut\SAE\labyrinthe\modele\ModeProgression.class
+fr/univlille/iut/SAE/labyrinthe/vue/VueJeu.class

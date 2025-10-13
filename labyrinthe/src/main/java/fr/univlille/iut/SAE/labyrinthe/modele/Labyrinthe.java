@@ -1,5 +1,6 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 import java.util.Random;
+import java.util.Scanner;
 
 public class Labyrinthe{
     private boolean[][] grille;
@@ -19,6 +20,7 @@ public class Labyrinthe{
         this.entree = new Coordonnee(0,0);
         this.sortie = null;
         this.positionJoueur = new Coordonnee(0,0);
+        this.grille = new boolean[largeur][hauteur];
     }
 
     public Labyrinthe(boolean[][]laby, int largeur, int hauteur){
@@ -27,54 +29,75 @@ public class Labyrinthe{
         this.hauteur=hauteur;
     }
 
+
     public String afficheLaby(){
-        StringBuilder lab= new StringBuilder();
+        String lab="";
         for (int i = 0;i<this.largeur;i++){
             for (int j = 0; j<this.hauteur;j++){
                 if (i == positionJoueur.getX() && j == positionJoueur.getY()){
-                    lab.append("P");
+                    lab=lab+("P");
                 }
-                else if(this.grille[i][j]){
-                    lab.append("□");
+                else if(this.grille[i][j]==true){
+                    lab=lab+"□";
                 }else{
-                    lab.append("■");
+                    lab=lab+"■";
 
                 }
             }
-            lab.append("\n");
+            lab=lab+"\n";
         }
-        return lab.toString();
-    }
-
-    public boolean[][] genererLaby(double pourcentageMur, int largeur, int hauteur) {
-        boolean[][] lab = new boolean[largeur][hauteur];
-        Random rand = new Random();
-
-        int l = 0;
-        int w = 0;
-        lab[l][w] = true;
-
-        while (l != largeur - 1 || w != hauteur - 1) {
-            int direction = rand.nextInt(2);
-            if (direction == 0 && l < largeur - 1) {
-                l++;
-            } else if (direction == 1 && w < hauteur - 1) {
-                w++;
-            }
-            lab[l][w] = true;
-        }
-        for (int i = 0; i < largeur; i++) {
-            for (int j = 0; j < hauteur; j++) {
-                if (!lab[i][j]) {
-                    double randomValue = rand.nextDouble();
-                    lab[i][j] = randomValue > pourcentageMur;
-                }
-            }
-        }
-
         return lab;
     }
 
+    public void genererLaby(int pourcentageMurs, int largeur, int hauteur) {
+        this.largeur = largeur;
+        this.hauteur = hauteur;
+        this.grille = new boolean[largeur][hauteur];
+
+        int nbCases = largeur * hauteur;
+        int nbMurs = nbCases * pourcentageMurs / 100;
+
+        // Remplir toute la grille en chemin (false)
+        for (int i = 0; i < largeur; i++) {
+            for (int j = 0; j < hauteur; j++) {
+                grille[i][j] = false;
+            }
+        }
+
+        // Placer les murs aléatoirement
+        Random rand = new Random();
+        int mursPlaces = 0;
+        while (mursPlaces < nbMurs) {
+            int x = rand.nextInt(largeur);
+            int y = rand.nextInt(hauteur);
+
+            // On évite de bloquer complètement le départ (0,0) et l’arrivée (largeur-1, hauteur-1)
+            if ((x == 0 && y == 0) || (x == largeur - 1 && y == hauteur - 1)) {
+                continue;
+            }
+
+            if (!grille[x][y]) {
+                grille[x][y] = true;
+                mursPlaces++;
+            }
+        }
+
+        // Sécurité minimale : on s’assure que départ et arrivée sont vides
+        grille[0][0] = false;
+        grille[largeur - 1][hauteur - 1] = false;
+    }
+
+
+    //Getter et Setter
+
+
+    public boolean[][] getGrille() {
+        return grille;
+    }
+
+    public void setGrille(boolean[][] grille) {
+        this.grille = grille;
+    }
 
     public int getLargeur() {
         return largeur;

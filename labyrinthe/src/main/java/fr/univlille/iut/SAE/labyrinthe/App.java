@@ -1,12 +1,12 @@
 package fr.univlille.iut.SAE.labyrinthe;
 
+import fr.univlille.iut.SAE.labyrinthe.vue.VueJeu;
 import javafx.application.Application;
 import javafx.stage.Stage;
-import fr.univlille.iut.SAE.labyrinthe.vue.Menu;
 
 public class App extends Application{
     @Override
     public void start(Stage stage){
-        Menu menu = new Menu();
+        VueJeu menu = new VueJeu();
     }
 }

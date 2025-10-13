@@ -13,6 +13,10 @@ public class Joueur {
         this.etapeMax = etapeMax;
     }
 
+    public Joueur(String nom) {
+        this(nom, 0, 0);
+    }
+
     public String getNom() {
         return nom;
     }
