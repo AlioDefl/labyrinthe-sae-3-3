@@ -1,6 +1,6 @@
-package controleur;
+package fr.univlille.iut.SAE.labyrinthe.controleur;
 
-import modele.Labyrinthe;
+import fr.univlille.iut.SAE.labyrinthe.modele.Labyrinthe;
 
 public class Defi {
     public Difficulte difficulte;

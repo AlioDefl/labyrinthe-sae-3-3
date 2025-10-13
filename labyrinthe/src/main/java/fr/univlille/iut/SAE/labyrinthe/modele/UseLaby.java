@@ -1,4 +1,4 @@
-package main.java;
+package fr.univlille.iut.SAE.labyrinthe.modele;
 
 public class UseLaby {
 

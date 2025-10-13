@@ -1,4 +1,4 @@
-package main.java;
+package fr.univlille.iut.SAE.labyrinthe.modele;
 import java.util.Random;
 
 public class Labyrinthe{
