@@ -9,6 +9,6 @@ import javafx.stage.Stage;
 public class App extends Application{
     @Override
     public void start(Stage stage){
-        Menu menu = new Menu();
+        VueModeLibre menu = new VueModeLibre();
     }
 }

@@ -29,9 +29,9 @@ public interface Labyrinthe {
 
     public void setHauteur(int hauteur);
 
-    public double getPourcentageMur();
+    public int getPourcentageMur();
 
-    public void setPourcentageMur(double pourcentageMur);
+    public void setPourcentageMur(int pourcentageMur);
 
     public Coordonnee getEntree();
     public void setEntree(Coordonnee entree);

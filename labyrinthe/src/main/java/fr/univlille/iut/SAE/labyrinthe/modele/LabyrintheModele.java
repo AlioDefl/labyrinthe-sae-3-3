@@ -10,7 +10,7 @@ public class LabyrintheModele implements Labyrinthe {
     private boolean[][] grille;
     private int largeur;
     private int hauteur;
-    private double pourcentageMur;
+    private int pourcentageMur;
     private Coordonnee entree;
     private Coordonnee sortie;
     private Coordonnee positionJoueur;
@@ -19,7 +19,7 @@ public class LabyrintheModele implements Labyrinthe {
 
 
 
-    public LabyrintheModele(int largeur, int hauteur, double pourcentageMur){
+    public LabyrintheModele(int largeur, int hauteur, int pourcentageMur){
         this.largeur = largeur;
         this.hauteur = hauteur;
         this.pourcentageMur = pourcentageMur;
@@ -157,11 +157,12 @@ public class LabyrintheModele implements Labyrinthe {
         this.hauteur = hauteur;
     }
 
-    public double getPourcentageMur() {
+    public int getPourcentageMur() {
         return pourcentageMur;
     }
 
-    public void setPourcentageMur(double pourcentageMur) {
+
+    public void setPourcentageMur(int pourcentageMur) {
         this.pourcentageMur = pourcentageMur;
     }
 

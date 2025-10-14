@@ -42,7 +42,7 @@ public class VueLab extends Stage implements JeuObservateur {
         VBox laby = new VBox();
         laby.setSpacing(10);
 
-        labyrinthe.genererLaby(50, 10, 10);
+        labyrinthe.genererLaby(labyrinthe.getPourcentageMur(), labyrinthe.getLargeur(), labyrinthe.getHauteur());
         initialiserGrille();
 
 

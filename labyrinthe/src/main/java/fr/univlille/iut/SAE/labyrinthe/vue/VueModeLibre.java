@@ -76,6 +76,6 @@ public class VueModeLibre extends Stage {
     public void lancerModeLibre(int largeur, int hauteur, double pourcentage) {
         ModeLibre modelibre = new ModeLibre(largeur, hauteur, pourcentage);
         this.close();
-        VueLab vue = new VueLab(new LabyrintheModele(largeur, hauteur, pourcentage));
+        VueLab vue = new VueLab(new LabyrintheModele(largeur, hauteur, (int) pourcentage));
     }
 }
