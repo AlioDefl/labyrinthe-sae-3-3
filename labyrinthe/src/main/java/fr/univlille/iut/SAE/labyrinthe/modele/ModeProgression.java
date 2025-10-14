@@ -5,7 +5,7 @@ import java.util.ArrayList;
 
 public class ModeProgression extends ModeDeJeu {
         private List<Etape> etapes;
-        private Labyrinthe labyrintheActuel;
+        private LabyrintheModele labyrintheActuel;
 
         public ModeProgression() {
             this.etapes = new ArrayList<>();

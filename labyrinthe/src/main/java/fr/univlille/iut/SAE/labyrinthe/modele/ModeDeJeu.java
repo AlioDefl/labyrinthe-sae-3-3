@@ -4,7 +4,7 @@ abstract public class ModeDeJeu {
 
 
     //TODO
-    protected Labyrinthe lancerLabyrinthe() {
+    protected LabyrintheModele lancerLabyrinthe() {
         //TODO
         return null;
     }

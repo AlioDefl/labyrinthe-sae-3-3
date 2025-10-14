@@ -1,7 +1,7 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 
 
-class Coordonnee {
+public class Coordonnee {
     private int x;
     private int y;
 

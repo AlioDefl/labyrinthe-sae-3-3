@@ -1,1 +1,4 @@
 fr/univlille/iut/SAE/labyrinthe/vue/VueJeu.class
+fr/univlille/iut/SAE/labyrinthe/vue/JeuObservateur.class
+fr/univlille/iut/SAE/labyrinthe/controleur/Controleur.class
+fr/univlille/iut/SAE/labyrinthe/modele/LabyrintheModele.class

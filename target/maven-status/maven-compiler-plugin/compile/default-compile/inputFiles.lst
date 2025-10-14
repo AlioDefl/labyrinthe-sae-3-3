@@ -7,9 +7,11 @@
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personnel/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Jeu.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personnel/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Joueur.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personnel/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Labyrinthe.java
+/Users/alexmarescaux/Library/CloudStorage/OneDrive-Personnel/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/LabyrintheModele.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personnel/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/ModeDeJeu.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personnel/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/ModeLibre.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personnel/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/ModeProgression.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personnel/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Partie.java
+/Users/alexmarescaux/Library/CloudStorage/OneDrive-Personnel/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/JeuObservateur.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personnel/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/Menu.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personnel/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/VueJeu.java

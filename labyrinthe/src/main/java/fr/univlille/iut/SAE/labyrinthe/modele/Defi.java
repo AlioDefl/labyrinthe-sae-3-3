@@ -1,14 +1,12 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 
-import fr.univlille.iut.SAE.labyrinthe.modele.Labyrinthe;
-
 public class Defi {
     public Difficulte difficulte;
-    public Labyrinthe labyrinthe;
+    public LabyrintheModele labyrinthe;
     public boolean reussi;
     public int nbEssais;
     
-    public Defi(Difficulte difficulte, Labyrinthe labyrinthe, boolean reussi, int nbEssais) {
+    public Defi(Difficulte difficulte, LabyrintheModele labyrinthe, boolean reussi, int nbEssais) {
         this.difficulte = difficulte;
         this.labyrinthe = labyrinthe;
         this.reussi = reussi;
