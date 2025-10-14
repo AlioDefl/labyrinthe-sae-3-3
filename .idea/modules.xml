@@ -2,7 +2,6 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/H4_SAE3.3.iml" filepath="$PROJECT_DIR$/.idea/H4_SAE3.3.iml" />
       <module fileurl="file://$PROJECT_DIR$/labyrinthe/labyrinthe.iml" filepath="$PROJECT_DIR$/labyrinthe/labyrinthe.iml" />
       <module fileurl="file://$PROJECT_DIR$/labyrinthe/main/main.iml" filepath="$PROJECT_DIR$/labyrinthe/main/main.iml" />
       <module fileurl="file://$PROJECT_DIR$/labyrinthe/test/test.iml" filepath="$PROJECT_DIR$/labyrinthe/test/test.iml" />
