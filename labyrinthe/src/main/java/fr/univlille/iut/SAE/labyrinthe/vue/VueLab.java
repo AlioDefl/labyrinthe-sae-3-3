@@ -3,10 +3,10 @@ package fr.univlille.iut.SAE.labyrinthe.vue;
 import fr.univlille.iut.SAE.labyrinthe.controleur.Controleur;
 import fr.univlille.iut.SAE.labyrinthe.modele.Coordonnee;
 import fr.univlille.iut.SAE.labyrinthe.modele.Joueur;
+import fr.univlille.iut.SAE.labyrinthe.modele.Labyrinthe;
 import fr.univlille.iut.SAE.labyrinthe.modele.LabyrintheModele;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -18,7 +18,7 @@ import javafx.scene.control.Button;
 
 
 
-public class VueJeu extends Stage implements JeuObservateur {
+public class VueLab extends Stage implements JeuObservateur {
     private Joueur joueur;
     private Rectangle[][] grille;
     private LabyrintheModele labyrinthe;
@@ -26,8 +26,8 @@ public class VueJeu extends Stage implements JeuObservateur {
     private final int TAILLE_CASE = 40;
     private Controleur controleur;
 
-    public VueJeu() {
-        this.labyrinthe = new LabyrintheModele(30, 15, 15);
+    public VueLab(LabyrintheModele labyrinthe) {
+        this.labyrinthe = labyrinthe;
         this.grille = new Rectangle[labyrinthe.getLargeur()][labyrinthe.getHauteur()];
         this.grid = new GridPane();
         this.joueur = new Joueur("Alex");
