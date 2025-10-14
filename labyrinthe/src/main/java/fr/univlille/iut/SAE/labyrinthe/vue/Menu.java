@@ -1,5 +1,6 @@
 package fr.univlille.iut.SAE.labyrinthe.vue;
 
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
@@ -18,13 +19,26 @@ public class Menu extends Stage {
 
 
         Label bienvenue = new Label("Bienvenue :");
-        Button button = new Button("Nouveau Joueur");
-        Button button2 = new Button("Charger Joueur");
+        Button nouveauJoueur = new Button("Nouveau Joueur");
+        nouveauJoueur.setOnAction(e -> {nouveauJoueur();});
+        Button chargerPartie = new Button("Charger Partie");
+        chargerPartie.setOnAction(e -> {chargerPartie();});
 
-        root.getChildren().addAll(bienvenue, button, button2);
+        root.getChildren().addAll(bienvenue, nouveauJoueur, chargerPartie);
+        root.setSpacing(10);
+        root.setAlignment(Pos.CENTER);
 
         this.setScene(new Scene(root,300,300));
         this.setTitle("Labyrinthe");
         this.show();
+    }
+
+    public void nouveauJoueur(){
+        this.close();
+        NouveauJoueurVue nouv = new NouveauJoueurVue();
+    }
+
+    public void chargerPartie(){
+        System.out.println("charger partie");
     }
 }

@@ -1,6 +1,8 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 
 
+import java.util.Objects;
+
 public class Coordonnee {
     private int x;
     private int y;
@@ -25,4 +27,18 @@ public class Coordonnee {
     public void setY(int y) {
         this.y = y;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Coordonnee)) return false;
+        Coordonnee c = (Coordonnee) o;
+        return x == c.x && y == c.y;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(x, y);
+    }
+
 }

@@ -7,6 +7,7 @@ import java.util.ArrayList;
 public class Etape {
     private int numero;
     private List<Defi> defis;
+    private boolean reussi;
 
     public  Etape(int numero) {
         this.numero = numero;
@@ -27,5 +28,17 @@ public class Etape {
 
     public void setDefis(List<Defi> defis) {
         this.defis = defis;
+    }
+
+    public boolean isReussi() {
+        return reussi;
+    }
+
+    public void validerEtape(){
+        for(Defi defi : defis){
+            if(defi.isReussi()){
+                this.reussi = true;
+            }
+        }
     }
 }

@@ -13,18 +13,18 @@ public class LabyrintheModele implements Labyrinthe {
     private Coordonnee positionJoueur;
     Random rand = new Random();
     private List<JeuObservateur> observables;
-
-
+    private boolean reussi;
 
     public LabyrintheModele(int largeur, int hauteur, int pourcentageMur){
         this.largeur = largeur;
         this.hauteur = hauteur;
         this.pourcentageMur = pourcentageMur;
         this.entree = new Coordonnee(0,0);
-        this.sortie = null;
+        this.sortie = new Coordonnee(largeur-1,hauteur-1);
         this.positionJoueur = new Coordonnee(0,0);
         this.grille = new boolean[largeur][hauteur];
         this.observables = new ArrayList<>();
+        this.reussi = false;
 
     }
 
@@ -45,43 +45,52 @@ public class LabyrintheModele implements Labyrinthe {
         this.observables.remove(observateur);
     }
 
-    public void genererLaby(int pourcentageMurs, int largeur, int hauteur) {
-        this.largeur = largeur;
-        this.hauteur = hauteur;
-        this.grille = new boolean[largeur][hauteur];
+    public void genererLaby() {
+        this.grille = new boolean[largeur][hauteur]; // recrée correctement la grille
 
-        int nbCases = largeur * hauteur;
-        int nbMurs = nbCases * pourcentageMurs / 100;
+        Random rand = new Random();
 
-        // Remplir toute la grille en chemin (false)
         for (int i = 0; i < largeur; i++) {
             for (int j = 0; j < hauteur; j++) {
                 grille[i][j] = false;
             }
         }
 
-        // Placer les murs aléatoirement
-        Random rand = new Random();
-        int mursPlaces = 0;
-        while (mursPlaces < nbMurs) {
-            int x = rand.nextInt(largeur);
-            int y = rand.nextInt(hauteur);
-
-            // On évite de bloquer complètement le départ (0,0) et l’arrivée (largeur-1, hauteur-1)
-            if ((x == 0 && y == 0) || (x == largeur - 1 && y == hauteur - 1)) {
-                continue;
+        int x = 0;
+        int y = 0;
+        while (x != largeur - 1 || y != hauteur - 1) {
+            if (x == largeur - 1) {
+                y++;
+            } else if (y == hauteur - 1) {
+                x++;
+            } else if (rand.nextBoolean()) {
+                x++;
+            } else {
+                y++;
             }
-
-            if (!grille[x][y]) {
-                grille[x][y] = true;
-                mursPlaces++;
-            }
+            grille[x][y] = false;
         }
 
-        // Sécurité minimale : on s’assure que départ et arrivée sont vides
+        int nbCases = largeur * hauteur;
+        int nbMurs = nbCases * pourcentageMur / 100;
+        int mursPlaces = 0;
+
+        while (mursPlaces < nbMurs) {
+            int rx = rand.nextInt(largeur);
+            int ry = rand.nextInt(hauteur);
+
+            if ((rx == 0 && ry == 0) || (rx == largeur - 1 && ry == hauteur - 1)) continue;
+            if (grille[rx][ry]) continue;
+
+            grille[rx][ry] = true;
+            mursPlaces++;
+        }
+
         grille[0][0] = false;
         grille[largeur - 1][hauteur - 1] = false;
     }
+
+
 
     public void seDeplacer(String direction) {
         int x = positionJoueur.getX();
@@ -169,6 +178,25 @@ public class LabyrintheModele implements Labyrinthe {
         return pourcentageMur;
     }
 
+    public Random getRand() {
+        return rand;
+    }
+
+    public boolean isReussi() {
+        return reussi;
+    }
+
+    public void setRand(Random rand) {
+        this.rand = rand;
+    }
+
+    public void setObservables(List<JeuObservateur> observables) {
+        this.observables = observables;
+    }
+
+    public void setReussi(boolean reussi) {
+        this.reussi = reussi;
+    }
 
     public void setPourcentageMur(int pourcentageMur) {
         this.pourcentageMur = pourcentageMur;

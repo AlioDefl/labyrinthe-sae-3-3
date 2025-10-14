@@ -7,13 +7,13 @@ import java.util.ArrayList;
 
 
 public class ModeProgression extends ModeDeJeu {
-        private List<Etape> etapes;
-        private LabyrintheModele labyrintheActuel;
+    private List<Etape> etapes;
+    private LabyrintheModele labyrintheActuel;
 
-        public ModeProgression() {
-            this.etapes = new ArrayList<>();
-            this.labyrintheActuel = null;
-        }
+    public ModeProgression() {
+        this.etapes = new ArrayList<>();
+        this.labyrintheActuel = etapes.get(0).getDefis().get(0).getLabyrinthe();
+    }
 
     public void chargerDepuisCSV(String cheminFichier) {
         etapes.clear();

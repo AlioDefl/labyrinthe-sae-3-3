@@ -3,6 +3,7 @@ package fr.univlille.iut.SAE.labyrinthe.vue;
 import fr.univlille.iut.SAE.labyrinthe.modele.Labyrinthe;
 import fr.univlille.iut.SAE.labyrinthe.modele.LabyrintheModele;
 import fr.univlille.iut.SAE.labyrinthe.modele.ModeLibre;
+import fr.univlille.iut.SAE.labyrinthe.modele.Partie;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -18,7 +19,7 @@ public class VueModeLibre extends Stage {
     private int hauteur;
     private int pourcentageMur;
 
-    public VueModeLibre() {
+    public VueModeLibre(Partie partie) {
         GridPane grid = new GridPane();
         grid.setHgap(10);
         grid.setVgap(10);
@@ -75,7 +76,8 @@ public class VueModeLibre extends Stage {
 
     public void lancerModeLibre(int largeur, int hauteur, int pourcentage) {
         ModeLibre modelibre = new ModeLibre(largeur, hauteur, pourcentage);
+        modelibre.Lancer();
         this.close();
-        VueLab vue = new VueLab(new LabyrintheModele(largeur, hauteur, (int) pourcentage));
+        VueLab vue = new VueLab(modelibre.getLabyrinthe());
     }
 }

@@ -11,7 +11,7 @@ public interface Labyrinthe {
 
     void remove(JeuObservateur observateur);
 
-    public void genererLaby(int pourcentageMurs, int largeur, int hauteur);
+    public void genererLaby();
 
     public void seDeplacer(String direction);
 

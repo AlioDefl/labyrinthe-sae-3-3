@@ -19,39 +19,28 @@ import javafx.scene.control.Button;
 
 
 public class VueLab extends Stage implements JeuObservateur {
-    private Joueur joueur;
     private Rectangle[][] grille;
     private LabyrintheModele labyrinthe;
     private GridPane grid;
-    private final int TAILLE_CASE = 40;
+    private final int TAILLE_CASE = 20;
     private Controleur controleur;
 
     public VueLab(LabyrintheModele labyrinthe) {
         this.labyrinthe = labyrinthe;
         this.grille = new Rectangle[labyrinthe.getLargeur()][labyrinthe.getHauteur()];
         this.grid = new GridPane();
-        this.joueur = new Joueur("Alex");
         this.controleur = new Controleur(labyrinthe);
-
-//        this.grid.setHgap(0);
-//        this.grid.setVgap(0);
-//        this.grid.setGridLinesVisible(false);
 
         HBox content = new HBox();
 
         VBox laby = new VBox();
         laby.setSpacing(10);
 
-        labyrinthe.genererLaby(labyrinthe.getPourcentageMur(), labyrinthe.getLargeur(), labyrinthe.getHauteur());
+        labyrinthe.genererLaby();
         initialiserGrille();
 
 
-        VBox InfoJoueur = new VBox();
-        InfoJoueur.setSpacing(10);
-        Label nomJoueur = new Label("Joueur : " + joueur.getNom());
-        Label scoreJoueur = new Label("Score :" + joueur.getScore());
 
-        InfoJoueur.getChildren().addAll(nomJoueur, scoreJoueur);
 
         // Création des boutons de déplacement
         Button haut = new Button("↑");
@@ -76,7 +65,7 @@ public class VueLab extends Stage implements JeuObservateur {
         laby.getChildren().addAll(grid, controles);
 
 
-        content.getChildren().addAll(laby, InfoJoueur);
+        content.getChildren().addAll(laby);
 
         labyrinthe.add(this);
 
@@ -92,12 +81,23 @@ public class VueLab extends Stage implements JeuObservateur {
     public void update(LabyrintheModele modele) {
         boolean[][] lab = modele.getGrille();
         Coordonnee pos = modele.getPositionJoueur();
+        Coordonnee sortie = modele.getSortie();
+
+        //Verifier si le joueur est sur la sortie
+        if(labyrinthe.estReussi()){
+            labyrinthe.setReussi(true);
+            System.out.println("Reussi! !!!!!!!");
+            this.close();
+        }
 
         for (int i = 0; i < modele.getLargeur(); i++) {
             for (int j = 0; j < modele.getHauteur(); j++) {
+                Coordonnee coordonnee = new Coordonnee(i, j);
                 if (i == pos.getX() && j == pos.getY()) {
                     grille[i][j].setFill(Color.RED);
-                } else {
+                }else if( labyrinthe.getSortie().equals(coordonnee)) {
+                    grille[i][j].setFill(Color.BLUE);
+                }else {
                     grille[i][j].setFill(lab[i][j] ? Color.BLACK : Color.WHITE);
                 }
             }
@@ -117,16 +117,22 @@ public class VueLab extends Stage implements JeuObservateur {
         grid.getChildren().clear();
         boolean[][] lab = labyrinthe.getGrille();
         Coordonnee pos = labyrinthe.getPositionJoueur();
+        int largeur = labyrinthe.getLargeur();
+        int hauteur = labyrinthe.getHauteur();
 
-        for (int i = 0; i < labyrinthe.getLargeur(); i++) {
-            for (int j = 0; j < labyrinthe.getHauteur(); j++) {
+        // Réinitialisation correcte de la grille graphique
+        grille = new Rectangle[largeur][hauteur];
+
+        for (int i = 0; i < largeur; i++) {
+            for (int j = 0; j < hauteur; j++) {
                 Rectangle rect = new Rectangle(TAILLE_CASE, TAILLE_CASE);
                 rect.setStroke(null);
+
                 if (i == pos.getX() && j == pos.getY()) {
                     rect.setFill(Color.RED);
-                }else if( i== labyrinthe.getLargeur() - 1 & j == labyrinthe.getHauteur() - 1 ) {
+                } else if (i == largeur - 1 && j == hauteur - 1) {
                     rect.setFill(Color.BLUE);
-                }else {
+                } else {
                     rect.setFill(lab[i][j] ? Color.BLACK : Color.WHITE);
                 }
 
@@ -135,5 +141,6 @@ public class VueLab extends Stage implements JeuObservateur {
             }
         }
     }
+
 
 }

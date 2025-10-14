@@ -5,7 +5,7 @@ public class ModeLibre extends ModeDeJeu {
     private int largeur;
     private int hauteur;
     private int pourcentage;
-    private Labyrinthe labyrinthe;
+    private LabyrintheModele labyrinthe;
 
     public ModeLibre(int largeur, int hauteur,  int pourcentage) {
         this.largeur = largeur;
@@ -16,6 +16,38 @@ public class ModeLibre extends ModeDeJeu {
     }
 
     public void Lancer(){
-        labyrinthe.genererLaby(largeur, hauteur, pourcentage);
+        labyrinthe.genererLaby();
+    }
+
+    public int getLargeur() {
+        return largeur;
+    }
+
+    public void setLargeur(int largeur) {
+        this.largeur = largeur;
+    }
+
+    public int getHauteur() {
+        return hauteur;
+    }
+
+    public void setHauteur(int hauteur) {
+        this.hauteur = hauteur;
+    }
+
+    public int getPourcentage() {
+        return pourcentage;
+    }
+
+    public void setPourcentage(int pourcentage) {
+        this.pourcentage = pourcentage;
+    }
+
+    public LabyrintheModele getLabyrinthe() {
+        return labyrinthe;
+    }
+
+    public void setLabyrinthe(LabyrintheModele labyrinthe) {
+        this.labyrinthe = labyrinthe;
     }
 }

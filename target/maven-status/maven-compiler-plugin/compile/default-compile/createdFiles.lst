@@ -1,5 +1,7 @@
+fr/univlille/iut/SAE/labyrinthe/vue/ChoixModeVue.class
 fr/univlille/iut/SAE/labyrinthe/vue/VueLab.class
 fr/univlille/iut/SAE/labyrinthe/vue/JeuObservateur.class
 fr/univlille/iut/SAE/labyrinthe/controleur/Controleur.class
 fr/univlille/iut/SAE/labyrinthe/modele/LabyrintheModele.class
 fr/univlille/iut/SAE/labyrinthe/vue/VueModeLibre.class
+fr/univlille/iut/SAE/labyrinthe/vue/NouveauJoueurVue.class

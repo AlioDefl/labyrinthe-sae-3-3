@@ -18,6 +18,10 @@ public class Defi {
     
    // }
 
+    public void validerDefi(){
+        this.reussi = true;
+    }
+
 
     public Difficulte getDifficulte() {
         return difficulte;
