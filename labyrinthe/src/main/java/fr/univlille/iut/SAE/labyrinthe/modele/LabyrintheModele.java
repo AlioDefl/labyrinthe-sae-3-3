@@ -46,49 +46,90 @@ public class LabyrintheModele implements Labyrinthe {
     }
 
     public void genererLaby() {
-        this.grille = new boolean[largeur][hauteur]; // recrée correctement la grille
+        // Initialisation complète en murs
+        for (int i = 0; i < largeur; i++)
+            Arrays.fill(grille[i], true);
 
-        Random rand = new Random();
+        // Création du labyrinthe parfait via DFS
+        boolean[][] visite = new boolean[largeur][hauteur];
+        for (int i = 0; i < largeur; i++)
+            Arrays.fill(visite[i], false);
 
-        for (int i = 0; i < largeur; i++) {
-            for (int j = 0; j < hauteur; j++) {
-                grille[i][j] = false;
-            }
-        }
+        genererCheminsDFS(0, 0, visite);
 
-        int x = 0;
-        int y = 0;
-        while (x != largeur - 1 || y != hauteur - 1) {
-            if (x == largeur - 1) {
-                y++;
-            } else if (y == hauteur - 1) {
-                x++;
-            } else if (rand.nextBoolean()) {
-                x++;
-            } else {
-                y++;
-            }
-            grille[x][y] = false;
-        }
+        ajouterMurs(pourcentageMur);
 
-        int nbCases = largeur * hauteur;
-        int nbMurs = nbCases * pourcentageMur / 100;
-        int mursPlaces = 0;
-
-        while (mursPlaces < nbMurs) {
-            int rx = rand.nextInt(largeur);
-            int ry = rand.nextInt(hauteur);
-
-            if ((rx == 0 && ry == 0) || (rx == largeur - 1 && ry == hauteur - 1)) continue;
-            if (grille[rx][ry]) continue;
-
-            grille[rx][ry] = true;
-            mursPlaces++;
-        }
-
+        // 4️⃣ Assurer l’entrée et la sortie accessibles
         grille[0][0] = false;
-        grille[largeur - 1][hauteur - 1] = false;
+        grille[largeur-1][hauteur-1] = false;
+
+        positionJoueur = new Coordonnee(0,0);
+        notifyObservers();
     }
+
+    private void genererCheminsDFS(int x, int y, boolean[][] visite) {
+        visite[x][y] = true;
+        grille[x][y] = false; // cellule vide
+
+        List<int[]> voisins = Arrays.asList(
+                new int[]{x-1, y}, new int[]{x+1, y},
+                new int[]{x, y-1}, new int[]{x, y+1}
+        );
+        Collections.shuffle(voisins, rand);
+
+        for (int[] v : voisins) {
+            int nx = v[0], ny = v[1];
+            if (nx >= 0 && ny >= 0 && nx < largeur && ny < hauteur && !visite[nx][ny]) {
+                grille[nx][ny] = false; // creuser le mur
+                genererCheminsDFS(nx, ny, visite);
+            }
+        }
+    }
+
+    private void ajouterMurs(int pourcentage) {
+        int nbMurs = largeur * hauteur * pourcentage / 100;
+        int mursAjoutes = 0;
+
+        while (mursAjoutes < nbMurs) {
+            int x = rand.nextInt(largeur);
+            int y = rand.nextInt(hauteur);
+            if ((x == 0 && y == 0) || (x == largeur-1 && y == hauteur-1)) continue;
+            if (grille[x][y]) continue;
+
+            grille[x][y] = true;
+            if (!cheminExiste(entree.getX(), entree.getY(), sortie.getX(), sortie.getY())) {
+                grille[x][y] = false; // annuler si bloque le chemin
+            } else {
+                mursAjoutes++;
+            }
+        }
+    }
+
+    private boolean cheminExiste(int startX, int startY, int endX, int endY) {
+        boolean[][] visite = new boolean[largeur][hauteur];
+        Queue<int[]> file = new LinkedList<>();
+        file.add(new int[]{startX, startY});
+
+        while (!file.isEmpty()) {
+            int[] current = file.poll();
+            int x = current[0], y = current[1];
+            if (x == endX && y == endY) return true;
+            if (visite[x][y]) continue;
+            visite[x][y] = true;
+
+            int[][] directions = {{1,0},{-1,0},{0,1},{0,-1}};
+            for (int[] d : directions) {
+                int nx = x + d[0], ny = y + d[1];
+                if (nx >=0 && ny >=0 && nx < largeur && ny < hauteur && !grille[nx][ny] && !visite[nx][ny]) {
+                    file.add(new int[]{nx, ny});
+                }
+            }
+        }
+        return false;
+    }
+
+
+
 
 
 

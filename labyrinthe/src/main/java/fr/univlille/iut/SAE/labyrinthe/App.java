@@ -14,6 +14,6 @@ import javafx.stage.Stage;
 public class App extends Application{
     @Override
     public void start(Stage stage){
-        Menu menu = new Menu();
+        VueLab v = new VueLab(new LabyrintheModele(30, 30, 30));
     }
 }
