@@ -1,6 +1,8 @@
 package fr.univlille.iut.SAE.labyrinthe;
 
 import fr.univlille.iut.SAE.labyrinthe.modele.Joueur;
+import fr.univlille.iut.SAE.labyrinthe.modele.LabyrintheModele;
+import fr.univlille.iut.SAE.labyrinthe.modele.ModeLibre;
 import fr.univlille.iut.SAE.labyrinthe.modele.Partie;
 import fr.univlille.iut.SAE.labyrinthe.vue.Menu;
 import fr.univlille.iut.SAE.labyrinthe.vue.NouveauJoueurVue;

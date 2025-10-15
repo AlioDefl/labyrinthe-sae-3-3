@@ -22,7 +22,7 @@ public class VueLab extends Stage implements JeuObservateur {
     private Rectangle[][] grille;
     private LabyrintheModele labyrinthe;
     private GridPane grid;
-    private final int TAILLE_CASE = 20;
+    private int taille_case = 20;
     private Controleur controleur;
 
     public VueLab(LabyrintheModele labyrinthe) {
@@ -66,6 +66,7 @@ public class VueLab extends Stage implements JeuObservateur {
 
 
         content.getChildren().addAll(laby);
+        content.setAlignment(Pos.CENTER);
 
         labyrinthe.add(this);
 
@@ -73,9 +74,38 @@ public class VueLab extends Stage implements JeuObservateur {
         this.setScene(scene);
         this.getScene().getWindow().setWidth(800);
         this.getScene().getWindow().setHeight(600);
+
         this.setTitle("Vue Labyrinthe");
         this.show();
     }
+
+    private void ajusterTailleCases() {
+        double maxLargeurScene = 800;
+        double maxHauteurScene = 600;
+
+        double margeLargeur = 200;  // espace latéral réservé aux contrôles
+        double margeHauteur = 100;  // espace vertical réservé
+
+        double largeurDispo = maxLargeurScene - margeLargeur;
+        double hauteurDispo = maxHauteurScene - margeHauteur;
+
+        double tailleFixe = 30;
+        double largeurTotale = labyrinthe.getLargeur() * tailleFixe;
+        double hauteurTotale = labyrinthe.getHauteur() * tailleFixe;
+
+        if (largeurTotale > largeurDispo || hauteurTotale > hauteurDispo) {
+            double tailleX = largeurDispo / labyrinthe.getLargeur();
+            double tailleY = hauteurDispo / labyrinthe.getHauteur();
+            taille_case = (int) Math.floor(Math.min(tailleX, tailleY));
+        } else {
+            taille_case = (int) tailleFixe;
+        }
+
+        this.setWidth(Math.max(largeurDispo, largeurTotale) + margeLargeur);
+        this.setHeight(Math.max(hauteurDispo, hauteurTotale) + margeHauteur);
+    }
+
+
 
     @Override
     public void update(LabyrintheModele modele) {
@@ -114,6 +144,7 @@ public class VueLab extends Stage implements JeuObservateur {
     }
 
     public void initialiserGrille() {
+        ajusterTailleCases();
         grid.getChildren().clear();
         boolean[][] lab = labyrinthe.getGrille();
         Coordonnee pos = labyrinthe.getPositionJoueur();
@@ -125,7 +156,7 @@ public class VueLab extends Stage implements JeuObservateur {
 
         for (int i = 0; i < largeur; i++) {
             for (int j = 0; j < hauteur; j++) {
-                Rectangle rect = new Rectangle(TAILLE_CASE, TAILLE_CASE);
+                Rectangle rect = new Rectangle(taille_case, taille_case);
                 rect.setStroke(null);
 
                 if (i == pos.getX() && j == pos.getY()) {
