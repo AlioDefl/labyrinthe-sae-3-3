@@ -1,48 +1,65 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 
 import fr.univlille.iut.SAE.labyrinthe.vue.JeuObservateur;
-
 import java.util.List;
-import java.util.Random;
 
+/**
+ * Interface représentant un labyrinthe.
+ * <p>
+ * Un labyrinthe peut être généré, parcouru par un joueur et observé par des
+ * observateurs pour suivre l'état du jeu.
+ * </p>
+ */
 public interface Labyrinthe {
 
+    /**
+     * Ajoute un observateur pour suivre les changements dans le labyrinthe.
+     *
+     * @param observateur l'observateur à ajouter
+     */
     void add(JeuObservateur observateur);
 
+    /**
+     * Supprime un observateur du labyrinthe.
+     *
+     * @param observateur l'observateur à supprimer
+     */
     void remove(JeuObservateur observateur);
 
-    public void genererLaby();
+    /** Génère le labyrinthe avec sa configuration. */
+    void genererLaby();
 
-    public void seDeplacer(String direction);
+    /**
+     * Déplace le joueur dans une direction donnée.
+     *
+     * @param direction la direction du déplacement ("haut", "bas", "gauche", "droite", etc.)
+     */
+    void seDeplacer(String direction);
 
+    // =======================
+    // Getters et Setters
+    // =======================
 
-    //Getter et Setter
+    boolean[][] getGrille();
+    void setGrille(boolean[][] grille);
 
+    int getLargeur();
+    void setLargeur(int largeur);
 
-    public boolean[][] getGrille();
-    public void setGrille(boolean[][] grille);
+    int getHauteur();
+    void setHauteur(int hauteur);
 
-    public int getLargeur();
+    int getPourcentageMur();
+    void setPourcentageMur(int pourcentageMur);
 
-    public void setLargeur(int largeur);
-    public int getHauteur();
+    Coordonnee getEntree();
+    void setEntree(Coordonnee entree);
 
-    public void setHauteur(int hauteur);
+    Coordonnee getSortie();
+    void setSortie(Coordonnee sortie);
 
-    public int getPourcentageMur();
+    Coordonnee getPositionJoueur();
+    void setPositionJoueur(Coordonnee positionJoueur);
 
-    public void setPourcentageMur(int pourcentageMur);
-
-    public Coordonnee getEntree();
-    public void setEntree(Coordonnee entree);
-
-    public Coordonnee getSortie();
-
-    public void setSortie(Coordonnee sortie);
-    public Coordonnee getPositionJoueur();
-
-    public void setPositionJoueur(Coordonnee positionJoueur);
-
-    public List<JeuObservateur> getObservables();
+    List<JeuObservateur> getObservables();
 }
-

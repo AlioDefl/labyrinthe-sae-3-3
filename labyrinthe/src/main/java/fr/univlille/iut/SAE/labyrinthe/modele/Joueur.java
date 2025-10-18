@@ -1,22 +1,45 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 
+/**
+ * Représente un joueur dans le jeu de labyrinthe.
+ * <p>
+ * Un joueur possède un nom, un score et le numéro de l'étape maximale atteinte.
+ * </p>
+ */
 public class Joueur {
     
+    /** Le nom du joueur */
     public String nom;
+    
+    /** Le score actuel du joueur */
     public int score;
+    
+    /** L'étape maximale atteinte par le joueur */
     public int etapeMax;
     
-    
+    /**
+     * Crée un joueur avec un nom, un score initial et une étape maximale.
+     *
+     * @param nom le nom du joueur
+     * @param score le score initial
+     * @param etapeMax l'étape maximale initiale
+     */
     public Joueur(String nom, int score, int etapeMax) {
         this.nom = nom;
         this.score = score;
         this.etapeMax = etapeMax;
     }
 
+    /**
+     * Crée un joueur avec un nom, un score et une étape maximale initialisés à 0.
+     *
+     * @param nom le nom du joueur
+     */
     public Joueur(String nom) {
         this(nom, 0, 0);
     }
 
+    // Getters et setters simples
     public String getNom() {
         return nom;
     }
@@ -37,11 +60,17 @@ public class Joueur {
         this.etapeMax = etapeMax;
     }
 
+    /**
+     * Ajoute des points au score du joueur.
+     *
+     * @param point le nombre de points à ajouter
+     */
     public void ajouterScore(int point) {
         this.score += point;
     }
 
+
     //public void ValiderDefi(Defi d) {
         
     //}
-}
+    }

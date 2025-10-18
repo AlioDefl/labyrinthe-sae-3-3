@@ -1,20 +1,37 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.List;
 import java.util.ArrayList;
 
-
+/**
+ * Mode de jeu "Progression" basé sur une série d'étapes et de défis.
+ * Chaque étape contient plusieurs défis, et chaque défi possède son propre labyrinthe.
+ * Les étapes peuvent être chargées depuis un fichier CSV.
+ */
 public class ModeProgression extends ModeDeJeu {
+
     private List<Etape> etapes;
     private LabyrintheModele labyrintheActuel;
 
+    /**
+     * Constructeur par défaut.
+     * Initialise la liste d'étapes et définit le labyrinthe actuel comme le premier défi de la première étape.
+     */
     public ModeProgression() {
         this.etapes = new ArrayList<>();
         this.labyrintheActuel = etapes.get(0).getDefis().get(0).getLabyrinthe();
     }
 
+    /**
+     * Charge les étapes et défis depuis un fichier CSV.
+     * Le fichier doit contenir des lignes avec les colonnes :
+     * numéro étape, numéro défi, largeur, hauteur, pourcentage de murs.
+     *
+     * @param cheminFichier chemin vers le fichier CSV
+     */
     public void chargerDepuisCSV(String cheminFichier) {
         etapes.clear();
         try (BufferedReader br = new BufferedReader(new FileReader(cheminFichier))) {
@@ -54,7 +71,14 @@ public class ModeProgression extends ModeDeJeu {
         }
     }
 
+    // =======================
+    // Getters et Setters
+    // =======================
 
+    /**
+     * Retourne la liste des étapes.
+     * @return liste des étapes
+     */
     public List<Etape> getEtapes() {
         return etapes;
     }
@@ -63,6 +87,10 @@ public class ModeProgression extends ModeDeJeu {
         this.etapes = etapes;
     }
 
+    /**
+     * Retourne le labyrinthe actuellement actif.
+     * @return labyrinthe actuel
+     */
     public LabyrintheModele getLabyrintheActuel() {
         return labyrintheActuel;
     }

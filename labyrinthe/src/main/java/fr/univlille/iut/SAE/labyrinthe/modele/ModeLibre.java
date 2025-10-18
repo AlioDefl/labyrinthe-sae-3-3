@@ -1,23 +1,40 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 
-
+/**
+ * Mode de jeu "Libre" où le joueur peut explorer un labyrinthe généré aléatoirement
+ * selon les paramètres de largeur, hauteur et densité de murs.
+ */
 public class ModeLibre extends ModeDeJeu {
+
     private int largeur;
     private int hauteur;
     private int pourcentage;
     private LabyrintheModele labyrinthe;
 
-    public ModeLibre(int largeur, int hauteur,  int pourcentage) {
+    /**
+     * Constructeur du mode libre.
+     *
+     * @param largeur    largeur du labyrinthe
+     * @param hauteur    hauteur du labyrinthe
+     * @param pourcentage pourcentage de murs dans le labyrinthe
+     */
+    public ModeLibre(int largeur, int hauteur, int pourcentage) {
         this.largeur = largeur;
         this.hauteur = hauteur;
         this.pourcentage = pourcentage;
-        this.labyrinthe = new LabyrintheModele(largeur, hauteur, pourcentage); {
-        }
+        this.labyrinthe = new LabyrintheModele(largeur, hauteur, pourcentage);
     }
 
-    public void Lancer(){
+    /**
+     * Lance le labyrinthe en générant les chemins et les murs.
+     */
+    public void Lancer() {
         labyrinthe.genererLaby();
     }
+
+    // =======================
+    // Getters et Setters
+    // =======================
 
     public int getLargeur() {
         return largeur;
