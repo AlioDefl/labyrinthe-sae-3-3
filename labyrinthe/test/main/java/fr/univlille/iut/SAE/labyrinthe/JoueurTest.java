@@ -12,7 +12,7 @@ public class JoueurTest {
 
     @Test
     public void testInitialisationComplete() {
-        // Test init avec tt les paramètres
+        // Test init avec tout les paramètres
         Joueur joueur = new Joueur(nomtest, 150, 3);
 
         assertEquals(nomtest, joueur.getNom());
