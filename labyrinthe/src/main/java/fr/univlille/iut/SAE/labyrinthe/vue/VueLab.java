@@ -2,8 +2,6 @@ package fr.univlille.iut.SAE.labyrinthe.vue;
 
 import fr.univlille.iut.SAE.labyrinthe.controleur.Controleur;
 import fr.univlille.iut.SAE.labyrinthe.modele.Coordonnee;
-import fr.univlille.iut.SAE.labyrinthe.modele.Joueur;
-import fr.univlille.iut.SAE.labyrinthe.modele.Labyrinthe;
 import fr.univlille.iut.SAE.labyrinthe.modele.LabyrintheModele;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -13,7 +11,6 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
-import javafx.scene.control.Label;
 import javafx.scene.control.Button;
 
 
@@ -25,6 +22,12 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
     private int taille_case = 20;
     private Controleur controleur;
 
+    /**
+     * Constructeur de la vue du labyrinthe.
+     * Initialise l'affichage de la grille et les boutons de déplacement.
+     *
+     * @param labyrinthe Le modèle du labyrinthe à afficher
+     */
     public VueLab(LabyrintheModele labyrinthe) {
         this.labyrinthe = labyrinthe;
         this.grille = new Rectangle[labyrinthe.getLargeur()][labyrinthe.getHauteur()];
@@ -32,15 +35,11 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
         this.controleur = new Controleur(labyrinthe);
 
         HBox content = new HBox();
-
         VBox laby = new VBox();
         laby.setSpacing(10);
 
         labyrinthe.genererLaby();
         initialiserGrille();
-
-
-
 
         // Création des boutons de déplacement
         Button haut = new Button("↑");
@@ -48,23 +47,19 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
         Button gauche = new Button("←");
         Button droite = new Button("→");
 
-        //Action des boutons
-        haut.setOnAction(e -> {controleur.seDeplacer("haut");});
-        bas.setOnAction(e -> {controleur.seDeplacer("bas");});
-        gauche.setOnAction(e -> {controleur.seDeplacer("gauche");});
-        droite.setOnAction(e -> {controleur.seDeplacer("droite");});
-
-
+        // Actions des boutons
+        haut.setOnAction(e -> controleur.seDeplacer("haut"));
+        bas.setOnAction(e -> controleur.seDeplacer("bas"));
+        gauche.setOnAction(e -> controleur.seDeplacer("gauche"));
+        droite.setOnAction(e -> controleur.seDeplacer("droite"));
 
         // Organisation des boutons
         HBox controles = new HBox();
         controles.setSpacing(5);
         controles.setAlignment(Pos.CENTER);
-        controles.getChildren().addAll(haut, gauche, droite, bas); // disposition verticale
+        controles.getChildren().addAll(haut, gauche, droite, bas);
 
         laby.getChildren().addAll(grid, controles);
-
-
         content.getChildren().addAll(laby);
         content.setAlignment(Pos.CENTER);
 
@@ -74,17 +69,18 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
         this.setScene(scene);
         this.getScene().getWindow().setWidth(800);
         this.getScene().getWindow().setHeight(600);
-
         this.setTitle("Vue Labyrinthe");
         this.show();
     }
 
+    /**
+     * Ajuste dynamiquement la taille des cases pour que le labyrinthe rentre dans la fenêtre.
+     */
     private void ajusterTailleCases() {
         double maxLargeurScene = 800;
         double maxHauteurScene = 600;
-
-        double margeLargeur = 200;  // espace latéral réservé aux contrôles
-        double margeHauteur = 100;  // espace vertical réservé
+        double margeLargeur = 200;
+        double margeHauteur = 100;
 
         double largeurDispo = maxLargeurScene - margeLargeur;
         double hauteurDispo = maxHauteurScene - margeHauteur;
@@ -105,18 +101,19 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
         this.setHeight(Math.max(hauteurDispo, hauteurTotale) + margeHauteur);
     }
 
-
-
+    /**
+     * Met à jour l'affichage de la grille selon la position du joueur et l'état du labyrinthe.
+     *
+     * @param modele Le modèle du labyrinthe observé
+     */
     @Override
     public void update(LabyrintheModele modele) {
         boolean[][] lab = modele.getGrille();
         Coordonnee pos = modele.getPositionJoueur();
-        Coordonnee sortie = modele.getSortie();
 
-        //Verifier si le joueur est sur la sortie
-        if(labyrinthe.estReussi()){
+        if (labyrinthe.estReussi()) {
             labyrinthe.setReussi(true);
-            System.out.println("Reussi! !!!!!!!");
+            System.out.println("Réussi !");
             this.close();
         }
 
@@ -125,24 +122,19 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
                 Coordonnee coordonnee = new Coordonnee(i, j);
                 if (i == pos.getX() && j == pos.getY()) {
                     grille[i][j].setFill(Color.RED);
-                }else if( labyrinthe.getSortie().equals(coordonnee)) {
+                } else if (labyrinthe.getSortie().equals(coordonnee)) {
                     grille[i][j].setFill(Color.BLUE);
-                }else {
+                } else {
                     grille[i][j].setFill(lab[i][j] ? Color.BLACK : Color.WHITE);
                 }
             }
         }
     }
 
-
-    public Rectangle[][] getGrille() {
-        return grille;
-    }
-
-    public LabyrintheModele getLabyrinthe() {
-        return labyrinthe;
-    }
-
+    /**
+     * Initialise et affiche la grille du labyrinthe.
+     * Crée les rectangles pour chaque case et les colore selon leur état.
+     */
     public void initialiserGrille() {
         ajusterTailleCases();
         grid.getChildren().clear();
@@ -151,7 +143,6 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
         int largeur = labyrinthe.getLargeur();
         int hauteur = labyrinthe.getHauteur();
 
-        // Réinitialisation correcte de la grille graphique
         grille = new Rectangle[largeur][hauteur];
 
         for (int i = 0; i < largeur; i++) {
@@ -173,5 +164,11 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
         }
     }
 
-
+    // getters
+    public Rectangle[][] getGrille() {
+        return grille;
+    }
+    public LabyrintheModele getLabyrinthe() {
+        return labyrinthe;
+    }
 }

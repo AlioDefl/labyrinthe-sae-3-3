@@ -1,11 +1,33 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 
+/**
+ * Représente un défi dans le labyrinthe.
+ * <p>
+ * Un défi possède une difficulté, un labyrinthe associé, un nombre d'essais
+ * et un indicateur de réussite.
+ * </p>
+ */
 public class Defi {
+    
+    /** La difficulté du défi */
     public Difficulte difficulte;
+    
+    /** Le labyrinthe associé au défi */
     public LabyrintheModele labyrinthe;
+    
+    /** Indique si le défi a été réussi */
     public boolean reussi;
+    
+    /** Nombre d'essais effectués pour ce défi */
     public int nbEssais;
     
+    /**
+     * Crée un nouveau défi avec une difficulté et un labyrinthe.
+     * Le défi n'est pas encore réussi et le nombre d'essais est initialisé à 0.
+     *
+     * @param difficulte la difficulté du défi
+     * @param labyrinthe le labyrinthe associé
+     */
     public Defi(Difficulte difficulte, LabyrintheModele labyrinthe) {
         this.difficulte = difficulte;
         this.labyrinthe = labyrinthe;
@@ -13,16 +35,14 @@ public class Defi {
         this.nbEssais = 0;
     }
 
-    //TODO
-    //public int calculerScore() {
-    
-   // }
-
-    public void validerDefi(){
+    /**
+     * Marque le défi comme réussi.
+     */
+    public void validerDefi() {
         this.reussi = true;
     }
 
-
+    // Getters et setters
     public Difficulte getDifficulte() {
         return difficulte;
     }
@@ -55,6 +75,13 @@ public class Defi {
         this.nbEssais = nbEssais;
     }
 
+    /**
+     * Retourne une représentation textuelle du défi
+     * incluant la difficulté et le labyrinthe associé.
+     *
+     * @return chaîne de caractères représentant le défi
+     */
+    @Override
     public String toString() {
         return difficulte.toString() + " " + labyrinthe.toString();
     }
