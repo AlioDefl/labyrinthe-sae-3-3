@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"fr.univlille.iut.SAE.labyrinthe"},{"l":"fr.univlille.iut.SAE.labyrinthe.controleur"},{"l":"fr.univlille.iut.SAE.labyrinthe.modele"},{"l":"fr.univlille.iut.SAE.labyrinthe.vue"}];updateSearchResults();
