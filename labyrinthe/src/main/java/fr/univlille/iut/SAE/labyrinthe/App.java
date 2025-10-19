@@ -13,10 +13,6 @@ public class App extends Application {
         AppManager appManager = new AppManager();
         appManager.start(primaryStage);
     }
-    
-    public static void main(String[] args) {
-        launch(args);
-    }
 
     /**
      * Méthode principale standard pour lancer l'application JavaFX.
