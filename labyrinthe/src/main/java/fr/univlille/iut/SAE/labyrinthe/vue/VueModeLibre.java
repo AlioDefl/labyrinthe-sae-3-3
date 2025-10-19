@@ -25,7 +25,7 @@ public class VueModeLibre extends Stage {
      * Constructeur de la vue.
      * Affiche un formulaire pour saisir les paramètres du labyrinthe.
      *
-     * @param partie La partie en cours (non utilisée pour le moment, mais liée au joueur)
+     * @param partie La partie en cours 
      */
     public VueModeLibre(Partie partie) {
         GridPane grid = new GridPane();
@@ -71,17 +71,15 @@ public class VueModeLibre extends Stage {
         this.showAndWait(); // attend que l'utilisateur valide
     }
 
-    /** @return La largeur choisie pour le labyrinthe */
+    // getters et setters
     public int getLargeur() {
         return largeur;
     }
 
-    /** @return La hauteur choisie pour le labyrinthe */
     public int getHauteur() {
         return hauteur;
     }
 
-    /** @return Le pourcentage de murs choisi pour le labyrinthe */
     public int getPourcentageMur() {
         return pourcentageMur;
     }

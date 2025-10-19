@@ -168,12 +168,10 @@ public class VueLab extends Stage implements JeuObservateur {
         }
     }
 
-    /** @return La grille graphique du labyrinthe */
+    // getters
     public Rectangle[][] getGrille() {
         return grille;
     }
-
-    /** @return Le modèle du labyrinthe */
     public LabyrintheModele getLabyrinthe() {
         return labyrinthe;
     }
