@@ -1,6 +1,7 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 
-import fr.univlille.iut.SAE.labyrinthe.vue.JeuObservateur;
+import fr.univlille.iut.SAE.labyrinthe.modele.JeuObservateur;
+
 import java.util.List;
 
 /**

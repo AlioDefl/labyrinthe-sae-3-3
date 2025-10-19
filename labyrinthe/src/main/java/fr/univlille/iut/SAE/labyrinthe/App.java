@@ -1,26 +1,21 @@
 package fr.univlille.iut.SAE.labyrinthe;
 
-import fr.univlille.iut.SAE.labyrinthe.modele.LabyrintheModele;
-import fr.univlille.iut.SAE.labyrinthe.vue.VueLab;
+import fr.univlille.iut.SAE.labyrinthe.vue.AppManager;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
 /**
- * Classe principale de l'application.
- * Lance le jeu du labyrinthe en JavaFX.
+ * Classe principale de l'application Labyrinthe avec interface JavaFX
  */
 public class App extends Application {
-
-    /**
-     * Point d'entrée JavaFX de l'application.
-     * Crée et affiche une instance de VueLab avec un labyrinthe par défaut.
-     *
-     * @param stage Le stage principal fourni par JavaFX (non utilisé directement ici)
-     */
     @Override
-    public void start(Stage stage) {
-        // Crée un labyrinthe de 30x30 avec 30% de murs et lance la vue correspondante
-        VueLab v = new VueLab(new LabyrintheModele(30, 30, 30));
+    public void start(Stage primaryStage) {
+        AppManager appManager = new AppManager();
+        appManager.start(primaryStage);
+    }
+    
+    public static void main(String[] args) {
+        launch(args);
     }
 
     /**

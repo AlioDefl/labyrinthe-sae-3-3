@@ -13,13 +13,9 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
 
-/**
- * Vue graphique représentant un labyrinthe.
- * Affiche la grille du labyrinthe et permet de déplacer le joueur via des boutons.
- * Implémente l'interface JeuObservateur pour se mettre à jour automatiquement.
- */
-public class VueLab extends Stage implements JeuObservateur {
 
+
+public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObservateur {
     private Rectangle[][] grille;
     private LabyrintheModele labyrinthe;
     private GridPane grid;
