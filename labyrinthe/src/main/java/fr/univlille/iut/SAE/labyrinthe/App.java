@@ -1,19 +1,20 @@
 package fr.univlille.iut.SAE.labyrinthe;
 
-import fr.univlille.iut.SAE.labyrinthe.modele.Joueur;
-import fr.univlille.iut.SAE.labyrinthe.modele.LabyrintheModele;
-import fr.univlille.iut.SAE.labyrinthe.modele.ModeLibre;
-import fr.univlille.iut.SAE.labyrinthe.modele.Partie;
-import fr.univlille.iut.SAE.labyrinthe.vue.Menu;
-import fr.univlille.iut.SAE.labyrinthe.vue.NouveauJoueurVue;
-import fr.univlille.iut.SAE.labyrinthe.vue.VueLab;
-import fr.univlille.iut.SAE.labyrinthe.vue.VueModeLibre;
+import fr.univlille.iut.SAE.labyrinthe.vue.AppManager;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
-public class App extends Application{
+/**
+ * Classe principale de l'application Labyrinthe avec interface JavaFX
+ */
+public class App extends Application {
     @Override
-    public void start(Stage stage){
-        VueLab v = new VueLab(new LabyrintheModele(30, 30, 30));
+    public void start(Stage primaryStage) {
+        AppManager appManager = new AppManager();
+        appManager.start(primaryStage);
+    }
+    
+    public static void main(String[] args) {
+        launch(args);
     }
 }

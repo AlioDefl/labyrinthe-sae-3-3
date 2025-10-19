@@ -18,7 +18,7 @@ import javafx.scene.control.Button;
 
 
 
-public class VueLab extends Stage implements JeuObservateur {
+public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObservateur {
     private Rectangle[][] grille;
     private LabyrintheModele labyrinthe;
     private GridPane grid;
