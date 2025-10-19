@@ -21,7 +21,7 @@ public class Jeu {
         this.partie = partie;
     }
 
-    // Getters et setters simples
+    // Getters et setters
     public Partie getPartie() {
         return partie;
     }

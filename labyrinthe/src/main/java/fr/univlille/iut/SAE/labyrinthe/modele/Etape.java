@@ -30,7 +30,7 @@ public class Etape {
         this.defis = new ArrayList<>();
     }
 
-    // Getters et setters simples
+    // Getters et setters
     public int getNumero() {
         return numero;
     }

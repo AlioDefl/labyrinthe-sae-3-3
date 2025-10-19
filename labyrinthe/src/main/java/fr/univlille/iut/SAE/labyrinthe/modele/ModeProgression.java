@@ -71,14 +71,7 @@ public class ModeProgression extends ModeDeJeu {
         }
     }
 
-    // =======================
-    // Getters et Setters
-    // =======================
-
-    /**
-     * Retourne la liste des étapes.
-     * @return liste des étapes
-     */
+    // Getters et setters
     public List<Etape> getEtapes() {
         return etapes;
     }
@@ -87,10 +80,6 @@ public class ModeProgression extends ModeDeJeu {
         this.etapes = etapes;
     }
 
-    /**
-     * Retourne le labyrinthe actuellement actif.
-     * @return labyrinthe actuel
-     */
     public LabyrintheModele getLabyrintheActuel() {
         return labyrintheActuel;
     }

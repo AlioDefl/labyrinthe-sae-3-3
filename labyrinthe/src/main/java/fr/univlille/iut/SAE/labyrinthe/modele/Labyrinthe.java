@@ -6,8 +6,7 @@ import java.util.List;
 /**
  * Interface représentant un labyrinthe.
  * <p>
- * Un labyrinthe peut être généré, parcouru par un joueur et observé par des
- * observateurs pour suivre l'état du jeu.
+ * Un labyrinthe peut être généré, parcouru par un joueur et observé par des ²observateurs pour suivre l'état du jeu.
  * </p>
  */
 public interface Labyrinthe {
@@ -36,9 +35,7 @@ public interface Labyrinthe {
      */
     void seDeplacer(String direction);
 
-    // =======================
-    // Getters et Setters
-    // =======================
+    // Getters et setters
 
     boolean[][] getGrille();
     void setGrille(boolean[][] grille);

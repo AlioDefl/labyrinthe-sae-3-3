@@ -32,9 +32,7 @@ public class ModeLibre extends ModeDeJeu {
         labyrinthe.genererLaby();
     }
 
-    // =======================
-    // Getters et Setters
-    // =======================
+    // Getters et setters
 
     public int getLargeur() {
         return largeur;

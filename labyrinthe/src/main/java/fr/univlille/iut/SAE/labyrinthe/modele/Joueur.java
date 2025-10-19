@@ -39,7 +39,7 @@ public class Joueur {
         this(nom, 0, 0);
     }
 
-    // Getters et setters simples
+    // Getters et setters
     public String getNom() {
         return nom;
     }

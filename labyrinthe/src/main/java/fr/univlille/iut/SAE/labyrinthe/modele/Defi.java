@@ -42,7 +42,7 @@ public class Defi {
         this.reussi = true;
     }
 
-    // Getters et setters simples, pas besoin de Javadoc détaillé
+    // Getters et setters
     public Difficulte getDifficulte() {
         return difficulte;
     }

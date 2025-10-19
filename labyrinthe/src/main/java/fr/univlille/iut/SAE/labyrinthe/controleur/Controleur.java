@@ -5,10 +5,8 @@ import fr.univlille.iut.SAE.labyrinthe.modele.LabyrintheModele;
 /**
  * Le contrôleur du jeu de labyrinthe.
  * <p>
- * Cette classe fait le lien entre la vue (interface utilisateur)
- * et le modèle ({@link LabyrintheModele}). 
- * Elle reçoit les actions de l'utilisateur (comme les déplacements)
- * et les transmet au modèle pour mise à jour.
+ * Cette classe fait le lien entre la vue (interface utilisateur) et le modèle ({@link LabyrintheModele}). 
+ * Elle reçoit les actions de l'utilisateur et les transmet au modèle pour mise à jour.
  * </p>
  */
 public class Controleur {

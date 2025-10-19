@@ -31,10 +31,7 @@ public class Partie implements Serializable {
         this.joueur = joueur;
     }
 
-    /**
-     * Retourne le joueur associé à la partie.
-     * @return le joueur
-     */
+    // Getters et setters
     public Joueur getJoueur() {
         return joueur;
     }
@@ -43,10 +40,6 @@ public class Partie implements Serializable {
         this.joueur = joueur;
     }
 
-    /**
-     * Retourne le mode de jeu associé à la partie.
-     * @return le mode de jeu
-     */
     public ModeDeJeu getModeDeJeu() {
         return modeDeJeu;
     }

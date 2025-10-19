@@ -100,9 +100,7 @@ public class LabyrintheModele implements Labyrinthe {
         }
     }
 
-    // =======================
-    // Getters et Setters
-    // =======================
+    // Getters et setters
 
     public boolean[][] getGrille() {
         return grille;
