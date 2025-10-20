@@ -34,7 +34,9 @@ public class AppManager extends Application {
         afficherMenuPrincipal();
         
         primaryStage.setTitle("Labyrinthe");
-        primaryStage.setResizable(false);
+        primaryStage.setResizable(true);
+        primaryStage.setMinWidth(600);
+        primaryStage.setMinHeight(400);
         primaryStage.show();
     }
     
@@ -145,6 +147,14 @@ public class AppManager extends Application {
     public void afficherJeu(LabyrintheModele labyrinthe, Difficulte difficulte) {
         JeuVue jeuVue = new JeuVue(this, labyrinthe, difficulte);
         changerScene(jeuVue.getScene());
+    }
+    
+    /**
+     * Connecte un joueur et affiche le menu principal connecté
+     */
+    public void connecterJoueur(Joueur joueur) {
+        this.joueurActuel = joueur;
+        afficherMenuPrincipalConnecte();
     }
     
     // ========== MÉTHODES UTILITAIRES ==========

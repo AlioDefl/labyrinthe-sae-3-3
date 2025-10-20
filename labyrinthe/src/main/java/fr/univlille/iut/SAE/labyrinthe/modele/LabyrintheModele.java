@@ -3,7 +3,7 @@ import fr.univlille.iut.SAE.labyrinthe.modele.JeuObservateur;
 
 import java.util.*;
 
-public class LabyrintheModele implements Labyrinthe {
+public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
     private boolean[][] grille;
     private int largeur;
     private int hauteur;
@@ -11,8 +11,8 @@ public class LabyrintheModele implements Labyrinthe {
     private Coordonnee entree;
     private Coordonnee sortie;
     private Coordonnee positionJoueur;
-    Random rand = new Random();
-    private List<JeuObservateur> observables;
+    transient Random rand = new Random();
+    private transient List<JeuObservateur> observables;
     private boolean reussi;
 
     public LabyrintheModele(int largeur, int hauteur, int pourcentageMur){
@@ -32,6 +32,8 @@ public class LabyrintheModele implements Labyrinthe {
         this.grille = laby;
         this.largeur=largeur;
         this.hauteur=hauteur;
+        this.observables = new ArrayList<>();
+        this.rand = new Random();
     }
 
 
@@ -272,8 +274,22 @@ public class LabyrintheModele implements Labyrinthe {
     }
 
     public void notifyObservers() {
-        for (JeuObservateur observateur : observables) {
+        // Créer une copie de la liste pour éviter la modification concurrente
+        List<JeuObservateur> observateurs = new ArrayList<>(observables);
+        for (JeuObservateur observateur : observateurs) {
             observateur.update(this);
+        }
+    }
+    
+    /**
+     * Réinitialise les observateurs après le chargement
+     */
+    public void reinitialiserObservateurs() {
+        if (observables == null) {
+            observables = new ArrayList<>();
+        }
+        if (rand == null) {
+            rand = new Random();
         }
     }
 }

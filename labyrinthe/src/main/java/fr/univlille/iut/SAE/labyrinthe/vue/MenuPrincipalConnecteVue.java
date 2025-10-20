@@ -27,10 +27,19 @@ public class MenuPrincipalConnecteVue {
         root.setAlignment(Pos.CENTER);
         root.setStyle("-fx-background-color: #f0f0f0;");
         
-        // Titre principal
+        // Titre principal avec nom du joueur
         Label titre = new Label("Labyrinthe");
         titre.setFont(Font.font("Arial", FontWeight.BOLD, 36));
         titre.setTextFill(Color.DARKGRAY);
+        
+        // Informations du joueur connecté
+        Label joueurLabel = new Label("Connecté en tant que : " + appManager.getJoueurActuel().getNom());
+        joueurLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
+        joueurLabel.setTextFill(Color.BLUE);
+        
+        Label scoreLabel = new Label("Score : " + appManager.getJoueurActuel().getScore());
+        scoreLabel.setFont(Font.font("Arial", 14));
+        scoreLabel.setTextFill(Color.DARKGRAY);
         
         // Boutons du menu
         Button jouerButton = creerBouton("Jouer", 200, 50);
@@ -48,7 +57,14 @@ public class MenuPrincipalConnecteVue {
             }
         });
         
-        root.getChildren().addAll(titre, jouerButton, reglagesButton, profilButton);
+        // Bouton de déconnexion
+        Button deconnecterButton = creerBouton("Se déconnecter", 200, 50);
+        deconnecterButton.setOnAction(e -> {
+            appManager.deconnecterJoueur();
+            appManager.afficherMenuPrincipal();
+        });
+        
+        root.getChildren().addAll(titre, joueurLabel, scoreLabel, jouerButton, reglagesButton, profilButton, deconnecterButton);
         
         this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
     }

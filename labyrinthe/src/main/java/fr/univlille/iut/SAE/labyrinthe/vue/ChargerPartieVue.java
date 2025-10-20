@@ -2,6 +2,7 @@ package fr.univlille.iut.SAE.labyrinthe.vue;
 
 import fr.univlille.iut.SAE.labyrinthe.modele.LabyrintheModele;
 import fr.univlille.iut.SAE.labyrinthe.modele.Difficulte;
+import fr.univlille.iut.SAE.labyrinthe.modele.SauvegardePartie;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -10,6 +11,8 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+
+import java.util.List;
 
 /**
  * Vue de chargement d'une partie
@@ -34,58 +37,102 @@ public class ChargerPartieVue {
         titre.setFont(Font.font("Arial", FontWeight.BOLD, 24));
         titre.setTextFill(Color.DARKGRAY);
         
-        // Boutons de difficulté
-        VBox difficultesContainer = new VBox();
-        difficultesContainer.setSpacing(10);
-        difficultesContainer.setAlignment(Pos.CENTER);
-        
-        Button facileButton = creerBoutonDifficulte("Partie facile", 200, 50);
-        Button moyenButton = creerBoutonDifficulte("Partie moyen", 200, 50);
-        Button difficileButton = creerBoutonDifficulte("Partie difficile", 200, 50);
-        
-        // Actions des boutons
-        facileButton.setOnAction(e -> chargerPartie(Difficulte.FACILE));
-        moyenButton.setOnAction(e -> chargerPartie(Difficulte.MOYEN));
-        difficileButton.setOnAction(e -> chargerPartie(Difficulte.DIFFICILE));
-        
-        difficultesContainer.getChildren().addAll(facileButton, moyenButton, difficileButton);
-        
-        // Bouton retour
-        Button quitterButton = creerBouton("Quitter", 150, 40);
-        quitterButton.setOnAction(e -> {
-            // Retourner au mode précédent
-            if (appManager.getJoueurActuel() != null) {
-                appManager.afficherModeProgression();
+        // Vérifier si un joueur est connecté
+        if (appManager.getJoueurActuel() == null) {
+            // Pas de joueur connecté
+            Label messageLabel = new Label("Vous devez être connecté pour charger une partie");
+            messageLabel.setFont(Font.font("Arial", 16));
+            messageLabel.setTextFill(Color.RED);
+            
+            Button retourButton = creerBouton("Retour", 150, 40);
+            retourButton.setOnAction(e -> appManager.afficherSelectionMode());
+            
+            root.getChildren().addAll(titre, messageLabel, retourButton);
+        } else {
+            // Joueur connecté - afficher les sauvegardes disponibles
+            String nomJoueur = appManager.getJoueurActuel().getNom();
+            List<SauvegardePartie> sauvegardes = SauvegardePartie.listerSauvegardes(nomJoueur);
+            
+            if (sauvegardes.isEmpty()) {
+                // Aucune sauvegarde
+                Label messageLabel = new Label("Aucune partie sauvegardée pour " + nomJoueur);
+                messageLabel.setFont(Font.font("Arial", 16));
+                messageLabel.setTextFill(Color.DARKGRAY);
+                
+                Button retourButton = creerBouton("Retour", 150, 40);
+                retourButton.setOnAction(e -> {
+                    if (appManager.getJoueurActuel() != null) {
+                        appManager.afficherModeProgression();
+                    } else {
+                        appManager.afficherModeLibre();
+                    }
+                });
+                
+                root.getChildren().addAll(titre, messageLabel, retourButton);
             } else {
-                appManager.afficherModeLibre();
+                // Afficher les sauvegardes disponibles
+                VBox sauvegardesContainer = new VBox();
+                sauvegardesContainer.setSpacing(10);
+                sauvegardesContainer.setAlignment(Pos.CENTER);
+                
+                for (SauvegardePartie sauvegarde : sauvegardes) {
+                    // Vérifier si la difficulté est débloquée
+                    if (appManager.getJoueurActuel().estDifficulteDebloquee(sauvegarde.getDifficulte())) {
+                        Button sauvegardeButton = creerBoutonSauvegarde(sauvegarde);
+                        sauvegardesContainer.getChildren().add(sauvegardeButton);
+                    }
+                }
+                
+                if (sauvegardesContainer.getChildren().isEmpty()) {
+                    Label messageLabel = new Label("Aucune partie débloquée pour " + nomJoueur);
+                    messageLabel.setFont(Font.font("Arial", 16));
+                    messageLabel.setTextFill(Color.DARKGRAY);
+                    sauvegardesContainer.getChildren().add(messageLabel);
+                }
+                
+                // Bouton retour
+                Button retourButton = creerBouton("Retour", 150, 40);
+                retourButton.setOnAction(e -> {
+                    if (appManager.getJoueurActuel() != null) {
+                        appManager.afficherModeProgression();
+                    } else {
+                        appManager.afficherModeLibre();
+                    }
+                });
+                
+                root.getChildren().addAll(titre, sauvegardesContainer, retourButton);
             }
-        });
-        
-        root.getChildren().addAll(titre, difficultesContainer, quitterButton);
+        }
         
         this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
     }
     
     /**
-     * Charge une partie avec la difficulté spécifiée
+     * Charge une partie depuis une sauvegarde
      */
-    private void chargerPartie(Difficulte difficulte) {
-        // Pour l'instant, on crée un labyrinthe par défaut
-        // Dans une vraie implémentation, on chargerait depuis un fichier
-        LabyrintheModele labyrinthe = new LabyrintheModele(10, 10, 20);
-        appManager.afficherJeu(labyrinthe, difficulte);
+    private void chargerPartie(SauvegardePartie sauvegarde) {
+        // Restaurer le joueur avec ses données de sauvegarde
+        appManager.connecterJoueur(sauvegarde.restaurerJoueur());
+        
+        // Réinitialiser les observateurs du labyrinthe
+        sauvegarde.getLabyrinthe().reinitialiserObservateurs();
+        
+        // Charger le labyrinthe sauvegardé
+        appManager.afficherJeu(sauvegarde.getLabyrinthe(), sauvegarde.getDifficulte());
     }
     
     /**
-     * Crée un bouton de difficulté
+     * Crée un bouton pour une sauvegarde
      */
-    private Button creerBoutonDifficulte(String texte, double largeur, double hauteur) {
+    private Button creerBoutonSauvegarde(SauvegardePartie sauvegarde) {
+        String texte = "Partie " + sauvegarde.getDifficulte().name().toLowerCase() + 
+                      " - Score: " + sauvegarde.getScore();
         Button bouton = new Button(texte);
-        bouton.setPrefSize(largeur, hauteur);
+        bouton.setPrefSize(300, 50);
         bouton.setStyle(
             "-fx-background-color: #e0e0e0; " +
             "-fx-text-fill: #333333; " +
-            "-fx-font-size: 16px; " +
+            "-fx-font-size: 14px; " +
             "-fx-font-weight: bold; " +
             "-fx-border-radius: 5px; " +
             "-fx-background-radius: 5px; " +
@@ -98,7 +145,7 @@ public class ChargerPartieVue {
             bouton.setStyle(
                 "-fx-background-color: #d0d0d0; " +
                 "-fx-text-fill: #333333; " +
-                "-fx-font-size: 16px; " +
+                "-fx-font-size: 14px; " +
                 "-fx-font-weight: bold; " +
                 "-fx-border-radius: 5px; " +
                 "-fx-background-radius: 5px; " +
@@ -111,7 +158,7 @@ public class ChargerPartieVue {
             bouton.setStyle(
                 "-fx-background-color: #e0e0e0; " +
                 "-fx-text-fill: #333333; " +
-                "-fx-font-size: 16px; " +
+                "-fx-font-size: 14px; " +
                 "-fx-font-weight: bold; " +
                 "-fx-border-radius: 5px; " +
                 "-fx-background-radius: 5px; " +
@@ -120,8 +167,12 @@ public class ChargerPartieVue {
             )
         );
         
+        // Action du bouton
+        bouton.setOnAction(e -> chargerPartie(sauvegarde));
+        
         return bouton;
     }
+    
     
     /**
      * Crée un bouton stylisé selon les maquettes

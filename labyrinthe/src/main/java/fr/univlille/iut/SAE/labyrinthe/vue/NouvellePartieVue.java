@@ -34,21 +34,36 @@ public class NouvellePartieVue {
         titre.setFont(Font.font("Arial", FontWeight.BOLD, 24));
         titre.setTextFill(Color.DARKGRAY);
         
-        // Boutons de difficulté
+        // Boutons de difficulté (seulement ceux débloqués)
         VBox difficultesContainer = new VBox();
         difficultesContainer.setSpacing(10);
         difficultesContainer.setAlignment(Pos.CENTER);
         
-        Button facileButton = creerBoutonDifficulte("Facile", 200, 50);
-        Button moyenButton = creerBoutonDifficulte("Moyen", 200, 50);
-        Button difficileButton = creerBoutonDifficulte("Difficile", 200, 50);
-        
-        // Actions des boutons
-        facileButton.setOnAction(e -> creerNouvellePartie(Difficulte.FACILE));
-        moyenButton.setOnAction(e -> creerNouvellePartie(Difficulte.MOYEN));
-        difficileButton.setOnAction(e -> creerNouvellePartie(Difficulte.DIFFICILE));
-        
-        difficultesContainer.getChildren().addAll(facileButton, moyenButton, difficileButton);
+        // Vérifier quelles difficultés sont débloquées
+        if (appManager.getJoueurActuel() != null) {
+            if (appManager.getJoueurActuel().estDifficulteDebloquee(Difficulte.FACILE)) {
+                Button facileButton = creerBoutonDifficulte("Facile", 200, 50);
+                facileButton.setOnAction(e -> creerNouvellePartie(Difficulte.FACILE));
+                difficultesContainer.getChildren().add(facileButton);
+            }
+            
+            if (appManager.getJoueurActuel().estDifficulteDebloquee(Difficulte.MOYEN)) {
+                Button moyenButton = creerBoutonDifficulte("Moyen", 200, 50);
+                moyenButton.setOnAction(e -> creerNouvellePartie(Difficulte.MOYEN));
+                difficultesContainer.getChildren().add(moyenButton);
+            }
+            
+            if (appManager.getJoueurActuel().estDifficulteDebloquee(Difficulte.DIFFICILE)) {
+                Button difficileButton = creerBoutonDifficulte("Difficile", 200, 50);
+                difficileButton.setOnAction(e -> creerNouvellePartie(Difficulte.DIFFICILE));
+                difficultesContainer.getChildren().add(difficileButton);
+            }
+        } else {
+            // Si pas de joueur connecté, afficher seulement facile
+            Button facileButton = creerBoutonDifficulte("Facile", 200, 50);
+            facileButton.setOnAction(e -> creerNouvellePartie(Difficulte.FACILE));
+            difficultesContainer.getChildren().add(facileButton);
+        }
         
         // Bouton retour
         Button quitterButton = creerBouton("Quitter", 150, 40);

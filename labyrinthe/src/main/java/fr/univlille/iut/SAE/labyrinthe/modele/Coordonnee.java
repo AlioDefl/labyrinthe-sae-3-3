@@ -3,7 +3,7 @@ package fr.univlille.iut.SAE.labyrinthe.modele;
 
 import java.util.Objects;
 
-public class Coordonnee {
+public class Coordonnee implements java.io.Serializable {
     private int x;
     private int y;
 

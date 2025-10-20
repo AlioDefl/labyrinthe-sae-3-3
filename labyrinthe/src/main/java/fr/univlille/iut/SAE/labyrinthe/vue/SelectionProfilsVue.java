@@ -44,7 +44,7 @@ public class SelectionProfilsVue {
         for (Joueur joueur : joueurs) {
             Button profilButton = creerBoutonProfil(joueur.getNom(), 200, 40);
             profilButton.setOnAction(e -> {
-                appManager.afficherProfilDetaille(joueur);
+                appManager.connecterJoueur(joueur);
             });
             profilsContainer.getChildren().add(profilButton);
         }

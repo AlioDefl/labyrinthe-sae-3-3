@@ -4,6 +4,7 @@ import fr.univlille.iut.SAE.labyrinthe.controleur.Controleur;
 import fr.univlille.iut.SAE.labyrinthe.modele.Coordonnee;
 import fr.univlille.iut.SAE.labyrinthe.modele.Difficulte;
 import fr.univlille.iut.SAE.labyrinthe.modele.LabyrintheModele;
+import fr.univlille.iut.SAE.labyrinthe.modele.SauvegardePartie;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -38,7 +39,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
     private int score = 0;
     private int coupsJoues = 0;
     private int coupsRestants;
-    private int tailleCase = 40;
+    private int tailleCase = 30; // Réduire pour les grandes cartes
     
     public JeuVue(AppManager appManager, LabyrintheModele labyrinthe, Difficulte difficulte) {
         this.appManager = appManager;
@@ -52,6 +53,12 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         labyrinthe.genererLaby();
         creerInterface();
         labyrinthe.add(this);
+        
+        // Sauvegarder la partie au début
+        if (appManager.getJoueurActuel() != null) {
+            SauvegardePartie sauvegarde = new SauvegardePartie(appManager.getJoueurActuel(), difficulte, labyrinthe);
+            sauvegarde.sauvegarder();
+        }
     }
     
     private void creerInterface() {
@@ -81,7 +88,17 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         
         root.getChildren().addAll(jeuContainer, statsContainer);
         
-        this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
+        // Calculer la taille de la fenêtre basée sur la taille du labyrinthe
+        int largeurLabyrinthe = labyrinthe.getLargeur();
+        int hauteurLabyrinthe = labyrinthe.getHauteur();
+        
+        // Ajuster la taille des cases selon la taille du labyrinthe
+        ajusterTailleCases(largeurLabyrinthe, hauteurLabyrinthe);
+        
+        int largeurFenetre = Math.max(800, largeurLabyrinthe * tailleCase + 300); // +300 pour les stats
+        int hauteurFenetre = Math.max(600, hauteurLabyrinthe * tailleCase + 100);
+        
+        this.scene = new Scene(root, largeurFenetre, hauteurFenetre);
     }
     
     /**
@@ -120,6 +137,21 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         // Contrôles de déplacement
         VBox controlesContainer = creerControlesContainer();
         
+        // Boutons d'action
+        VBox boutonsContainer = new VBox();
+        boutonsContainer.setSpacing(10);
+        boutonsContainer.setAlignment(Pos.CENTER);
+        
+        // Bouton sauvegarder
+        Button sauvegarderButton = creerBouton("Sauvegarder", 150, 40);
+        sauvegarderButton.setOnAction(e -> {
+            if (appManager.getJoueurActuel() != null) {
+                SauvegardePartie sauvegarde = new SauvegardePartie(appManager.getJoueurActuel(), difficulte, labyrinthe);
+                sauvegarde.sauvegarder();
+                System.out.println("Partie sauvegardée !");
+            }
+        });
+        
         // Bouton quitter
         Button quitterButton = creerBouton("Quitter", 150, 40);
         quitterButton.setOnAction(e -> {
@@ -127,7 +159,9 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
             appManager.afficherSelectionMode();
         });
         
-        statsContainer.getChildren().addAll(statsTitre, statsVBox, controlesContainer, quitterButton);
+        boutonsContainer.getChildren().addAll(sauvegarderButton, quitterButton);
+        
+        statsContainer.getChildren().addAll(statsTitre, statsVBox, controlesContainer, boutonsContainer);
         
         return statsContainer;
     }
@@ -239,6 +273,23 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
     }
     
     /**
+     * Ajuste la taille des cases selon la taille du labyrinthe
+     */
+    private void ajusterTailleCases(int largeur, int hauteur) {
+        int maxDimension = Math.max(largeur, hauteur);
+        
+        if (maxDimension <= 10) {
+            tailleCase = 40;
+        } else if (maxDimension <= 20) {
+            tailleCase = 30;
+        } else if (maxDimension <= 30) {
+            tailleCase = 20;
+        } else {
+            tailleCase = 15;
+        }
+    }
+    
+    /**
      * Initialise la grille du labyrinthe
      */
     private void initialiserGrille() {
@@ -311,6 +362,16 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
             System.out.println("Félicitations ! Vous avez gagné !");
             // Calculer le score basé sur les coups restants
             score += coupsRestants * 10;
+            
+            // Valider le défi pour le joueur connecté
+            if (appManager.getJoueurActuel() != null) {
+                appManager.getJoueurActuel().validerDefi(difficulte);
+                
+                // Sauvegarder la partie
+                SauvegardePartie sauvegarde = new SauvegardePartie(appManager.getJoueurActuel(), difficulte, labyrinthe);
+                sauvegarde.sauvegarder();
+            }
+            
             labyrinthe.remove(this);
             appManager.afficherSelectionMode();
             return;

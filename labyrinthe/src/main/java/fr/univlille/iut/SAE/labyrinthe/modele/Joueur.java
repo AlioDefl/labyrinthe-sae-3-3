@@ -5,12 +5,15 @@ public class Joueur {
     public String nom;
     public int score;
     public int etapeMax;
+    public boolean[] difficultesDebloquees;
     
     
     public Joueur(String nom, int score, int etapeMax) {
         this.nom = nom;
         this.score = score;
         this.etapeMax = etapeMax;
+        this.difficultesDebloquees = new boolean[3]; // FACILE, MOYEN, DIFFICILE
+        this.difficultesDebloquees[0] = true; // Le niveau facile est toujours débloqué
     }
 
     public Joueur(String nom) {
@@ -40,8 +43,46 @@ public class Joueur {
     public void ajouterScore(int point) {
         this.score += point;
     }
-
-    //public void ValiderDefi(Defi d) {
+    
+    /**
+     * Vérifie si une difficulté est débloquée
+     */
+    public boolean estDifficulteDebloquee(Difficulte difficulte) {
+        return difficultesDebloquees[difficulte.ordinal()];
+    }
+    
+    /**
+     * Débloque une difficulté
+     */
+    public void debloquerDifficulte(Difficulte difficulte) {
+        difficultesDebloquees[difficulte.ordinal()] = true;
+    }
+    
+    /**
+     * Valide un défi et met à jour la progression
+     */
+    public void validerDefi(Difficulte difficulte) {
+        // Ajouter des points selon la difficulté
+        switch (difficulte) {
+            case FACILE:
+                ajouterScore(100);
+                break;
+            case MOYEN:
+                ajouterScore(200);
+                break;
+            case DIFFICILE:
+                ajouterScore(300);
+                break;
+        }
         
-    //}
+        // Mettre à jour l'étape maximale
+        if (difficulte.ordinal() + 1 > etapeMax) {
+            etapeMax = difficulte.ordinal() + 1;
+        }
+        
+        // Débloquer la difficulté suivante si nécessaire
+        if (difficulte.ordinal() < 2) { // Pas la dernière difficulté
+            debloquerDifficulte(Difficulte.values()[difficulte.ordinal() + 1]);
+        }
+    }
 }
