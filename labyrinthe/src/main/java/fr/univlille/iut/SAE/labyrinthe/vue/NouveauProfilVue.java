@@ -18,6 +18,7 @@ public class NouveauProfilVue {
     private Scene scene;
     private AppManager appManager;
     private TextField nomField;
+    private Label erreurLabel;
     
     public NouveauProfilVue(AppManager appManager) {
         this.appManager = appManager;
@@ -31,7 +32,7 @@ public class NouveauProfilVue {
         root.setStyle("-fx-background-color: #f0f0f0;");
         
         // Titre
-        Label titre = new Label("Nouveau profil");
+        Label titre = new Label("Nouveau Profil");
         titre.setFont(Font.font("Arial", FontWeight.BOLD, 24));
         titre.setTextFill(Color.DARKGRAY);
         
@@ -40,13 +41,13 @@ public class NouveauProfilVue {
         saisieContainer.setSpacing(10);
         saisieContainer.setAlignment(Pos.CENTER);
         
-        Label nomLabel = new Label("Nom du profil :");
+        Label nomLabel = new Label("Nom du joueur :");
         nomLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
         nomLabel.setTextFill(Color.DARKGRAY);
         
         nomField = new TextField();
-        nomField.setPromptText("Entrez le nom du profil");
-        nomField.setPrefSize(250, 35);
+        nomField.setPromptText("Entrez votre nom");
+        nomField.setPrefSize(200, 35);
         nomField.setStyle(
             "-fx-font-size: 14px; " +
             "-fx-border-radius: 5px; " +
@@ -56,17 +57,21 @@ public class NouveauProfilVue {
             "-fx-padding: 5px;"
         );
         
-        saisieContainer.getChildren().addAll(nomLabel, nomField);
+        erreurLabel = new Label();
+        erreurLabel.setFont(Font.font("Arial", 14));
+        erreurLabel.setTextFill(Color.RED);
+        
+        saisieContainer.getChildren().addAll(nomLabel, nomField, erreurLabel);
         
         // Boutons
-        Button creerButton = creerBouton("Créer", 150, 40);
-        Button quitterButton = creerBouton("Quitter", 150, 40);
+        Button creerButton = creerBouton("Créer le profil", 200, 50);
+        Button retourButton = creerBouton("Retour", 200, 50);
         
         // Actions des boutons
         creerButton.setOnAction(e -> creerProfil());
-        quitterButton.setOnAction(e -> appManager.afficherSelectionProfils());
+        retourButton.setOnAction(e -> appManager.afficherSelectionProfils());
         
-        root.getChildren().addAll(titre, saisieContainer, creerButton, quitterButton);
+        root.getChildren().addAll(titre, saisieContainer, creerButton, retourButton);
         
         this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
     }
@@ -78,25 +83,24 @@ public class NouveauProfilVue {
         String nom = nomField.getText().trim();
         
         if (nom.isEmpty()) {
-            System.out.println("Le nom du profil ne peut pas être vide");
+            erreurLabel.setText("Veuillez entrer un nom");
             return;
         }
         
         // Vérifier si le nom existe déjà
-        boolean nomExiste = appManager.getJoueurs().stream()
-            .anyMatch(joueur -> joueur.getNom().equalsIgnoreCase(nom));
-        
-        if (nomExiste) {
-            System.out.println("Un profil avec ce nom existe déjà");
-            return;
+        for (Joueur joueur : appManager.getJoueurs()) {
+            if (joueur.getNom().equalsIgnoreCase(nom)) {
+                erreurLabel.setText("Ce nom existe déjà");
+                return;
+            }
         }
         
         // Créer le nouveau joueur
-        Joueur nouveauJoueur = new Joueur(nom);
+        Joueur nouveauJoueur = new Joueur(nom, 0, 0);
         appManager.ajouterJoueur(nouveauJoueur);
         
-        // Retourner à la sélection des profils
-        appManager.afficherSelectionProfils();
+        // Connecter le joueur
+        appManager.connecterJoueur(nouveauJoueur);
     }
     
     /**

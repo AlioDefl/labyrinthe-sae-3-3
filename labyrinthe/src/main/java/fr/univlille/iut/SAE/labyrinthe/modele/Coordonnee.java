@@ -2,15 +2,7 @@ package fr.univlille.iut.SAE.labyrinthe.modele;
 
 import java.util.Objects;
 
-/**
- * Représente une coordonnée dans le labyrinthe avec des positions x et y.
- * <p>
- * Cette classe permet de stocker et manipuler les coordonnées d'une cellule
- * ou d'un point dans le labyrinthe.
- * </p>
- */
-public class Coordonnee {
-    
+public class Coordonnee implements java.io.Serializable {
     private int x;
     private int y;
 

@@ -6,6 +6,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -20,6 +21,8 @@ public class ModeLibreVue {
     private AppManager appManager;
     private TextField longueurField;
     private TextField largeurField;
+    private Slider pourcentageSlider;
+    private Label pourcentageLabel;
     
     public ModeLibreVue(AppManager appManager) {
         this.appManager = appManager;
@@ -88,7 +91,35 @@ public class ModeLibreVue {
         
         largeurContainer.getChildren().addAll(largeurLabel, largeurField);
         
-        parametresContainer.getChildren().addAll(longueurContainer, largeurContainer);
+        // Pourcentage de murs
+        VBox pourcentageContainer = new VBox();
+        pourcentageContainer.setSpacing(5);
+        pourcentageContainer.setAlignment(Pos.CENTER);
+        
+        Label pourcentageTitreLabel = new Label("Pourcentage de murs :");
+        pourcentageTitreLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
+        pourcentageTitreLabel.setTextFill(Color.DARKGRAY);
+        
+        pourcentageSlider = new Slider(10, 50, 20);
+        pourcentageSlider.setShowTickLabels(true);
+        pourcentageSlider.setShowTickMarks(true);
+        pourcentageSlider.setMajorTickUnit(10);
+        pourcentageSlider.setMinorTickCount(1);
+        pourcentageSlider.setPrefWidth(200);
+        
+        pourcentageLabel = new Label("20%");
+        pourcentageLabel.setFont(Font.font("Arial", 14));
+        pourcentageLabel.setTextFill(Color.DARKGRAY);
+        
+        // Mise à jour du label quand le slider change
+        pourcentageSlider.valueProperty().addListener((obs, oldVal, newVal) -> {
+            int valeur = (int) Math.round(newVal.doubleValue());
+            pourcentageLabel.setText(valeur + "%");
+        });
+        
+        pourcentageContainer.getChildren().addAll(pourcentageTitreLabel, pourcentageSlider, pourcentageLabel);
+        
+        parametresContainer.getChildren().addAll(longueurContainer, largeurContainer, pourcentageContainer);
         
         // Boutons
         Button jouerButton = creerBouton("Jouer", 200, 50);
@@ -112,6 +143,7 @@ public class ModeLibreVue {
         try {
             int longueur = Integer.parseInt(longueurField.getText().trim());
             int largeur = Integer.parseInt(largeurField.getText().trim());
+            int pourcentage = (int) Math.round(pourcentageSlider.getValue());
             
             if (longueur < 5 || longueur > 50 || largeur < 5 || largeur > 50) {
                 System.out.println("Les dimensions doivent être entre 5 et 50");
@@ -119,7 +151,7 @@ public class ModeLibreVue {
             }
             
             // Créer le labyrinthe avec les paramètres
-            LabyrintheModele labyrinthe = new LabyrintheModele(longueur, largeur, 20);
+            LabyrintheModele labyrinthe = new LabyrintheModele(longueur, largeur, pourcentage);
             
             // Lancer le jeu (difficulté libre)
             appManager.afficherJeu(labyrinthe, Difficulte.FACILE);

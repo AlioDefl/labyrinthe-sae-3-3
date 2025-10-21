@@ -3,15 +3,7 @@ import fr.univlille.iut.SAE.labyrinthe.modele.JeuObservateur;
 
 import java.util.*;
 
-/**
- * Implémentation d'un labyrinthe modélisé avec une grille de murs et de cases vides.
- * <p>
- * Permet de générer un labyrinthe aléatoire, de déplacer un joueur et de notifier
- * des observateurs de l'état du labyrinthe.
- * </p>
- */
-public class LabyrintheModele implements Labyrinthe {
-
+public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
     private boolean[][] grille;
     private int largeur;
     private int hauteur;
@@ -19,8 +11,8 @@ public class LabyrintheModele implements Labyrinthe {
     private Coordonnee entree;
     private Coordonnee sortie;
     private Coordonnee positionJoueur;
-    private Random rand = new Random();
-    private List<JeuObservateur> observables;
+    transient Random rand = new Random();
+    private transient List<JeuObservateur> observables;
     private boolean reussi;
 
     /**
@@ -51,8 +43,10 @@ public class LabyrintheModele implements Labyrinthe {
      */
     public LabyrintheModele(boolean[][] laby, int largeur, int hauteur) {
         this.grille = laby;
-        this.largeur = largeur;
-        this.hauteur = hauteur;
+        this.largeur=largeur;
+        this.hauteur=hauteur;
+        this.observables = new ArrayList<>();
+        this.rand = new Random();
     }
 
     @Override
@@ -161,23 +155,23 @@ public class LabyrintheModele implements Labyrinthe {
         return observables;
     }
 
-    public void setObservables(List<JeuObservateur> observables) {
-        this.observables = observables;
+    public void notifyObservers() {
+        // Créer une copie de la liste pour éviter la modification concurrente
+        List<JeuObservateur> observateurs = new ArrayList<>(observables);
+        for (JeuObservateur observateur : observateurs) {
+            observateur.update(this);
+        }
     }
-
-    public boolean isReussi() {
-        return reussi;
-    }
-
-    public void setReussi(boolean reussi) {
-        this.reussi = reussi;
-    }
-
-    public Random getRand() {
-        return rand;
-    }
-
-    public void setRand(Random rand) {
-        this.rand = rand;
+    
+    /**
+     * Réinitialise les observateurs après le chargement
+     */
+    public void reinitialiserObservateurs() {
+        if (observables == null) {
+            observables = new ArrayList<>();
+        }
+        if (rand == null) {
+            rand = new Random();
+        }
     }
 }
