@@ -2,18 +2,35 @@ package fr.univlille.iut.SAE.labyrinthe.modele;
 import java.util.List;
 import java.util.ArrayList;
 
-
-
+/**
+ * Représente une étape dans un parcours de labyrinthe.
+ * <p>
+ * Une étape possède un numéro, une liste de défis et un indicateur de réussite.
+ * </p>
+ */
 public class Etape {
+    
+    /** Le numéro de l'étape */
     private int numero;
+    
+    /** La liste des défis de l'étape */
     private List<Defi> defis;
+    
+    /** Indique si l'étape a été réussie */
     private boolean reussi;
 
-    public  Etape(int numero) {
+    /**
+     * Crée une nouvelle étape avec un numéro donné.
+     * La liste des défis est initialisée vide.
+     *
+     * @param numero le numéro de l'étape
+     */
+    public Etape(int numero) {
         this.numero = numero;
         this.defis = new ArrayList<>();
     }
 
+    // Getters et setters
     public int getNumero() {
         return numero;
     }
@@ -34,9 +51,12 @@ public class Etape {
         return reussi;
     }
 
-    public void validerEtape(){
-        for(Defi defi : defis){
-            if(defi.isReussi()){
+    /**
+     * Valide l'étape si au moins un des défis a été réussi.
+     */
+    public void validerEtape() {
+        for (Defi defi : defis) {
+            if (defi.isReussi()) {
                 this.reussi = true;
             }
         }

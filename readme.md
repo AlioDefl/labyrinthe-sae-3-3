@@ -111,6 +111,9 @@ Le labyrinthe est représenté sous forme de <strong>grille</strong>, où chaque
 <li>pom.xml changé et déplacé à la racine</li>  
 <li>création des classes principales de l'uml</li>  
 <li>création du fichier csv pour le mode progression</li>
+<li>Création de test</li>
+li>Intégration de la maquette figma en front</li>
+li>Intégration d'une javadoc</li>
 </ul>
 </span>
 
@@ -118,16 +121,38 @@ Le labyrinthe est représenté sous forme de <strong>grille</strong>, où chaque
 
 ### Tâches attribuées
 
-| Tâche                                                                                                             | Membre du groupe                          |
-|-------------------------------------------------------------------------------------------------------------------|-------------------------------------------|
-| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Création classe</span>                | Alex MARESCAUX, Emile CAMARD, Enzo DEWAME | 
-| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">pom.xml + organisation dossier</span> | Alex MARESCAUX, Matthieu Calesse          |
-| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Csv mode progression</span>           | Alex MARESCAUX                            |
-| <span style="background-color:#FFD700; padding:2px 6px; border-radius:4px; color:black;">Création de la première vue test</span>| Matthieu Calesse                          |
-| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Création Vue Jeu</span>               | Alex Marescaux                            |
+| Tâche                                                                                                                            | Membre du groupe                          |
+|----------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------|
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Implementer le modele + MVC</span>      | Alex MARESCAUX, Emile CAMARD, Enzo DEWAME | 
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">pom.xml + organisation dossier</span>   | Alex MARESCAUX, Matthieu Calesse          |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Csv mode progression</span>             | Alex MARESCAUX                            |
+| <span style="background-color:#FFD700; padding:2px 6px; border-radius:4px; color:black;">Création de la première vue test</span> | Matthieu Calesse                          |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Création Vue Jeu</span>                 | Alex Marescaux                            |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Test</span>                             | Enzo DEWAME                               |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Integration de la maquette</span>       | Aliocha DEFLOU                            |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Intégration d'une java doc</span>       | Emile Camard                              |
+
+
+
+
 
 ### Sur quoi avons-nous bloqué
 
 <span style="background-color:#f5f5f5; padding:6px 10px; border-radius:6px; display:block; color:black;">
 Nous avons un peu de mal à organiser nos branches mais avec de la communication, cela rend le projet plus facile à gérer et rend tout cela plus propre.
 </span>
+
+### Qu'allons-nous faire la semaine prochaine
+
+<span style="background-color:#f5f5f5; padding:6px 10px; border-radius:6px; display:block; color:black;">
+<ul>
+<li>Continuer la java dox</li>  
+<li>Continuer l'intégration de la maquette et la corriger la logique</li>
+<li>Implémenter la possibiliter de charger une partie</li>
+li>Améliorer les tests</li>
+</ul>
+
+
+
+
+
