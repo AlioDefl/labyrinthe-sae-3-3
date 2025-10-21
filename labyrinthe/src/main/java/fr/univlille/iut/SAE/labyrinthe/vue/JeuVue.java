@@ -11,8 +11,11 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
+import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
@@ -34,6 +37,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
     private Label coupsJouesLabel;
     private Label coupsRestantsLabel;
     private Label difficulteLabel;
+    private Pane canvas;
     
     // Statistiques
     private int score = 0;
@@ -50,6 +54,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         this.coupsRestants = labyrinthe.getLargeur() * labyrinthe.getHauteur() / 2;
         
         // Générer le labyrinthe avant de créer l'interface
+
         labyrinthe.genererLaby();
         creerInterface();
         labyrinthe.add(this);
@@ -76,13 +81,15 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         difficulteLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
         difficulteLabel.setTextFill(Color.DARKGRAY);
         
+
         // Grille du labyrinthe
-        gridPane = new GridPane();
-        gridPane.setAlignment(Pos.CENTER);
-        initialiserGrille();
-        
-        jeuContainer.getChildren().addAll(difficulteLabel, gridPane);
-        
+        canvas = new Pane();
+        dessinerLabyrinthe();
+
+        jeuContainer.getChildren().addAll(difficulteLabel, canvas);
+
+
+
         // Zone des statistiques (droite)
         VBox statsContainer = creerStatsContainer();
         
@@ -100,7 +107,83 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         
         this.scene = new Scene(root, largeurFenetre, hauteurFenetre);
     }
-    
+
+    private void dessinerLabyrinthe() {
+        canvas.getChildren().clear();
+        double size = tailleCase; // utiliser la taille des cases dynamique
+        int largeur = labyrinthe.getLargeur();
+        int hauteur = labyrinthe.getHauteur();
+
+        boolean[][] mursV = labyrinthe.getMurVerticaux();
+        boolean[][] mursH = labyrinthe.getMurHorizontaux();
+
+        // murs verticaux internes
+        for (int i = 0; i < largeur - 1; i++) {
+            for (int j = 0; j < hauteur; j++) {
+                if (mursV[i][j]) {
+                    double x = (i + 1) * size;
+                    double y1 = j * size;
+                    double y2 = y1 + size;
+                    Line line = new Line(x, y1, x, y2);
+                    line.setStroke(Color.BLACK);
+                    canvas.getChildren().add(line);
+                }
+            }
+        }
+
+        // murs horizontaux internes
+        for (int j = 0; j < hauteur - 1; j++) {
+            for (int i = 0; i < largeur; i++) {
+                if (mursH[j][i]) {
+                    double x1 = i * size;
+                    double x2 = x1 + size;
+                    double y = (j + 1) * size;
+                    Line line = new Line(x1, y, x2, y);
+                    line.setStroke(Color.BLACK);
+                    canvas.getChildren().add(line);
+                }
+            }
+        }
+
+        // bordures extérieures
+        Line top = new Line(0, 0, largeur * size, 0);
+        Line bottom = new Line(0, hauteur * size, largeur * size, hauteur * size);
+        Line left = new Line(0, 0, 0, hauteur * size);
+        Line right = new Line(largeur * size, 0, largeur * size, hauteur * size);
+
+        top.setStroke(Color.BLACK);
+        bottom.setStroke(Color.BLACK);
+        left.setStroke(Color.BLACK);
+        right.setStroke(Color.BLACK);
+
+        canvas.getChildren().addAll(top, bottom, left, right);
+
+        // Ajouter le joueur au départ
+        Coordonnee positionJoueur = labyrinthe.getPositionJoueur();
+        Circle joueur = new Circle(positionJoueur.getY() * size + size / 2, positionJoueur.getX() * size + size / 2, size / 3, Color.BLUE);
+        canvas.getChildren().add(joueur);
+
+        // entrée (vert)
+        Coordonnee entree = labyrinthe.getEntree();
+        Circle start = new Circle(entree.getY() * size + size / 2, entree.getX() * size + size / 2, size / 3, Color.GREEN);
+        canvas.getChildren().add(start);
+
+        // sortie (rouge)
+        Coordonnee sortie = labyrinthe.getSortie();
+        Circle end = new Circle(
+                sortie.getY() * tailleCase + tailleCase / 2, // x = colonne * taille
+                sortie.getX() * tailleCase + tailleCase / 2, // y = ligne * taille
+                size/3,
+                Color.RED
+        );
+
+        canvas.getChildren().add(end);
+
+        canvas.setPrefSize(largeur * size, hauteur * size);
+    }
+
+
+
     /**
      * Crée le container des statistiques
      */
@@ -276,51 +359,13 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
      * Ajuste la taille des cases selon la taille du labyrinthe
      */
     private void ajusterTailleCases(int largeur, int hauteur) {
-        int maxDimension = Math.max(largeur, hauteur);
-        
-        if (maxDimension <= 10) {
-            tailleCase = 40;
-        } else if (maxDimension <= 20) {
-            tailleCase = 30;
-        } else if (maxDimension <= 30) {
-            tailleCase = 20;
-        } else {
-            tailleCase = 15;
-        }
+        //Ajuster la taille des cases pour que le labyrinthe tienne dans une fenêtre raisonnable
+        int maxLargeur = 600; // Largeur maximale pour le labyrinthe
+        int maxHauteur = 600; // Hauteur maximale pour le labyrinthe
+        tailleCase = Math.min(maxLargeur / largeur, maxHauteur / hauteur);
     }
     
-    /**
-     * Initialise la grille du labyrinthe
-     */
-    private void initialiserGrille() {
-        gridPane.getChildren().clear();
-        boolean[][] lab = labyrinthe.getGrille();
-        Coordonnee pos = labyrinthe.getPositionJoueur();
-        int largeur = labyrinthe.getLargeur();
-        int hauteur = labyrinthe.getHauteur();
-        
-        grille = new Rectangle[largeur][hauteur];
-        
-        for (int i = 0; i < largeur; i++) {
-            for (int j = 0; j < hauteur; j++) {
-                Rectangle rect = new Rectangle(tailleCase, tailleCase);
-                rect.setStroke(Color.BLACK);
-                rect.setStrokeWidth(1);
-                
-                if (i == pos.getX() && j == pos.getY()) {
-                    rect.setFill(Color.RED); // Joueur
-                } else if (i == largeur - 1 && j == hauteur - 1) {
-                    rect.setFill(Color.BLUE); // Sortie
-                } else {
-                    rect.setFill(lab[i][j] ? Color.DARKGRAY : Color.WHITE);
-                }
-                
-                grille[i][j] = rect;
-                gridPane.add(rect, i, j);
-            }
-        }
-    }
-    
+
     /**
      * Met à jour les statistiques affichées
      */
@@ -349,57 +394,49 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         
         return bouton;
     }
-    
+
     @Override
     public void update(LabyrintheModele modele) {
-        boolean[][] lab = modele.getGrille();
-        Coordonnee pos = modele.getPositionJoueur();
         int largeur = modele.getLargeur();
         int hauteur = modele.getHauteur();
-        
-        // Vérifier si le joueur a gagné
+        Coordonnee pos = modele.getPositionJoueur();
+
         if (modele.estReussi()) {
-            System.out.println("Félicitations ! Vous avez gagné !");
-            // Calculer le score basé sur les coups restants
             score += coupsRestants * 10;
-            
-            // Valider le défi pour le joueur connecté
+
             if (appManager.getJoueurActuel() != null) {
                 appManager.getJoueurActuel().validerDefi(difficulte);
-                
-                // Sauvegarder la partie
                 SauvegardePartie sauvegarde = new SauvegardePartie(appManager.getJoueurActuel(), difficulte, labyrinthe);
                 sauvegarde.sauvegarder();
             }
-            
+
             labyrinthe.remove(this);
             appManager.afficherSelectionMode();
             return;
         }
-        
-        // Vérifier si le joueur a perdu (plus de coups)
+
         if (coupsRestants <= 0) {
-            System.out.println("Partie terminée ! Plus de coups disponibles.");
             labyrinthe.remove(this);
             appManager.afficherSelectionMode();
             return;
         }
-        
-        // Mettre à jour la grille
-        for (int i = 0; i < largeur; i++) {
-            for (int j = 0; j < hauteur; j++) {
-                if (i == pos.getX() && j == pos.getY()) {
-                    grille[i][j].setFill(Color.RED); // Joueur
-                } else if (i == largeur - 1 && j == hauteur - 1) {
-                    grille[i][j].setFill(Color.BLUE); // Sortie
-                } else {
-                    // Afficher les murs en gris foncé, les chemins en blanc
-                    grille[i][j].setFill(lab[i][j] ? Color.DARKGRAY : Color.WHITE);
-                }
-            }
-        }
+
+        // Supprimer l'ancien cercle du joueur
+        canvas.getChildren().removeIf(node -> node instanceof Circle && ((Circle) node).getFill().equals(Color.BLUE));
+
+        // Rayon proportionnel à la taille de la case
+        double rayon = tailleCase / 3;
+
+        // Ajouter le nouveau cercle du joueur
+        Circle joueur = new Circle(pos.getY() * tailleCase + tailleCase / 2, pos.getX() * tailleCase + tailleCase / 2, rayon, Color.BLUE);
+        canvas.getChildren().add(joueur);
+
+
+        mettreAJourStats();
     }
-    
+
+
+
     public Scene getScene() {
         return scene;
     }

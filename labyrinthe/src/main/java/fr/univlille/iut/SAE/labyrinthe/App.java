@@ -1,6 +1,7 @@
 package fr.univlille.iut.SAE.labyrinthe;
 
 import fr.univlille.iut.SAE.labyrinthe.vue.AppManager;
+import fr.univlille.iut.SAE.labyrinthe.vue.ModeLibreVue;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
@@ -12,6 +13,8 @@ public class App extends Application {
     public void start(Stage primaryStage) {
         AppManager appManager = new AppManager();
         appManager.start(primaryStage);
+
+
     }
 
     /**

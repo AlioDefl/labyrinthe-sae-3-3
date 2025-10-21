@@ -8,12 +8,15 @@ public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
     private int largeur;
     private int hauteur;
     private int pourcentageMur;
+    private boolean[][] murVerticaux;
+    private boolean[][] murHorizontaux;
     private Coordonnee entree;
     private Coordonnee sortie;
     private Coordonnee positionJoueur;
     transient Random rand = new Random();
     private transient List<JeuObservateur> observables;
     private boolean reussi;
+    public static final Random RAND = new Random();
 
     /**
      * Constructeur principal pour créer un labyrinthe vide avec dimensions et densité de murs.
@@ -27,11 +30,15 @@ public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
         this.hauteur = hauteur;
         this.pourcentageMur = pourcentageMur;
         this.entree = new Coordonnee(0, 0);
-        this.sortie = new Coordonnee(largeur - 1, hauteur - 1);
+        this.sortie = new Coordonnee(hauteur - 1, largeur - 1); // ligne = hauteur-1, colonne = largeur-1
         this.positionJoueur = new Coordonnee(0, 0);
         this.grille = new boolean[largeur][hauteur];
         this.observables = new ArrayList<>();
         this.reussi = false;
+        this.murVerticaux = new boolean[largeur - 1][hauteur];
+        this.murHorizontaux = new boolean[hauteur - 1][largeur];
+
+        initialiserMurs(largeur, hauteur);
     }
 
     /**
@@ -47,6 +54,42 @@ public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
         this.hauteur=hauteur;
         this.observables = new ArrayList<>();
         this.rand = new Random();
+        this.murVerticaux = new boolean[largeur - 1][hauteur];
+        this.murHorizontaux = new boolean[hauteur - 1][largeur];
+
+        initialiserMurs(largeur, hauteur);
+    }
+
+    //Initialiser tout les murs a false
+    public void initialiserMurs(int largeur, int longueur){
+        for (int i = 0; i < largeur - 1; i++) {
+            for (int j = 0; j < hauteur; j++) {
+                murVerticaux[i][j] = true;
+            }
+        }
+        for (int i = 0; i < hauteur - 1; i++) {
+            for (int j = 0; j < largeur; j++) {
+                murHorizontaux[i][j] = true;
+            }
+        }
+
+    }
+
+
+    public boolean[][] getMurVerticaux() {
+        return murVerticaux;
+    }
+
+    public void setMurVerticaux(boolean[][] murVerticaux) {
+        this.murVerticaux = murVerticaux;
+    }
+
+    public boolean[][] getMurHorizontaux() {
+        return murHorizontaux;
+    }
+
+    public void setMurHorizontaux(boolean[][] murHorizontaux) {
+        this.murHorizontaux = murHorizontaux;
     }
 
     public Random getRand() {
@@ -79,12 +122,94 @@ public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
         this.observables.remove(observateur);
     }
 
+
+
     /**
      * Génère un labyrinthe aléatoire en creusant des chemins et ajoutant des murs.
      */
-    public void genererLaby() {
-        // Code de génération du labyrinthe
+    public boolean estMur(int ligne, int colonne, int ligne1, int colonne1) {
+
+        if (!adjacent(ligne, colonne, ligne1, colonne1))
+            throw new RuntimeException();
+
+        if (!positionCorrecte(ligne, colonne) || !positionCorrecte(ligne1, colonne1)) {
+            return true;
+        }
+
+        if (colonne == colonne1) {
+            return murHorizontaux[Math.min(ligne,ligne1)][colonne];
+        }
+        if (ligne == ligne1) {
+            return murVerticaux[Math.min(colonne,colonne1)][ligne];
+        }
+        return true;
     }
+
+    private boolean positionCorrecte(int ligne, int colonne) {
+        return ligne >= 0 && ligne < hauteur && colonne >= 0 && colonne < largeur;
+    }
+
+    private boolean adjacent(int ligne, int colonne, int ligne1, int colonne1) {
+        return (ligne == ligne1 && (colonne == colonne1 - 1 || colonne == colonne1 + 1))
+                || (colonne == colonne1 && (ligne == ligne1 - 1 || ligne == ligne1 + 1));
+    }
+
+
+    //Algorithme de génération de labyrinthe Parfait
+    public void enleverMurs(int ligne1, int colonne1, int ligne2, int colonne2){
+        if(estMur(ligne1, colonne1, ligne2, colonne2)){
+            if(ligne1 == ligne2){
+                murVerticaux[Math.min(colonne1,colonne2)][ligne1] = false;
+            } else if (colonne1 == colonne2) {
+                murHorizontaux[Math.min(ligne1,ligne2)][colonne1] = false;
+            }
+        }
+
+    }
+
+    public List<Coordonnee> voisins(int ligne, int colonne){
+        List<Coordonnee> listeVoisins = new ArrayList<>();
+        if(ligne > 0) listeVoisins.add(new Coordonnee(ligne -1, colonne));
+        if(ligne < hauteur -1) listeVoisins.add(new Coordonnee(ligne +1, colonne));
+        if(colonne > 0) listeVoisins.add(new Coordonnee(ligne, colonne -1));
+        if(colonne < largeur -1) listeVoisins.add(new Coordonnee(ligne, colonne +1));
+        return listeVoisins;
+
+    }
+
+    @Override
+    public void genererLaby() {
+        boolean[][] visite = new boolean[hauteur][largeur];
+        Stack<Coordonnee> pile = new Stack<>();
+
+        Coordonnee start = new Coordonnee(RAND.nextInt(hauteur), RAND.nextInt(largeur));
+        pile.push(start);
+        visite[start.getX()][start.getY()] = true;
+
+        while (!pile.isEmpty()) {
+            Coordonnee current = pile.peek();
+            List<Coordonnee> voisinsNonVisites = voisins(current.getX(), current.getY()).stream()
+                    .filter(c -> !visite[c.getX()][c.getY()])
+                    .toList();
+
+            if (!voisinsNonVisites.isEmpty()) {
+                Coordonnee next = voisinsNonVisites.get(RAND.nextInt(voisinsNonVisites.size()));
+                enleverMurs(current.getX(), current.getY(), next.getX(), next.getY());
+                visite[next.getX()][next.getY()] = true;
+                pile.push(next);
+            } else {
+                pile.pop();
+            }
+        }
+    }
+
+
+
+
+
+
+
+
 
     /**
      * Déplace le joueur dans la direction spécifiée.
@@ -92,8 +217,44 @@ public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
      * @param direction direction du déplacement ("haut", "bas", "gauche", "droite")
      */
     public void seDeplacer(String direction) {
-        // Code de déplacement
+        System.out.println("Déplacement vers: " + direction);
+
+        int ligne = positionJoueur.getX();
+        int colonne = positionJoueur.getY();
+
+        switch (direction.toLowerCase()) {
+            case "haut":
+                if (ligne > 0 && !estMur(ligne, colonne, ligne - 1, colonne)) {
+                    positionJoueur.setX(ligne - 1);
+                }
+                break;
+
+            case "bas":
+                System.out.println("Position avant déplacement: (" + ligne + ", " + colonne + ")");
+                if (ligne < hauteur - 1 && !estMur(ligne, colonne, ligne + 1, colonne)) {
+                    positionJoueur.setX(ligne + 1);
+                }
+                break;
+
+            case "gauche":
+                if (colonne > 0 && !estMur(ligne, colonne, ligne, colonne - 1)) {
+                    positionJoueur.setY(colonne - 1);
+                }
+                break;
+
+            case "droite":
+                if (colonne < largeur - 1 && !estMur(ligne, colonne, ligne, colonne + 1)) {
+                    positionJoueur.setY(colonne + 1);
+                }
+                break;
+
+            default:
+                throw new IllegalArgumentException("Direction invalide: " + direction);
+        }
+
+        notifyObservers();
     }
+
 
     /**
      * Vérifie si le joueur a atteint la sortie.
