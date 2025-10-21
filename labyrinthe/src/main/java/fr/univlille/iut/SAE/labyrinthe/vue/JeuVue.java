@@ -98,15 +98,16 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         // Calculer la taille de la fenêtre basée sur la taille du labyrinthe
         int largeurLabyrinthe = labyrinthe.getLargeur();
         int hauteurLabyrinthe = labyrinthe.getHauteur();
-        
-        // Ajuster la taille des cases selon la taille du labyrinthe
-        ajusterTailleCases(largeurLabyrinthe, hauteurLabyrinthe);
+
+
         
         int largeurFenetre = Math.max(800, largeurLabyrinthe * tailleCase + 300); // +300 pour les stats
         int hauteurFenetre = Math.max(600, hauteurLabyrinthe * tailleCase + 100);
         
         this.scene = new Scene(root, largeurFenetre, hauteurFenetre);
     }
+
+
 
     private void dessinerLabyrinthe() {
         canvas.getChildren().clear();
@@ -354,17 +355,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         
         return bouton;
     }
-    
-    /**
-     * Ajuste la taille des cases selon la taille du labyrinthe
-     */
-    private void ajusterTailleCases(int largeur, int hauteur) {
-        //Ajuster la taille des cases pour que le labyrinthe tienne dans une fenêtre raisonnable
-        int maxLargeur = 600; // Largeur maximale pour le labyrinthe
-        int maxHauteur = 600; // Hauteur maximale pour le labyrinthe
-        tailleCase = Math.min(maxLargeur / largeur, maxHauteur / hauteur);
-    }
-    
+
 
     /**
      * Met à jour les statistiques affichées
