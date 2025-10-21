@@ -101,6 +101,8 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
         this.setHeight(Math.max(hauteurDispo, hauteurTotale) + margeHauteur);
     }
 
+
+
     /**
      * Met à jour l'affichage de la grille selon la position du joueur et l'état du labyrinthe.
      *

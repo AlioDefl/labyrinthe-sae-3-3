@@ -49,6 +49,26 @@ public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
         this.rand = new Random();
     }
 
+    public Random getRand() {
+        return rand;
+    }
+
+    public void setRand(Random rand) {
+        this.rand = rand;
+    }
+
+    public void setObservables(List<JeuObservateur> observables) {
+        this.observables = observables;
+    }
+
+    public boolean isReussi() {
+        return reussi;
+    }
+
+    public void setReussi(boolean reussi) {
+        this.reussi = reussi;
+    }
+
     @Override
     public void add(JeuObservateur observateur) {
         this.observables.add(observateur);
@@ -155,13 +175,6 @@ public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
         return observables;
     }
 
-    public void notifyObservers() {
-        // Créer une copie de la liste pour éviter la modification concurrente
-        List<JeuObservateur> observateurs = new ArrayList<>(observables);
-        for (JeuObservateur observateur : observateurs) {
-            observateur.update(this);
-        }
-    }
     
     /**
      * Réinitialise les observateurs après le chargement
