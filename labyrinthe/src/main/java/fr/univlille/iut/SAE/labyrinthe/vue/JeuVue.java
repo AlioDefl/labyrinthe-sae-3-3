@@ -259,7 +259,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         controlesContainer.setAlignment(Pos.CENTER);
         
         // Bouton haut
-        Button hautButton = creerBoutonControle("H", 40, 40);
+        Button hautButton = creerBoutonControle("^", 40, 40);
         hautButton.setOnAction(e -> {
             controleur.seDeplacer("haut");
             coupsJoues++;
@@ -272,7 +272,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         ligneCentrale.setSpacing(10);
         ligneCentrale.setAlignment(Pos.CENTER);
         
-        Button gaucheButton = creerBoutonControle("G", 40, 40);
+        Button gaucheButton = creerBoutonControle("<", 40, 40);
         gaucheButton.setOnAction(e -> {
             controleur.seDeplacer("gauche");
             coupsJoues++;
@@ -285,7 +285,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         centreButton.setDisable(true);
         centreButton.setStyle("-fx-background-color: transparent;");
         
-        Button droiteButton = creerBoutonControle("D", 40, 40);
+        Button droiteButton = creerBoutonControle(">", 40, 40);
         droiteButton.setOnAction(e -> {
             controleur.seDeplacer("droite");
             coupsJoues++;
@@ -296,7 +296,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         ligneCentrale.getChildren().addAll(gaucheButton, centreButton, droiteButton);
         
         // Bouton bas
-        Button basButton = creerBoutonControle("B", 40, 40);
+        Button basButton = creerBoutonControle("v", 40, 40);
         basButton.setOnAction(e -> {
             controleur.seDeplacer("bas");
             coupsJoues++;

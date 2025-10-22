@@ -316,10 +316,12 @@ public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
      * Notifie tous les observateurs que le labyrinthe a changé.
      */
     public void notifyObservers() {
-        for (JeuObservateur observateur : observables) {
-            observateur.update(this);
+        List<JeuObservateur> copie = new ArrayList<>(observables);
+        for (JeuObservateur obs : copie) {
+            obs.update(this);
         }
     }
+
 
     // Getters et setters
 
