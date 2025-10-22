@@ -3,6 +3,7 @@ package fr.univlille.iut.SAE.labyrinthe.vue;
 import fr.univlille.iut.SAE.labyrinthe.modele.Joueur;
 import fr.univlille.iut.SAE.labyrinthe.modele.Difficulte;
 import fr.univlille.iut.SAE.labyrinthe.modele.LabyrintheModele;
+import fr.univlille.iut.SAE.labyrinthe.modele.ModeDeJeu;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -15,8 +16,9 @@ import java.util.List;
  */
 public class AppManager extends Application {
     private Stage primaryStage;
-    private Joueur joueurActuel;
+    private Joueur joueurActuel = new Joueur("invité", 0, 0);
     private List<Joueur> joueurs;
+    private ModeDeJeu modeDeJeu;
     
     // Constantes pour les dimensions des fenêtres
     private static final int WINDOW_WIDTH = 800;
@@ -26,6 +28,7 @@ public class AppManager extends Application {
     public void start(Stage primaryStage) {
         this.primaryStage = primaryStage;
         this.joueurs = new ArrayList<>();
+        this.modeDeJeu = null;
         
         // Initialiser avec quelques joueurs de test
         initialiserJoueursTest();
@@ -39,7 +42,12 @@ public class AppManager extends Application {
         primaryStage.setMinHeight(400);
         primaryStage.show();
     }
-    
+
+
+    public void quitterApplication() {
+        primaryStage.close();
+    }
+
     /**
      * Initialise quelques joueurs de test pour la démonstration
      */
@@ -100,6 +108,12 @@ public class AppManager extends Application {
         ProfilDetailleVue profilVue = new ProfilDetailleVue(this, joueur);
         changerScene(profilVue.getScene());
     }
+
+    //ReussisVue
+    public void afficherReussis() {
+        ReussisVue reussisVue = new ReussisVue(this);
+        changerScene(reussisVue.getScene());
+    }
     
     /**
      * Affiche la sélection du mode de jeu
@@ -156,9 +170,36 @@ public class AppManager extends Application {
         this.joueurActuel = joueur;
         afficherMenuPrincipalConnecte();
     }
-    
+
+
+
     // ========== MÉTHODES UTILITAIRES ==========
-    
+
+
+    public Stage getPrimaryStage() {
+        return primaryStage;
+    }
+
+    public void setPrimaryStage(Stage primaryStage) {
+        this.primaryStage = primaryStage;
+    }
+
+    public void setJoueurActuel(Joueur joueurActuel) {
+        this.joueurActuel = joueurActuel;
+    }
+
+    public void setJoueurs(List<Joueur> joueurs) {
+        this.joueurs = joueurs;
+    }
+
+    public ModeDeJeu getModeDeJeu() {
+        return modeDeJeu;
+    }
+
+    public void setModeDeJeu(ModeDeJeu modeDeJeu) {
+        this.modeDeJeu = modeDeJeu;
+    }
+
     /**
      * Ajoute un nouveau joueur à la liste
      */

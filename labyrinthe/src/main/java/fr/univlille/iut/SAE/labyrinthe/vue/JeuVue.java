@@ -1,10 +1,7 @@
 package fr.univlille.iut.SAE.labyrinthe.vue;
 
 import fr.univlille.iut.SAE.labyrinthe.controleur.Controleur;
-import fr.univlille.iut.SAE.labyrinthe.modele.Coordonnee;
-import fr.univlille.iut.SAE.labyrinthe.modele.Difficulte;
-import fr.univlille.iut.SAE.labyrinthe.modele.LabyrintheModele;
-import fr.univlille.iut.SAE.labyrinthe.modele.SauvegardePartie;
+import fr.univlille.iut.SAE.labyrinthe.modele.*;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -29,6 +26,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
     private LabyrintheModele labyrinthe;
     private Difficulte difficulte;
     private Controleur controleur;
+
     
     // Composants graphiques
     private Rectangle[][] grille;
@@ -225,14 +223,18 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         VBox boutonsContainer = new VBox();
         boutonsContainer.setSpacing(10);
         boutonsContainer.setAlignment(Pos.CENTER);
+        Label erreurLabel = new Label("");
         
         // Bouton sauvegarder
         Button sauvegarderButton = creerBouton("Sauvegarder", 150, 40);
         sauvegarderButton.setOnAction(e -> {
-            if (appManager.getJoueurActuel() != null) {
+            if (appManager.getJoueurActuel().getNom() != "invité") {
                 SauvegardePartie sauvegarde = new SauvegardePartie(appManager.getJoueurActuel(), difficulte, labyrinthe);
                 sauvegarde.sauvegarder();
                 System.out.println("Partie sauvegardée !");
+            }else {
+                erreurLabel.setText("Erreur, vous devez être connecté pour sauvegarder.");
+                erreurLabel.setTextFill(Color.RED);
             }
         });
         
@@ -243,13 +245,14 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
             appManager.afficherSelectionMode();
         });
         
-        boutonsContainer.getChildren().addAll(sauvegarderButton, quitterButton);
+        boutonsContainer.getChildren().addAll(sauvegarderButton, quitterButton, erreurLabel);
         
         statsContainer.getChildren().addAll(statsTitre, statsVBox, controlesContainer, boutonsContainer);
         
         return statsContainer;
     }
-    
+
+
     /**
      * Crée le container des contrôles de déplacement
      */
@@ -294,7 +297,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         });
         
         ligneCentrale.getChildren().addAll(gaucheButton, centreButton, droiteButton);
-        
+
         // Bouton bas
         Button basButton = creerBoutonControle("v", 40, 40);
         basButton.setOnAction(e -> {
@@ -402,7 +405,8 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
             }
 
             labyrinthe.remove(this);
-            appManager.afficherSelectionMode();
+            appManager.afficherReussis();
+
             return;
         }
 

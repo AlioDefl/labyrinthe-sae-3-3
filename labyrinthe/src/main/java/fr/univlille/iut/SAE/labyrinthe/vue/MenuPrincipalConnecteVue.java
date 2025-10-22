@@ -43,12 +43,10 @@ public class MenuPrincipalConnecteVue {
         
         // Boutons du menu
         Button jouerButton = creerBouton("Jouer", 200, 50);
-        Button reglagesButton = creerBouton("Réglages", 200, 50);
         Button profilButton = creerBouton("Profil", 200, 50);
         
         // Actions des boutons
         jouerButton.setOnAction(e -> appManager.afficherSelectionMode());
-        reglagesButton.setOnAction(e -> System.out.println("Réglages - À implémenter"));
         profilButton.setOnAction(e -> {
             if (appManager.getJoueurActuel() != null) {
                 appManager.afficherProfilDetaille(appManager.getJoueurActuel());
@@ -60,11 +58,10 @@ public class MenuPrincipalConnecteVue {
         // Bouton de déconnexion
         Button deconnecterButton = creerBouton("Se déconnecter", 200, 50);
         deconnecterButton.setOnAction(e -> {
-            appManager.deconnecterJoueur();
             appManager.afficherMenuPrincipal();
         });
         
-        root.getChildren().addAll(titre, joueurLabel, scoreLabel, jouerButton, reglagesButton, profilButton, deconnecterButton);
+        root.getChildren().addAll(titre, joueurLabel, scoreLabel, jouerButton, profilButton, deconnecterButton);
         
         this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
     }

@@ -1,5 +1,6 @@
 package fr.univlille.iut.SAE.labyrinthe.vue;
 
+import fr.univlille.iut.SAE.labyrinthe.App;
 import fr.univlille.iut.SAE.labyrinthe.modele.ModeLibre;
 import fr.univlille.iut.SAE.labyrinthe.modele.Partie;
 import javafx.geometry.Insets;
@@ -94,6 +95,7 @@ public class VueModeLibre extends Stage {
      */
     public void lancerModeLibre(int largeur, int hauteur, int pourcentage) {
         ModeLibre modelibre = new ModeLibre(largeur, hauteur, pourcentage);
+
         modelibre.Lancer();
         this.close();
         VueLab vue = new VueLab(modelibre.getLabyrinthe());

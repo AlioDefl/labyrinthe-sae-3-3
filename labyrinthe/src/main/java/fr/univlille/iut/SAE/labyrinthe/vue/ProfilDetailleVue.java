@@ -58,7 +58,7 @@ public class ProfilDetailleVue {
         
         // Bouton retour
         Button retourButton = creerBouton("Retour", 150, 40);
-        retourButton.setOnAction(e -> appManager.afficherSelectionProfils());
+        retourButton.setOnAction(e -> appManager.afficherMenuPrincipalConnecte());
         
         root.getChildren().addAll(titre, statsContainer, retourButton);
         
