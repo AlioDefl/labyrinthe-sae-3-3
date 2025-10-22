@@ -25,7 +25,10 @@ public class MenuPrincipalVue {
         VBox root = new VBox();
         root.setSpacing(20);
         root.setAlignment(Pos.CENTER);
-        root.setStyle("-fx-background-color: #f0f0f0;");
+
+        //Label connecté en temps que
+        Label connectedAsLabel = new Label("Connecté en tant que : " + appManager.getJoueurActuel().getNom());
+
         
         // Titre principal
         Label titre = new Label("Labyrinthe");
@@ -33,20 +36,23 @@ public class MenuPrincipalVue {
         titre.setTextFill(Color.DARKGRAY);
         
         // Boutons du menu
-        Button jouerButton = creerBouton("Jouer", 200, 50);
-        Button reglagesButton = creerBouton("Réglages", 200, 50);
-        Button seConnecterButton = creerBouton("Se connecter", 200, 50);
-        
+        Button jouerButton = creerBouton("Jouer", 400, 50);
+        Button seConnecterButton = creerBouton("Se connecter / Créer nouveau profil", 400, 50);
+        Button quitterButton = creerBouton("Quitter", 400, 50);
+
+
         // Actions des boutons
         jouerButton.setOnAction(e -> appManager.afficherSelectionMode());
-        reglagesButton.setOnAction(e -> System.out.println("Réglages - À implémenter"));
         seConnecterButton.setOnAction(e -> appManager.afficherSelectionProfils());
-        
-        root.getChildren().addAll(titre, jouerButton, reglagesButton, seConnecterButton);
+        quitterButton.setOnAction(e -> appManager.quitterApplication());
+
+
+
+        root.getChildren().addAll(titre, jouerButton, seConnecterButton, quitterButton, connectedAsLabel);
         
         this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
     }
-    
+
     /**
      * Crée un bouton stylisé selon les maquettes
      */

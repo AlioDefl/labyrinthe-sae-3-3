@@ -25,6 +25,13 @@ public class ModeLibre extends ModeDeJeu {
         this.labyrinthe = new LabyrintheModele(largeur, hauteur, pourcentage);
     }
 
+    public ModeLibre(LabyrintheModele labyrinthe) {
+        this.labyrinthe = labyrinthe;
+        this.largeur = labyrinthe.getLargeur();
+        this.hauteur = labyrinthe.getHauteur();
+        this.pourcentage = labyrinthe.getPourcentageMur();
+    }
+
     /**
      * Lance le labyrinthe en générant les chemins et les murs.
      */

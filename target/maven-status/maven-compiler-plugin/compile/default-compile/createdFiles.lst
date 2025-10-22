@@ -18,6 +18,7 @@ fr/univlille/iut/SAE/labyrinthe/vue/VueModeLibre.class
 fr/univlille/iut/SAE/labyrinthe/modele/Joueur$1.class
 fr/univlille/iut/SAE/labyrinthe/vue/SelectionModeVue.class
 fr/univlille/iut/SAE/labyrinthe/vue/NouveauProfilVue.class
+fr/univlille/iut/SAE/labyrinthe/vue/ReussisVue.class
 fr/univlille/iut/SAE/labyrinthe/vue/ChargerPartieVue.class
 fr/univlille/iut/SAE/labyrinthe/vue/JeuObservateur.class
 fr/univlille/iut/SAE/labyrinthe/modele/ModeDeJeu.class

@@ -2,6 +2,7 @@ package fr.univlille.iut.SAE.labyrinthe.vue;
 
 import fr.univlille.iut.SAE.labyrinthe.modele.LabyrintheModele;
 import fr.univlille.iut.SAE.labyrinthe.modele.Difficulte;
+import fr.univlille.iut.SAE.labyrinthe.modele.ModeLibre;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -123,15 +124,14 @@ public class ModeLibreVue {
         
         // Boutons
         Button jouerButton = creerBouton("Jouer", 200, 50);
-        Button chargerPartieButton = creerBouton("Charger une partie", 200, 50);
         Button quitterButton = creerBouton("Quitter", 200, 50);
         
         // Actions des boutons
         jouerButton.setOnAction(e -> lancerJeu());
-        chargerPartieButton.setOnAction(e -> appManager.afficherChargerPartie());
         quitterButton.setOnAction(e -> appManager.afficherSelectionMode());
+
         
-        root.getChildren().addAll(titre, parametresContainer, jouerButton, chargerPartieButton, quitterButton);
+        root.getChildren().addAll(titre, parametresContainer, jouerButton, quitterButton);
         
         this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
     }
@@ -152,7 +152,8 @@ public class ModeLibreVue {
             
             // Créer le labyrinthe avec les paramètres
             LabyrintheModele labyrinthe = new LabyrintheModele(longueur, largeur, pourcentage);
-            
+
+            appManager.setModeDeJeu(new ModeLibre(labyrinthe));
             // Lancer le jeu (difficulté libre)
             appManager.afficherJeu(labyrinthe, Difficulte.FACILE);
             
