@@ -4,7 +4,7 @@ fr/univlille/iut/SAE/labyrinthe/vue/ChoixModeVue.class
 fr/univlille/iut/SAE/labyrinthe/vue/VueLab.class
 fr/univlille/iut/SAE/labyrinthe/modele/Joueur.class
 fr/univlille/iut/SAE/labyrinthe/vue/ModeProgressionVue.class
-fr/univlille/iut/SAE/labyrinthe/vue/NouvellePartieVue$1.class
+fr/univlille/iut/SAE/labyrinthe/vue/EtapeVue.class
 fr/univlille/iut/SAE/labyrinthe/vue/AppManager.class
 fr/univlille/iut/SAE/labyrinthe/App.class
 fr/univlille/iut/SAE/labyrinthe/modele/Jeu.class
@@ -22,9 +22,8 @@ fr/univlille/iut/SAE/labyrinthe/vue/ReussisVue.class
 fr/univlille/iut/SAE/labyrinthe/vue/ChargerPartieVue.class
 fr/univlille/iut/SAE/labyrinthe/vue/JeuObservateur.class
 fr/univlille/iut/SAE/labyrinthe/modele/ModeDeJeu.class
-fr/univlille/iut/SAE/labyrinthe/vue/NouvellePartieVue.class
 fr/univlille/iut/SAE/labyrinthe/vue/SelectionProfilsVue.class
-fr/univlille/iut/SAE/labyrinthe/vue/Menu.class
+fr/univlille/iut/SAE/labyrinthe/vue/defisVue.class
 fr/univlille/iut/SAE/labyrinthe/modele/Labyrinthe.class
 fr/univlille/iut/SAE/labyrinthe/vue/ProfilDetailleVue.class
 fr/univlille/iut/SAE/labyrinthe/vue/MenuPrincipalVue.class

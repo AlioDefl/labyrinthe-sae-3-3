@@ -31,11 +31,17 @@ public class ModeProgressionVue {
         Label titre = new Label("Mode progression");
         titre.setFont(Font.font("Arial", FontWeight.BOLD, 24));
         titre.setTextFill(Color.DARKGRAY);
+
+        //Joueur actuel
+        Label joueurLabel = new Label("Joueur : " + appManager.getJoueurActuel().getNom());
+        joueurLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
+        joueurLabel.setTextFill(Color.BLUE);
+        root.getChildren().addAll(joueurLabel);
         
         // Boutons
         Button chargerPartieButton = creerBouton("Charger une partie", 200, 50);
         Button nouvellePartieButton = creerBouton("Nouvelle partie", 200, 50);
-        Button quitterButton = creerBouton("Quitter", 200, 50);
+        Button quitterButton = creerBouton("Retour", 200, 50);
         
         // Actions des boutons
         chargerPartieButton.setOnAction(e -> appManager.afficherChargerPartie());

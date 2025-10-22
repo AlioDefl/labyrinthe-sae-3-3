@@ -17,6 +17,7 @@ public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
     private transient List<JeuObservateur> observables;
     private boolean reussi;
     public static final Random RAND = new Random();
+    public int etapeActuelle;
 
     /**
      * Constructeur principal pour créer un labyrinthe vide avec dimensions et densité de murs.
@@ -39,6 +40,27 @@ public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
         this.murHorizontaux = new boolean[hauteur - 1][largeur];
 
         initialiserMurs(largeur, hauteur);
+    }
+
+    public LabyrintheModele(int largeur, int hauteur, int pourcentageMur, int etapeActuelle) {
+        this.largeur = largeur;
+        this.hauteur = hauteur;
+        this.pourcentageMur = pourcentageMur;
+        this.entree = new Coordonnee(0, 0);
+        this.sortie = new Coordonnee(hauteur - 1, largeur - 1); // ligne = hauteur-1, colonne = largeur-1
+        this.positionJoueur = new Coordonnee(0, 0);
+        this.grille = new boolean[largeur][hauteur];
+        this.observables = new ArrayList<>();
+        this.reussi = false;
+        this.murVerticaux = new boolean[largeur - 1][hauteur];
+        this.murHorizontaux = new boolean[hauteur - 1][largeur];
+        this.etapeActuelle = etapeActuelle;
+
+        initialiserMurs(largeur, hauteur);
+    }
+
+    public int getEtapeActuelle() {
+        return etapeActuelle;
     }
 
     /**
@@ -110,6 +132,7 @@ public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
 
     public void setReussi(boolean reussi) {
         this.reussi = reussi;
+        this.positionJoueur = new Coordonnee(0, 0);
     }
 
     @Override

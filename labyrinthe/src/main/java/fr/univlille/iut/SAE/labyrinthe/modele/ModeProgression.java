@@ -11,7 +11,7 @@ import java.util.ArrayList;
  * Chaque étape contient plusieurs défis, et chaque défi possède son propre labyrinthe.
  * Les étapes peuvent être chargées depuis un fichier CSV.
  */
-public class ModeProgression extends ModeDeJeu {
+public class ModeProgression implements ModeDeJeu {
 
     private List<Etape> etapes;
     private LabyrintheModele labyrintheActuel;
@@ -22,7 +22,8 @@ public class ModeProgression extends ModeDeJeu {
      */
     public ModeProgression() {
         this.etapes = new ArrayList<>();
-        this.labyrintheActuel = etapes.get(0).getDefis().get(0).getLabyrinthe();
+        this.labyrintheActuel = null;
+        chargerDepuisCSV("labyrinthe/docs/ressources/mode_progression.csv");
     }
 
     /**
@@ -58,7 +59,7 @@ public class ModeProgression extends ModeDeJeu {
                 int idx = Math.max(0, Math.min(Difficulte.values().length - 1, numeroDefi - 1));
                 Defi defi = new Defi(
                         Difficulte.getDifficulte(idx),
-                        new LabyrintheModele(largeur, hauteur, pourcentageMurs)
+                        new LabyrintheModele(largeur, hauteur, pourcentageMurs, etapeCourante), etapeCourante
                 );
                 etapeEnCours.getDefis().add(defi);
             }
@@ -72,9 +73,6 @@ public class ModeProgression extends ModeDeJeu {
     }
 
     // Getters et setters
-    public List<Etape> getEtapes() {
-        return etapes;
-    }
 
     public void setEtapes(List<Etape> etapes) {
         this.etapes = etapes;
@@ -87,4 +85,30 @@ public class ModeProgression extends ModeDeJeu {
     public void setLabyrintheActuel(LabyrintheModele labyrintheActuel) {
         this.labyrintheActuel = labyrintheActuel;
     }
+
+    @Override
+    public LabyrintheModele lancerLabyrinthe() {
+        return null;
+    }
+
+    @Override
+    public void demarrer() {
+
+    }
+
+    @Override
+    public List<Etape> getEtapes() {
+        return etapes;
+    }
+
+    public Etape getEtape(int etape) {
+        for (Etape e : etapes) {
+            if (e.getNumero() == etape) {
+                return e;
+            }
+        }
+        return null;
+    }
+
+
 }

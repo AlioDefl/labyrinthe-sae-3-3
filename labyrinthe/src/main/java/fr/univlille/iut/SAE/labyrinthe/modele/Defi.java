@@ -20,6 +20,8 @@ public class Defi {
     
     /** Nombre d'essais effectués pour ce défi */
     public int nbEssais;
+
+    public int etapeAssociee;
     
     /**
      * Crée un nouveau défi avec une difficulté et un labyrinthe.
@@ -28,11 +30,21 @@ public class Defi {
      * @param difficulte la difficulté du défi
      * @param labyrinthe le labyrinthe associé
      */
-    public Defi(Difficulte difficulte, LabyrintheModele labyrinthe) {
+    public Defi(Difficulte difficulte, LabyrintheModele labyrinthe, int etapeAssociee) {
         this.difficulte = difficulte;
         this.labyrinthe = labyrinthe;
         this.reussi = false;
         this.nbEssais = 0;
+        this.etapeAssociee = etapeAssociee;
+
+    }
+
+    public String getNomDifficulte() {
+        return difficulte.toString();
+    }
+
+    public String estReussi() {
+        return reussi ? "Réussi" : "Non réussi";
     }
 
     /**

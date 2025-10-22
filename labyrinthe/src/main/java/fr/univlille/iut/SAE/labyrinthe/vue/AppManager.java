@@ -1,9 +1,6 @@
 package fr.univlille.iut.SAE.labyrinthe.vue;
 
-import fr.univlille.iut.SAE.labyrinthe.modele.Joueur;
-import fr.univlille.iut.SAE.labyrinthe.modele.Difficulte;
-import fr.univlille.iut.SAE.labyrinthe.modele.LabyrintheModele;
-import fr.univlille.iut.SAE.labyrinthe.modele.ModeDeJeu;
+import fr.univlille.iut.SAE.labyrinthe.modele.*;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -62,7 +59,7 @@ public class AppManager extends Application {
     /**
      * Change la scène actuelle
      */
-    private void changerScene(Scene nouvelleScene) {
+    public void changerScene(Scene nouvelleScene) {
         primaryStage.setScene(nouvelleScene);
     }
     
@@ -90,6 +87,12 @@ public class AppManager extends Application {
     public void afficherSelectionProfils() {
         SelectionProfilsVue profilsVue = new SelectionProfilsVue(this);
         changerScene(profilsVue.getScene());
+    }
+
+    //Afficher les defis d'une etapes
+    public void afficherDefi(int etape) {
+        defisVue defisVue = new defisVue(this, etape);
+        changerScene(defisVue.getScene());
     }
     
     /**
@@ -143,8 +146,9 @@ public class AppManager extends Application {
      * Affiche la sélection de difficulté pour une nouvelle partie
      */
     public void afficherNouvellePartie() {
-        NouvellePartieVue nouvellePartieVue = new NouvellePartieVue(this);
-        changerScene(nouvellePartieVue.getScene());
+        this.modeDeJeu = new ModeProgression();
+        EtapeVue etapeVue = new EtapeVue(this);
+        changerScene(etapeVue.getScene());
     }
     
     /**
