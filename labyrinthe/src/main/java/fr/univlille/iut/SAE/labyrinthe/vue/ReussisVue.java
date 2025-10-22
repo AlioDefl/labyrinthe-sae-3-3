@@ -17,56 +17,40 @@ public class ReussisVue {
 
     public ReussisVue(AppManager appManager) {
         this.appManager = appManager;
-        if(appManager.getModeDeJeu() instanceof ModeLibre) {
-            creerInterfaceModeLibre();
-        } else {
-            creerInterfaceModeProgression();
-        }
+        creerInterface();
     }
 
     // Interface pour le mode progression
-    private void creerInterfaceModeProgression() {
+    private void creerInterface() {
         StackPane root = new StackPane();
 
         VBox container = new VBox(30);
         container.setAlignment(Pos.CENTER);
         container.setPadding(new Insets(50));
 
-        Label titre = new Label("Félicitations ! Vous avez réussi le labyrinthe dans un mode progression !");
+        Label titre = new Label("Félicitations ! Vous avez réussi le labyrinthe dans un mode " + appManager.getModeDeJeu().getClass().getSimpleName());
 
-        Button revenirMenuProgression = new Button("Revenir Menu du mode Progression");
-        Button RevenirMenuButton = new Button("Revenir au menu principal");
+        Button revenir;
+        if(appManager.getModeDeJeu() instanceof ModeLibre) {
+            revenir = new Button("Revenir au menu principal");
+            revenir.setOnAction(e -> {appManager.afficherMenuPrincipalConnecte();});
+        } else {
+            revenir = new Button("Revenir au menu du mode progression");
+            revenir.setOnAction(e -> {            EtapeVue etapeVue = new EtapeVue(appManager);
+                appManager.changerScene(etapeVue.getScene());;});
+        }
 
-        revenirMenuProgression.setOnAction(e -> {appManager.afficherModeProgression();});
-        RevenirMenuButton.setOnAction(e -> appManager.afficherMenuPrincipalConnecte());
+        container.getChildren().addAll(titre, revenir);
 
-        container.getChildren().addAll(titre, RevenirMenuButton, revenirMenuProgression);
+
         root.getChildren().add(container);
 
         scene = new Scene(root, 800, 600);
     }
 
-    private void creerInterfaceModeLibre() {
-        StackPane root = new StackPane();
-
-        VBox container = new VBox(30);
-        container.setAlignment(Pos.CENTER);
-        container.setPadding(new Insets(50));
-
-        Label titre = new Label("Félicitations ! Vous avez réussi le labyrinthe d'un mode libre !");
 
 
 
-        Button RevenirMenuButton = new Button("Revenir au menu principal");
-
-
-        RevenirMenuButton.setOnAction(e -> appManager.afficherMenuPrincipalConnecte());
-
-        container.getChildren().addAll(titre, RevenirMenuButton);
-        root.getChildren().add(container);
-
-        scene = new Scene(root, 800, 600);
-    }
 
     public Scene getScene() {
         return scene;

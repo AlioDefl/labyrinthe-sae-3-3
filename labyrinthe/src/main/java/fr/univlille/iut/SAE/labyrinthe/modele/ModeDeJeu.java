@@ -1,17 +1,19 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 
-abstract public class ModeDeJeu {
+import java.util.List;
+
+public interface ModeDeJeu {
 
 
     //TODO
-    protected LabyrintheModele lancerLabyrinthe() {
-        //TODO
-        return null;
-    }
-
+    public  LabyrintheModele lancerLabyrinthe();
 
     //TODO
-    protected void demarrer() {
-        //TODO
-    }
+    public  void demarrer();
+
+    public List<Etape> getEtapes();
+
+
+    public Etape getEtape(int numero);
+
 }

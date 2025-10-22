@@ -30,7 +30,7 @@ public class SauvegardePartie implements Serializable {
      * Sauvegarde la partie dans un fichier
      */
     public void sauvegarder() {
-        String nomFichier = "labyrinthe/docs/ressources/sauvegarde_" + nomJoueur + "_" + difficulte.name() + ".ser";
+        String nomFichier = "labyrinthe/docs/ressources/save/sauvegarde_" + nomJoueur + "_" + difficulte.name() + ".ser";
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(nomFichier))) {
             oos.writeObject(this);
         } catch (IOException e) {

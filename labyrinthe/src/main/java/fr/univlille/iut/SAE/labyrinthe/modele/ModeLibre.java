@@ -1,10 +1,12 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 
+import java.util.List;
+
 /**
  * Mode de jeu "Libre" où le joueur peut explorer un labyrinthe généré aléatoirement
  * selon les paramètres de largeur, hauteur et densité de murs.
  */
-public class ModeLibre extends ModeDeJeu {
+public class ModeLibre implements ModeDeJeu {
 
     private int largeur;
     private int hauteur;
@@ -71,5 +73,25 @@ public class ModeLibre extends ModeDeJeu {
 
     public void setLabyrinthe(LabyrintheModele labyrinthe) {
         this.labyrinthe = labyrinthe;
+    }
+
+    @Override
+    public LabyrintheModele lancerLabyrinthe() {
+        return null;
+    }
+
+    @Override
+    public void demarrer() {
+
+    }
+
+    @Override
+    public List<Etape> getEtapes() {
+        return null;
+    }
+
+    @Override
+    public Etape getEtape(int numero) {
+        return null;
     }
 }
