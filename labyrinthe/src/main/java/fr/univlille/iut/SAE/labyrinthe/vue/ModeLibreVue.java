@@ -100,7 +100,7 @@ public class ModeLibreVue {
         pourcentageTitreLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
         pourcentageTitreLabel.setTextFill(Color.DARKGRAY);
         
-        pourcentageSlider = new Slider(10, 50, 20);
+        pourcentageSlider = new Slider(50, 100, 20);
         pourcentageSlider.setShowTickLabels(true);
         pourcentageSlider.setShowTickMarks(true);
         pourcentageSlider.setMajorTickUnit(10);
@@ -146,7 +146,7 @@ public class ModeLibreVue {
             int pourcentage = (int) Math.round(pourcentageSlider.getValue());
             
             if (longueur < 5 || longueur > 50 || largeur < 5 || largeur > 50) {
-                System.out.println("Les dimensions doivent être entre 5 et 50");
+                System.out.println("La longueur et la largeur doivent être entre 5 et 50");
                 return;
             }
             

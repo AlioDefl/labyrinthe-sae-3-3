@@ -179,6 +179,13 @@ public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
 
     @Override
     public void genererLaby() {
+
+        int totalMurs = compterMurs(); // total murs restants après génération
+        int mursASupprimer = (int)(totalMurs * ((100 - pourcentageMur) / 100.0));
+        for (int i = 0; i < mursASupprimer; i++) {
+            retirerMurAleatoire();
+        }
+
         boolean[][] visite = new boolean[hauteur][largeur];
         Stack<Coordonnee> pile = new Stack<>();
 
@@ -201,7 +208,47 @@ public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
                 pile.pop();
             }
         }
+
+
     }
+
+    private int compterMurs() {
+        int count = 0;
+        for (int i = 0; i < largeur - 1; i++) {
+            for (int j = 0; j < hauteur; j++) {
+                if (murVerticaux[i][j]) count++;
+            }
+        }
+        for (int i = 0; i < hauteur - 1; i++) {
+            for (int j = 0; j < largeur; j++) {
+                if (murHorizontaux[i][j]) count++;
+            }
+        }
+        return count;
+    }
+
+
+
+    private void retirerMurAleatoire() {
+        boolean murRetire = false;
+        while (!murRetire) {
+            int x = RAND.nextInt(largeur);
+            int y = RAND.nextInt(hauteur);
+            if (RAND.nextBoolean()) {
+                if (x < largeur - 1 && murVerticaux[x][y]) {
+                    murVerticaux[x][y] = false;
+                    murRetire = true;
+                }
+            } else {
+                if (y < hauteur - 1 && murHorizontaux[y][x]) {
+                    murHorizontaux[y][x] = false;
+                    murRetire = true;
+                }
+            }
+        }
+    }
+
+
 
 
 
