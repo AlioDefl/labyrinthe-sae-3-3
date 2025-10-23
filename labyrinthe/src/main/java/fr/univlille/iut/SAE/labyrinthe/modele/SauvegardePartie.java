@@ -9,16 +9,14 @@ import java.util.List;
  */
 public class SauvegardePartie implements Serializable {
     private String nomJoueur;
-    private Difficulte difficulte;
     private int score;
     private int etapeMax;
     private boolean[] difficultesDebloquees;
     private LabyrintheModele labyrinthe;
     private long timestamp;
     
-    public SauvegardePartie(Joueur joueur, Difficulte difficulte, LabyrintheModele labyrinthe) {
+    public SauvegardePartie(Joueur joueur, LabyrintheModele labyrinthe) {
         this.nomJoueur = joueur.getNom();
-        this.difficulte = difficulte;
         this.score = joueur.getScore();
         this.etapeMax = joueur.getEtapeMax();
         this.difficultesDebloquees = joueur.difficultesDebloquees.clone();
@@ -30,7 +28,7 @@ public class SauvegardePartie implements Serializable {
      * Sauvegarde la partie dans un fichier
      */
     public void sauvegarder() {
-        String nomFichier = "labyrinthe/docs/ressources/save/sauvegarde_" + nomJoueur + "_" + difficulte.name() + ".ser";
+        String nomFichier = "labyrinthe/docs/ressources/save/sauvegarde_" + nomJoueur + ".ser";
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(nomFichier))) {
             oos.writeObject(this);
         } catch (IOException e) {
@@ -87,7 +85,6 @@ public class SauvegardePartie implements Serializable {
     
     // Getters
     public String getNomJoueur() { return nomJoueur; }
-    public Difficulte getDifficulte() { return difficulte; }
     public int getScore() { return score; }
     public int getEtapeMax() { return etapeMax; }
     public boolean[] getDifficultesDebloquees() { return difficultesDebloquees; }

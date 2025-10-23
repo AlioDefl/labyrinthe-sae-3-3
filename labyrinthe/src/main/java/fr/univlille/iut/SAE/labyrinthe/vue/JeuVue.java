@@ -24,7 +24,6 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
     private Scene scene;
     private AppManager appManager;
     private LabyrintheModele labyrinthe;
-    private Difficulte difficulte;
     private Controleur controleur;
 
 
@@ -34,7 +33,6 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
     private Label scoreLabel;
     private Label coupsJouesLabel;
     private Label coupsRestantsLabel;
-    private Label difficulteLabel;
     private Pane canvas;
 
     // Statistiques
@@ -43,10 +41,9 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
     private int coupsRestants;
     private int tailleCase = 30; // Réduire pour les grandes cartes
 
-    public JeuVue(AppManager appManager, LabyrintheModele labyrinthe, Difficulte difficulte) {
+    public JeuVue(AppManager appManager, LabyrintheModele labyrinthe ) {
         this.appManager = appManager;
         this.labyrinthe = labyrinthe;
-        this.difficulte = difficulte;
         this.controleur = new Controleur(labyrinthe);
         // Calculer les coups restants basés sur la taille du labyrinthe
         this.coupsRestants = labyrinthe.getLargeur() * labyrinthe.getHauteur() / 2;
@@ -59,7 +56,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
 
         // Sauvegarder la partie au début
         if (appManager.getJoueurActuel() != null) {
-            SauvegardePartie sauvegarde = new SauvegardePartie(appManager.getJoueurActuel(), difficulte, labyrinthe);
+            SauvegardePartie sauvegarde = new SauvegardePartie(appManager.getJoueurActuel(), labyrinthe);
             sauvegarde.sauvegarder();
         }
     }
@@ -74,11 +71,6 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         jeuContainer.setSpacing(15);
         jeuContainer.setAlignment(Pos.CENTER);
 
-        // Label de difficulté
-        difficulteLabel = new Label(difficulte.toString());
-        difficulteLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
-        difficulteLabel.setTextFill(Color.DARKGRAY);
-
 
         // Grille du labyrinthe
         canvas = new Pane();
@@ -87,7 +79,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         } else {
             dessinerLabyrinthe();
         }
-        jeuContainer.getChildren().addAll(difficulteLabel, canvas);
+        jeuContainer.getChildren().addAll(canvas);
 
 
 
@@ -316,7 +308,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         Button sauvegarderButton = creerBouton("Sauvegarder", 150, 40);
         sauvegarderButton.setOnAction(e -> {
             if (appManager.getJoueurActuel().getNom() != "invité") {
-                SauvegardePartie sauvegarde = new SauvegardePartie(appManager.getJoueurActuel(), difficulte, labyrinthe);
+                SauvegardePartie sauvegarde = new SauvegardePartie(appManager.getJoueurActuel(), labyrinthe);
                 sauvegarde.sauvegarder();
                 System.out.println("Partie sauvegardée !");
             }else {
@@ -494,14 +486,16 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
 
         if (modele.estReussi()) {
             labyrinthe.setReussi(true);
+            System.out.println("Le lab est " + labyrinthe.isReussi());
             score += coupsRestants * 10;
 
-            if (appManager.getJoueurActuel() != null) {
-                appManager.getJoueurActuel().validerDefi(difficulte);
-                SauvegardePartie sauvegarde = new SauvegardePartie(appManager.getJoueurActuel(), difficulte, labyrinthe);
-                sauvegarde.sauvegarder();
-            }
+            if(appManager.getModeDeJeu() instanceof ModeProgression) {
 
+
+                for(Etape etape : appManager.getModeDeJeu().getEtapes()) {
+                    etape.UpdateDefis();
+                }
+            }
             labyrinthe.remove(this);
             appManager.afficherReussis();
             return;

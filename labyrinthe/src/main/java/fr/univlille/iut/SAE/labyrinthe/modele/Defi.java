@@ -75,8 +75,9 @@ public class Defi {
         return reussi;
     }
 
-    public void setReussi(boolean reussi) {
-        this.reussi = reussi;
+    public void setReussi() {
+        this.reussi = this.labyrinthe.isReussi();
+
     }
 
     public int getNbEssais() {

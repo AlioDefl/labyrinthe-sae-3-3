@@ -162,8 +162,8 @@ public class AppManager extends Application {
     /**
      * Affiche l'interface de jeu
      */
-    public void afficherJeu(LabyrintheModele labyrinthe, Difficulte difficulte) {
-        JeuVue jeuVue = new JeuVue(this, labyrinthe, difficulte);
+    public void afficherJeu(LabyrintheModele labyrinthe) {
+        JeuVue jeuVue = new JeuVue(this, labyrinthe);
         changerScene(jeuVue.getScene());
     }
     

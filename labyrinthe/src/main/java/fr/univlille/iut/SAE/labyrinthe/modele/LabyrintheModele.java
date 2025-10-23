@@ -18,7 +18,7 @@ public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
     private boolean reussi;
     public static final Random RAND = new Random();
     public int etapeActuelle;
-
+    public int niveauDefi;
     /**
      * Constructeur principal pour créer un labyrinthe vide avec dimensions et densité de murs.
      *
@@ -42,7 +42,7 @@ public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
         initialiserMurs(largeur, hauteur);
     }
 
-    public LabyrintheModele(int largeur, int hauteur, int pourcentageMur, int etapeActuelle) {
+    public LabyrintheModele(int largeur, int hauteur, int pourcentageMur, int etapeActuelle, int niveauDefi) {
         this.largeur = largeur;
         this.hauteur = hauteur;
         this.pourcentageMur = pourcentageMur;
@@ -55,7 +55,7 @@ public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
         this.murVerticaux = new boolean[largeur - 1][hauteur];
         this.murHorizontaux = new boolean[hauteur - 1][largeur];
         this.etapeActuelle = etapeActuelle;
-
+        this.niveauDefi = niveauDefi;
         initialiserMurs(largeur, hauteur);
     }
 
@@ -97,6 +97,18 @@ public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
 
     }
 
+    public void setEtapeActuelle(int etapeActuelle) {
+        this.etapeActuelle = etapeActuelle;
+    }
+
+    public int getNiveauDefi() {
+        return niveauDefi;
+    }
+
+    public void setNiveauDefi(int niveauDefi) {
+        this.niveauDefi = niveauDefi;
+    }
+
 
     public boolean[][] getMurVerticaux() {
         return murVerticaux;
@@ -131,7 +143,9 @@ public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
     }
 
     public void setReussi(boolean reussi) {
+        System.out.println("LabyrintheModele: changement de reussi de " + this.reussi + " à " + reussi);
         this.reussi = reussi;
+        System.out.println("LabyrintheModele: reussi est maintenant " + this.reussi);
         this.positionJoueur = new Coordonnee(0, 0);
     }
 

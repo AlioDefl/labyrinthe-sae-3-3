@@ -89,28 +89,7 @@ public class Joueur {
     /**
      * Valide un défi et met à jour la progression
      */
-    public void validerDefi(Difficulte difficulte) {
-        // Ajouter des points selon la difficulté
-        switch (difficulte) {
-            case FACILE:
-                ajouterScore(100);
-                break;
-            case MOYEN:
-                ajouterScore(200);
-                break;
-            case DIFFICILE:
-                ajouterScore(300);
-                break;
-        }
-        
-        // Mettre à jour l'étape maximale
-        if (difficulte.ordinal() + 1 > etapeMax) {
-            etapeMax = difficulte.ordinal() + 1;
-        }
-        
-        // Débloquer la difficulté suivante si nécessaire
-        if (difficulte.ordinal() < 2) { // Pas la dernière difficulté
-            debloquerDifficulte(Difficulte.values()[difficulte.ordinal() + 1]);
-        }
+    public void validerDefi( Defi defi ) {
+        //TODO
     }
 }

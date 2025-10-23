@@ -59,7 +59,7 @@ public class ModeProgression implements ModeDeJeu {
                 int idx = Math.max(0, Math.min(Difficulte.values().length - 1, numeroDefi - 1));
                 Defi defi = new Defi(
                         Difficulte.getDifficulte(idx),
-                        new LabyrintheModele(largeur, hauteur, pourcentageMurs, etapeCourante), etapeCourante
+                        new LabyrintheModele(largeur, hauteur, pourcentageMurs, etapeCourante, idx), etapeCourante
                 );
                 etapeEnCours.getDefis().add(defi);
             }

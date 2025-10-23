@@ -155,7 +155,7 @@ public class ModeLibreVue {
 
             appManager.setModeDeJeu(new ModeLibre(labyrinthe));
             // Lancer le jeu (difficulté libre)
-            appManager.afficherJeu(labyrinthe, Difficulte.FACILE);
+            appManager.afficherJeu(labyrinthe);
             
         } catch (NumberFormatException e) {
             System.out.println("Veuillez entrer des nombres valides");

@@ -22,10 +22,13 @@ public class defisVue {
         this.appManager = appManager;
         this.etape = etape;
 
-        creerInterface();
+        Button defi1 = null;
+        Button defi2 = null;
+        Button defi3 = null;
+        creerInterface(defi1,defi2,defi3);
     }
 
-    public void creerInterface() {
+    public void creerInterface(Button defi1,Button defi2,Button defi3) {
         //Liste des défis
         List<Defi> defis = appManager.getModeDeJeu().getEtape(etape).getDefis();
         VBox root = new VBox();
@@ -44,18 +47,23 @@ public class defisVue {
         titre.setTextFill(Color.DARKGRAY);
         root.getChildren().add(titre);
 
-        for (Defi defi : defis) {
-            Button defiButton = new Button(defi.getNomDifficulte() + "-" + defi.estReussi());
 
-            defiButton.setPrefWidth(200);
+        //Bouton
+        defi1 = new Button(defis.get(0).getNomDifficulte() + "-" + defis.get(0).estReussi());
+        defi2 = new Button(defis.get(1).getNomDifficulte() + "-" + defis.get(1).estReussi());
+        defi3 = new Button(defis.get(2).getNomDifficulte() + "-" + defis.get(2).estReussi());
+        Button[] defiButtons = {defi1, defi2, defi3};
+        for (int i = 0; i < defiButtons.length; i++) {
+            Button defiButton = defiButtons[i];
+            Defi defi = defis.get(i);
             defiButton.setPrefWidth(200);
             defiButton.setPrefHeight(60);
-
             defiButton.setOnAction(e -> {
-                appManager.afficherJeu(defi.labyrinthe, Difficulte.FACILE);
+                appManager.afficherJeu(defi.getLabyrinthe());
             });
             root.getChildren().add(defiButton);
         }
+
 
         Button backButton = new Button("Retour au menu précédent");
         backButton.setPrefWidth(200);

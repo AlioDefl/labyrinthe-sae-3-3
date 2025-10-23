@@ -61,4 +61,11 @@ public class Etape {
             }
         }
     }
+
+    public void UpdateDefis() {
+        for (Defi defi : defis) {
+            defi.setReussi();
+            System.out.println(defi.reussi);
+        }
+    }
 }
