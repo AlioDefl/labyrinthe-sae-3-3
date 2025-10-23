@@ -10,6 +10,7 @@ public class Joueur {
     
     /** Le nom du joueur */
     public String nom;
+    public int save = 0;
     
     /** Le score actuel du joueur */
     public int score;
@@ -61,6 +62,26 @@ public class Joueur {
 
     public void setEtapeMax(int etapeMax) {
         this.etapeMax = etapeMax;
+    }
+
+    public int getSave() {
+        return save;
+    }
+
+    public void incrSave() {
+        this.save += 1;
+    }
+
+    public void setScore(int score) {
+        this.score = score;
+    }
+
+    public boolean[] getDifficultesDebloquees() {
+        return difficultesDebloquees;
+    }
+
+    public void setDifficultesDebloquees(boolean[] difficultesDebloquees) {
+        this.difficultesDebloquees = difficultesDebloquees;
     }
 
     /**

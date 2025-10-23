@@ -37,6 +37,28 @@ public class ChargerPartieVue {
         titre.setFont(Font.font("Arial", FontWeight.BOLD, 24));
         titre.setTextFill(Color.DARKGRAY);
         root.getChildren().add(titre);
+
+        List<SauvegardePartie> sauvegardes = SauvegardePartie.listerSauvegardes(appManager.getJoueurActuel().getNom());
+        if(sauvegardes.isEmpty()) {
+            Label aucuneSauvegardeLabel = new Label("Aucune sauvegarde disponible.");
+            aucuneSauvegardeLabel.setFont(Font.font("Arial", 16));
+            aucuneSauvegardeLabel.setTextFill(Color.DARKGRAY);
+            root.getChildren().add(aucuneSauvegardeLabel);
+        }else{
+            Label selectionLabel = new Label("Sélectionnez une sauvegarde :");
+            selectionLabel.setFont(Font.font("Arial", 16));
+            selectionLabel.setTextFill(Color.DARKGRAY);
+            root.getChildren().add(selectionLabel);
+        }
+        for (SauvegardePartie sauvegarde : sauvegardes) {
+            Button btn = new Button("Sauvegarde: " + sauvegarde.getNomSauvegarde());
+            root.getChildren().add(btn);
+        }
+
+        Button retourButton = new Button("Retour");
+        retourButton.setOnAction(e -> appManager.afficherModeProgression());
+        root.getChildren().add(retourButton);
+
         scene = new Scene(root, 600, 400);
     }
     public Scene getScene() {

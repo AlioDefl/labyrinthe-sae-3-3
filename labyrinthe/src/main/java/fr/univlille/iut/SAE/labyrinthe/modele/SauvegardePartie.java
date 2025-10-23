@@ -1,5 +1,7 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 
+import fr.univlille.iut.SAE.labyrinthe.vue.AppManager;
+
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -8,29 +10,25 @@ import java.util.List;
  * Classe pour gérer les sauvegardes de parties
  */
 public class SauvegardePartie implements Serializable {
-    private String nomJoueur;
-    private int score;
-    private int etapeMax;
-    private boolean[] difficultesDebloquees;
-    private LabyrintheModele labyrinthe;
-    private long timestamp;
-    
-    public SauvegardePartie(Joueur joueur, LabyrintheModele labyrinthe) {
-        this.nomJoueur = joueur.getNom();
-        this.score = joueur.getScore();
-        this.etapeMax = joueur.getEtapeMax();
-        this.difficultesDebloquees = joueur.difficultesDebloquees.clone();
-        this.labyrinthe = labyrinthe;
-        this.timestamp = System.currentTimeMillis();
+    private AppManager appManager;
+    private Joueur joueur;
+    private String nomSauvegarde;
+
+    public SauvegardePartie(AppManager appManager) {
+        this.appManager = appManager;
+        this.joueur = appManager.getJoueurActuel();
+        this.nomSauvegarde = "sauvegarde_" + joueur.getNom() + joueur.getSave();
     }
     
     /**
      * Sauvegarde la partie dans un fichier
      */
     public void sauvegarder() {
-        String nomFichier = "labyrinthe/docs/ressources/save/sauvegarde_" + nomJoueur + ".ser";
+        String nomFichier = "labyrinthe/docs/ressources/save/sauvegarde_" + joueur.getNom() + joueur.getSave() + ".ser";
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(nomFichier))) {
+            joueur.incrSave();
             oos.writeObject(this);
+
         } catch (IOException e) {
             System.err.println("Erreur lors de la sauvegarde : " + e.getMessage());
         }
@@ -39,8 +37,8 @@ public class SauvegardePartie implements Serializable {
     /**
      * Charge une sauvegarde depuis un fichier
      */
-    public static SauvegardePartie charger(String nomJoueur, Difficulte difficulte) {
-        String nomFichier = "labyrinthe/docs/ressources/sauvegarde_" + nomJoueur + "_" + difficulte.name() + ".ser";
+    public static SauvegardePartie charger(String nomJoueur) {
+        String nomFichier = "labyrinthe/docs/ressources/sauvegarde_" + nomJoueur + "_" + ".ser";
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(nomFichier))) {
             return (SauvegardePartie) ois.readObject();
         } catch (IOException | ClassNotFoundException e) {
@@ -53,41 +51,55 @@ public class SauvegardePartie implements Serializable {
      */
     public static List<SauvegardePartie> listerSauvegardes(String nomJoueur) {
         List<SauvegardePartie> sauvegardes = new ArrayList<>();
-        File dossier = new File("labyrinthe/docs/ressources/");
+        File dossier = new File("labyrinthe/docs/ressources/save/");
         
         if (dossier.exists()) {
-            File[] fichiers = dossier.listFiles((dir, name) -> 
-                name.startsWith("sauvegarde_" + nomJoueur + "_") && name.endsWith(".ser"));
-            
+            File[] fichiers = dossier.listFiles((dir, name) -> name.startsWith("sauvegarde_" + nomJoueur) && name.endsWith(".ser"));
+            System.out.println("dossier existe");
             if (fichiers != null) {
+                System.out.println("Fichiers de sauvegarde trouvés : " + fichiers.length);
                 for (File fichier : fichiers) {
+                    System.out.println("Chargement du fichier : " + fichier.getName());
                     try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(fichier))) {
                         SauvegardePartie sauvegarde = (SauvegardePartie) ois.readObject();
+                        System.out.println("Sauvegarde chargée : " + sauvegarde.getNomSauvegarde());
                         sauvegardes.add(sauvegarde);
+                        System.out.println("sauvegarde added" );
                     } catch (IOException | ClassNotFoundException e) {
                         // Ignorer les fichiers corrompus
+                        System.out.println("Erreur lors du chargement de la sauvegarde : " + e.getMessage());
                     }
                 }
             }
         }
-        
+        System.out.println("sauvegardes size: " + sauvegardes.size());
         return sauvegardes;
     }
-    
-    /**
-     * Restaure un joueur à partir de la sauvegarde
-     */
-    public Joueur restaurerJoueur() {
-        Joueur joueur = new Joueur(nomJoueur, score, etapeMax);
-        joueur.difficultesDebloquees = difficultesDebloquees.clone();
-        return joueur;
-    }
+
     
     // Getters
-    public String getNomJoueur() { return nomJoueur; }
-    public int getScore() { return score; }
-    public int getEtapeMax() { return etapeMax; }
-    public boolean[] getDifficultesDebloquees() { return difficultesDebloquees; }
-    public LabyrintheModele getLabyrinthe() { return labyrinthe; }
-    public long getTimestamp() { return timestamp; }
+
+    public AppManager getAppManager() {
+        return appManager;
+    }
+
+    public void setAppManager(AppManager appManager) {
+        this.appManager = appManager;
+    }
+
+    public Joueur getJoueur() {
+        return joueur;
+    }
+
+    public void setJoueur(Joueur joueur) {
+        this.joueur = joueur;
+    }
+
+    public String getNomSauvegarde() {
+        return nomSauvegarde;
+    }
+
+    public void setNomSauvegarde(String nomSauvegarde) {
+        this.nomSauvegarde = nomSauvegarde;
+    }
 }

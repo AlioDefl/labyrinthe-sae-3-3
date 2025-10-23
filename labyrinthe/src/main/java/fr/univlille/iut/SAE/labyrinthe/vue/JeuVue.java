@@ -54,11 +54,6 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         creerInterface();
         labyrinthe.add(this);
 
-        // Sauvegarder la partie au début
-        if (appManager.getJoueurActuel() != null) {
-            SauvegardePartie sauvegarde = new SauvegardePartie(appManager.getJoueurActuel(), labyrinthe);
-            sauvegarde.sauvegarder();
-        }
     }
 
     private void creerInterface() {
@@ -307,8 +302,8 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         // Bouton sauvegarder
         Button sauvegarderButton = creerBouton("Sauvegarder", 150, 40);
         sauvegarderButton.setOnAction(e -> {
-            if (appManager.getJoueurActuel().getNom() != "invité") {
-                SauvegardePartie sauvegarde = new SauvegardePartie(appManager.getJoueurActuel(), labyrinthe);
+            if (appManager.getJoueurActuel().getNom() != "invité" && appManager.getModeDeJeu() instanceof ModeProgression) {
+                SauvegardePartie sauvegarde = new SauvegardePartie(appManager);
                 sauvegarde.sauvegarder();
                 System.out.println("Partie sauvegardée !");
             }else {
