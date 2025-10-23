@@ -2,6 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/Labyrinthes.iml" filepath="$PROJECT_DIR$/Labyrinthes.iml" />
       <module fileurl="file://$PROJECT_DIR$/labyrinthe/labyrinthe.iml" filepath="$PROJECT_DIR$/labyrinthe/labyrinthe.iml" />
       <module fileurl="file://$PROJECT_DIR$/labyrinthe/main/main.iml" filepath="$PROJECT_DIR$/labyrinthe/main/main.iml" />
       <module fileurl="file://$PROJECT_DIR$/labyrinthe/test/test.iml" filepath="$PROJECT_DIR$/labyrinthe/test/test.iml" />

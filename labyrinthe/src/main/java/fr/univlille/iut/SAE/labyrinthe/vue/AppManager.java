@@ -5,13 +5,14 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Gestionnaire principal de l'application qui gère la navigation entre les différentes vues
  */
-public class AppManager extends Application {
+public class AppManager extends Application implements Serializable {
     private Stage primaryStage;
     private Joueur joueurActuel = new Joueur("invité", 0, 0);
     private List<Joueur> joueurs;
