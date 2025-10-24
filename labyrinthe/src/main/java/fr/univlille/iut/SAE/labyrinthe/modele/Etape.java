@@ -10,13 +10,13 @@ import java.util.ArrayList;
  * </p>
  */
 public class Etape implements Serializable {
-    
+
     /** Le numéro de l'étape */
     private int numero;
-    
+
     /** La liste des défis de l'étape */
     private List<Defi> defis;
-    
+
     /** Indique si l'étape a été réussie */
     private boolean reussi;
 
@@ -62,7 +62,9 @@ public class Etape implements Serializable {
             }
         }
     }
-
+    /**
+     * Met à jour l'état de réussite de tous les défis de l'étape.
+     */
     public void UpdateDefis() {
         for (Defi defi : defis) {
             defi.setReussi();

@@ -4,8 +4,10 @@ import java.io.*;
 
 /**
  * Représente une partie d'un joueur dans le jeu.
+ * <p>
  * Une partie contient un joueur et un mode de jeu associé.
  * La partie peut être sauvegardée sur le disque.
+ * </p>
  */
 public class Partie implements Serializable {
 
@@ -14,7 +16,8 @@ public class Partie implements Serializable {
 
     /**
      * Constructeur principal.
-     * @param joueur le joueur associé à la partie
+     *
+     * @param joueur    le joueur associé à la partie
      * @param modeDeJeu le mode de jeu choisi pour la partie
      */
     public Partie(Joueur joueur, ModeDeJeu modeDeJeu) {
@@ -24,7 +27,10 @@ public class Partie implements Serializable {
 
     /**
      * Constructeur avec seulement un joueur.
+     * <p>
      * Le mode de jeu peut être défini ultérieurement.
+     * </p>
+     *
      * @param joueur le joueur associé à la partie
      */
     public Partie(Joueur joueur) {
@@ -50,8 +56,10 @@ public class Partie implements Serializable {
 
     /**
      * Sauvegarde la partie dans un fichier.
-     * La sauvegarde est possible uniquement si le mode de jeu est une instance de ModeProgression.
-     * Le fichier est créé dans "labyrinthe/docs/ressources/" avec le nom du joueur.
+     * <p>
+     * La sauvegarde est possible uniquement si le mode de jeu est une instance de {@link ModeProgression}.
+     * Le fichier est créé dans le dossier "labyrinthe/docs/ressources/" avec le nom du joueur.
+     * </p>
      */
     public void save() {
         if(modeDeJeu != null || modeDeJeu.getClass() != ModeProgression.class){

@@ -9,8 +9,10 @@ import java.util.ArrayList;
 
 /**
  * Mode de jeu "Progression" basé sur une série d'étapes et de défis.
+ * <p>
  * Chaque étape contient plusieurs défis, et chaque défi possède son propre labyrinthe.
  * Les étapes peuvent être chargées depuis un fichier CSV.
+ * </p>
  */
 public class ModeProgression implements ModeDeJeu, Serializable {
 
@@ -19,7 +21,10 @@ public class ModeProgression implements ModeDeJeu, Serializable {
 
     /**
      * Constructeur par défaut.
+     * <p>
      * Initialise la liste d'étapes et définit le labyrinthe actuel comme le premier défi de la première étape.
+     * Charge les étapes depuis le fichier CSV par défaut.
+     * </p>
      */
     public ModeProgression() {
         this.etapes = new ArrayList<>();
@@ -29,8 +34,10 @@ public class ModeProgression implements ModeDeJeu, Serializable {
 
     /**
      * Charge les étapes et défis depuis un fichier CSV.
+     * <p>
      * Le fichier doit contenir des lignes avec les colonnes :
      * numéro étape, numéro défi, largeur, hauteur, pourcentage de murs.
+     * </p>
      *
      * @param cheminFichier chemin vers le fichier CSV
      */
@@ -102,6 +109,12 @@ public class ModeProgression implements ModeDeJeu, Serializable {
         return etapes;
     }
 
+    /**
+     * Retourne l'étape correspondant au numéro donné.
+     *
+     * @param etape numéro de l'étape
+     * @return l'objet {@link Etape} correspondant, ou null si non trouvé
+     */
     public Etape getEtape(int etape) {
         for (Etape e : etapes) {
             if (e.getNumero() == etape) {
@@ -111,6 +124,12 @@ public class ModeProgression implements ModeDeJeu, Serializable {
         return null;
     }
 
+    /**
+     * Initialise les observateurs pour tous les labyrinthes de chaque défi.
+     * <p>
+     * Doit être appelé après le chargement des labyrinthes pour réinitialiser les observateurs.
+     * </p>
+     */
     public void initialiserObs(){
         for (Etape e : etapes) {
             for (Defi d : e.getDefis()) {
@@ -118,6 +137,4 @@ public class ModeProgression implements ModeDeJeu, Serializable {
             }
         }
     }
-
-
 }
