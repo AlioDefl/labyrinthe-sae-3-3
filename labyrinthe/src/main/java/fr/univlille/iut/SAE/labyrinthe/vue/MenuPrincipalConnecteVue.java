@@ -10,7 +10,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
 /**
- * Vue du menu principal (état connecté avec profil sélectionné)
+ * vue du menu principal (etat connecte avec profil selectionne)
  */
 public class MenuPrincipalConnecteVue {
     private Scene scene;
@@ -32,7 +32,7 @@ public class MenuPrincipalConnecteVue {
         titre.setFont(Font.font("Arial", FontWeight.BOLD, 36));
         titre.setTextFill(Color.DARKGRAY);
         
-        // Informations du joueur connecté
+        // informations du joueur connecte
         Label joueurLabel = new Label("Connecté en tant que : " + appManager.getJoueurActuel().getNom());
         joueurLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
         joueurLabel.setTextFill(Color.BLUE);
@@ -41,7 +41,7 @@ public class MenuPrincipalConnecteVue {
         scoreLabel.setFont(Font.font("Arial", 14));
         scoreLabel.setTextFill(Color.DARKGRAY);
         
-        // Boutons du menu
+        // boutons du menu
         Button jouerButton = creerBouton("Jouer", 200, 50);
         Button profilButton = creerBouton("Profil", 200, 50);
         
@@ -67,7 +67,7 @@ public class MenuPrincipalConnecteVue {
     }
     
     /**
-     * Crée un bouton stylisé selon les maquettes
+     * cree un bouton stylise selon les maquettes
      */
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);

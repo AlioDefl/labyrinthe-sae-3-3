@@ -23,10 +23,10 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
     private Controleur controleur;
 
     /**
-     * Constructeur de la vue du labyrinthe.
-     * Initialise l'affichage de la grille et les boutons de déplacement.
+     * constructeur de la vue du labyrinthe
+     * initialise l'affichage de la grille et les boutons de deplacement
      *
-     * @param labyrinthe Le modèle du labyrinthe à afficher
+     * @param labyrinthe le modele du labyrinthe a afficher
      */
     public VueLab(LabyrintheModele labyrinthe) {
         this.labyrinthe = labyrinthe;
@@ -41,7 +41,7 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
         labyrinthe.genererLaby();
         initialiserGrille();
 
-        // Création des boutons de déplacement
+        // creation des boutons de deplacement
         Button haut = new Button("↑");
         Button bas = new Button("↓");
         Button gauche = new Button("←");
@@ -74,7 +74,7 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
     }
 
     /**
-     * Ajuste dynamiquement la taille des cases pour que le labyrinthe rentre dans la fenêtre.
+     * ajuste dynamiquement la taille des cases pour que le labyrinthe rentre dans la fenetre
      */
     private void ajusterTailleCases() {
         double maxLargeurScene = 800;
@@ -104,9 +104,9 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
 
 
     /**
-     * Met à jour l'affichage de la grille selon la position du joueur et l'état du labyrinthe.
+     * met a jour l'affichage de la grille selon la position du joueur et l'etat du labyrinthe
      *
-     * @param modele Le modèle du labyrinthe observé
+     * @param modele le modele du labyrinthe observe
      */
     @Override
     public void update(LabyrintheModele modele) {
@@ -134,8 +134,8 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
     }
 
     /**
-     * Initialise et affiche la grille du labyrinthe.
-     * Crée les rectangles pour chaque case et les colore selon leur état.
+     * initialise et affiche la grille du labyrinthe
+     * cree les rectangles pour chaque case et les colore selon leur etat
      */
     public void initialiserGrille() {
         ajusterTailleCases();

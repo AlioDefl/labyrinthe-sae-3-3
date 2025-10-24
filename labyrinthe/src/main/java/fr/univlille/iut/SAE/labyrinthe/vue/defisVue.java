@@ -29,26 +29,26 @@ public class defisVue {
     }
 
     public void creerInterface(Button defi1,Button defi2,Button defi3) {
-        //Liste des défis
+        //liste des defis
         List<Defi> defis = appManager.getModeDeJeu().getEtape(etape).getDefis();
         VBox root = new VBox();
         root.setSpacing(10);
         root.setAlignment(Pos.CENTER);
 
-        //Joueur actuel
+        //joueur actuel
         Label joueurLabel = new Label("Joueur : " + appManager.getJoueurActuel().getNom());
         joueurLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
         joueurLabel.setTextFill(Color.BLUE);
         root.getChildren().addAll(joueurLabel);
 
-        //Titre
+        //titre
         Label titre = new Label("Choisissez un défi");
         titre.setFont(Font.font("Arial", FontWeight.BOLD, 24));
         titre.setTextFill(Color.DARKGRAY);
         root.getChildren().add(titre);
 
 
-        //Bouton
+        //bouton
         defi1 = new Button(defis.get(0).getNomDifficulte() + "-" + defis.get(0).estReussi());
         defi2 = new Button(defis.get(1).getNomDifficulte() + "-" + defis.get(1).estReussi());
         defi3 = new Button(defis.get(2).getNomDifficulte() + "-" + defis.get(2).estReussi());

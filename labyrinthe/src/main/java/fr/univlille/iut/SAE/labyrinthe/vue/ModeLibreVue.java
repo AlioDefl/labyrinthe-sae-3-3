@@ -15,7 +15,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
 /**
- * Vue du mode libre avec paramètres
+ * vue du mode libre avec parametres
  */
 public class ModeLibreVue {
     private Scene scene;
@@ -36,17 +36,17 @@ public class ModeLibreVue {
         root.setAlignment(Pos.CENTER);
         root.setStyle("-fx-background-color: #f0f0f0;");
         
-        // Titre
+        // titre
         Label titre = new Label("Mode libre");
         titre.setFont(Font.font("Arial", FontWeight.BOLD, 24));
         titre.setTextFill(Color.DARKGRAY);
         
-        // Paramètres
+        // parametres
         VBox parametresContainer = new VBox();
         parametresContainer.setSpacing(15);
         parametresContainer.setAlignment(Pos.CENTER);
         
-        // Longueur
+        // longueur
         VBox longueurContainer = new VBox();
         longueurContainer.setSpacing(5);
         longueurContainer.setAlignment(Pos.CENTER);
@@ -69,7 +69,7 @@ public class ModeLibreVue {
         
         longueurContainer.getChildren().addAll(longueurLabel, longueurField);
         
-        // Largeur
+        // largeur
         VBox largeurContainer = new VBox();
         largeurContainer.setSpacing(5);
         largeurContainer.setAlignment(Pos.CENTER);
@@ -92,7 +92,7 @@ public class ModeLibreVue {
         
         largeurContainer.getChildren().addAll(largeurLabel, largeurField);
         
-        // Pourcentage de murs
+        // pourcentage de murs
         VBox pourcentageContainer = new VBox();
         pourcentageContainer.setSpacing(5);
         pourcentageContainer.setAlignment(Pos.CENTER);
@@ -112,7 +112,7 @@ public class ModeLibreVue {
         pourcentageLabel.setFont(Font.font("Arial", 14));
         pourcentageLabel.setTextFill(Color.DARKGRAY);
         
-        // Mise à jour du label quand le slider change
+        // mise a jour du label quand le slider change
         pourcentageSlider.valueProperty().addListener((obs, oldVal, newVal) -> {
             int valeur = (int) Math.round(newVal.doubleValue());
             pourcentageLabel.setText(valeur + "%");
@@ -122,12 +122,12 @@ public class ModeLibreVue {
         
         parametresContainer.getChildren().addAll(longueurContainer, largeurContainer, pourcentageContainer);
         
-        // Boutons
+        // boutons
         Button jouerButton = creerBouton("Jouer", 200, 50);
         Button quitterButton = creerBouton("Quitter", 200, 50);
         
-        // Actions des boutons
-        jouerButton.setOnAction(e -> lancerJeu());
+        // actions des boutons
+        jouerButton.setOnAction(e -> lancerModeLibre(Integer.parseInt(longueurField.getText().trim()), Integer.parseInt(largeurField.getText().trim()), (int) Math.round(pourcentageSlider.getValue())));
         quitterButton.setOnAction(e -> appManager.afficherSelectionMode());
 
         
@@ -137,33 +137,34 @@ public class ModeLibreVue {
     }
     
     /**
-     * Valide les paramètres et lance le jeu
+     * lance le labyrinthe en mode libre avec les parametres choisis
+     * ferme cette fenetre et ouvre la vue du labyrinthe
+     *
+     * @param longueur la longueur du labyrinthe
+     * @param largeur la largeur du labyrinthe
+     * @param pourcentage pourcentage de murs
      */
-    public void lancerJeu() {
+    public void lancerModeLibre(int longueur, int largeur, int pourcentage) {
         try {
-            int longueur = Integer.parseInt(longueurField.getText().trim());
-            int largeur = Integer.parseInt(largeurField.getText().trim());
-            int pourcentage = (int) Math.round(pourcentageSlider.getValue());
-            
             if (longueur < 5 || longueur > 50 || largeur < 5 || largeur > 50) {
                 System.out.println("La longueur et la largeur doivent être entre 5 et 50");
                 return;
             }
-            
-            // Créer le labyrinthe avec les paramètres
+
+            // creer le labyrinthe avec les parametres
             LabyrintheModele labyrinthe = new LabyrintheModele(longueur, largeur, pourcentage);
 
             appManager.setModeDeJeu(new ModeLibre(labyrinthe));
-            // Lancer le jeu (difficulté libre)
+            // lancer le jeu (difficulte libre)
             appManager.afficherJeu(labyrinthe);
-            
+
         } catch (NumberFormatException e) {
             System.out.println("Veuillez entrer des nombres valides");
         }
     }
     
     /**
-     * Crée un bouton stylisé selon les maquettes
+     * cree un bouton stylise selon les maquettes
      */
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);

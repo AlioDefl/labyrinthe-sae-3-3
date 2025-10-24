@@ -11,7 +11,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
 /**
- * Vue de profil détaillé
+ * vue de profil detaille
  */
 public class ProfilDetailleVue {
     private Scene scene;
@@ -30,12 +30,12 @@ public class ProfilDetailleVue {
         root.setAlignment(Pos.CENTER);
         root.setStyle("-fx-background-color: #f0f0f0;");
         
-        // Titre avec le nom du joueur
+        // titre avec le nom du joueur
         Label titre = new Label(joueur.getNom());
         titre.setFont(Font.font("Arial", FontWeight.BOLD, 28));
         titre.setTextFill(Color.DARKGRAY);
         
-        // Statistiques du joueur
+        // statistiques du joueur
         VBox statsContainer = new VBox();
         statsContainer.setSpacing(10);
         statsContainer.setAlignment(Pos.CENTER);
@@ -56,7 +56,7 @@ public class ProfilDetailleVue {
         
         statsContainer.getChildren().addAll(scoreLabel, niveauxLabel, difficulteLabel);
         
-        // Bouton retour
+        // bouton retour
         Button retourButton = creerBouton("Retour", 150, 40);
         retourButton.setOnAction(e -> appManager.afficherMenuPrincipalConnecte());
         
@@ -66,7 +66,7 @@ public class ProfilDetailleVue {
     }
     
     /**
-     * Détermine la difficulté maximale atteinte basée sur le nombre d'étapes
+     * determine la difficulte maximale atteinte basee sur le nombre d'etapes
      */
     private String determinerDifficulteMax(int etapeMax) {
         if (etapeMax == 0) {
@@ -81,7 +81,7 @@ public class ProfilDetailleVue {
     }
     
     /**
-     * Crée un bouton stylisé selon les maquettes
+     * cree un bouton stylise selon les maquettes
      */
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);

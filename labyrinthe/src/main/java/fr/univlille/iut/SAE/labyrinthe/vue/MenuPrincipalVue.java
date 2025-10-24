@@ -10,7 +10,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
 /**
- * Vue du menu principal (état non connecté)
+ * vue du menu principal (etat non connecte)
  */
 public class MenuPrincipalVue {
     private Scene scene;
@@ -26,22 +26,22 @@ public class MenuPrincipalVue {
         root.setSpacing(20);
         root.setAlignment(Pos.CENTER);
 
-        //Label connecté en temps que
+        //label connecte en temps que
         Label connectedAsLabel = new Label("Connecté en tant que : " + appManager.getJoueurActuel().getNom());
 
         
-        // Titre principal
+        // titre principal
         Label titre = new Label("Labyrinthe");
         titre.setFont(Font.font("Arial", FontWeight.BOLD, 36));
         titre.setTextFill(Color.DARKGRAY);
         
-        // Boutons du menu
+        // boutons du menu
         Button jouerButton = creerBouton("Jouer", 400, 50);
         Button seConnecterButton = creerBouton("Se connecter / Créer nouveau profil", 400, 50);
         Button quitterButton = creerBouton("Quitter", 400, 50);
 
 
-        // Actions des boutons
+        // actions des boutons
         jouerButton.setOnAction(e -> appManager.afficherSelectionMode());
         seConnecterButton.setOnAction(e -> appManager.afficherSelectionProfils());
         quitterButton.setOnAction(e -> appManager.quitterApplication());
@@ -54,7 +54,7 @@ public class MenuPrincipalVue {
     }
 
     /**
-     * Crée un bouton stylisé selon les maquettes
+     * cree un bouton stylise selon les maquettes
      */
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);

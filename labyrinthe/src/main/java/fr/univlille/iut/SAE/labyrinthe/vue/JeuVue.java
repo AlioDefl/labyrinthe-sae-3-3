@@ -18,7 +18,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
 /**
- * Vue de jeu améliorée avec statistiques
+ * vue de jeu amelioree avec statistiques
  */
 public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObservateur {
     private Scene scene;
@@ -61,13 +61,13 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         root.setSpacing(20);
         root.setStyle("-fx-background-color: #f0f0f0;");
 
-        // Zone de jeu (gauche)
+        // zone de jeu (gauche)
         VBox jeuContainer = new VBox();
         jeuContainer.setSpacing(15);
         jeuContainer.setAlignment(Pos.CENTER);
 
 
-        // Grille du labyrinthe
+        // grille du labyrinthe
         canvas = new Pane();
         if(appManager.getModeDeJeu() instanceof ModeProgression && labyrinthe.getEtapeActuelle() == 3) {
             dessinerGrilleAvecVisionReduite();
@@ -78,7 +78,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
 
 
 
-        // Zone des statistiques (droite)
+        // zone des statistiques (droite)
         VBox statsContainer = creerStatsContainer();
 
         root.getChildren().addAll(jeuContainer, statsContainer);
@@ -177,7 +177,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
     }
 
     /**
-     * Dessine uniquement les murs visibles autour du joueur pour l'étape 3
+     * dessine uniquement les murs visibles autour du joueur pour l'etape 3
      */
     private void dessinerGrilleAvecVisionReduite() {
         canvas.getChildren().clear();
@@ -258,7 +258,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
 
 
     /**
-     * Crée le container des statistiques
+     * cree le container des statistiques
      */
     private VBox creerStatsContainer() {
         VBox statsContainer = new VBox();
@@ -271,7 +271,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         statsTitre.setFont(Font.font("Arial", FontWeight.BOLD, 18));
         statsTitre.setTextFill(Color.DARKGRAY);
 
-        // Statistiques
+        // statistiques
         VBox statsVBox = new VBox();
         statsVBox.setSpacing(10);
         statsVBox.setAlignment(Pos.CENTER_LEFT);
@@ -290,10 +290,10 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
 
         statsVBox.getChildren().addAll(scoreLabel, coupsJouesLabel, coupsRestantsLabel);
 
-        // Contrôles de déplacement
+        // controles de deplacement
         VBox controlesContainer = creerControlesContainer();
 
-        // Boutons d'action
+        // boutons d'action
         VBox boutonsContainer = new VBox();
         boutonsContainer.setSpacing(10);
         boutonsContainer.setAlignment(Pos.CENTER);
@@ -325,7 +325,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         return statsContainer;
     }
 
-    //Quitter
+    //quitter
     public void quitterJeu() {
         labyrinthe.remove(this);
         if(appManager.getModeDeJeu() instanceof ModeLibre) {
@@ -338,7 +338,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
 
 
     /**
-     * Crée le container des contrôles de déplacement
+     * cree le container des controles de deplacement
      */
     private VBox creerControlesContainer() {
         VBox controlesContainer = new VBox();
@@ -397,7 +397,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
     }
 
     /**
-     * Crée un bouton de contrôle
+     * cree un bouton de controle
      */
     private Button creerBoutonControle(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
@@ -445,7 +445,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
 
 
     /**
-     * Met à jour les statistiques affichées
+     * met a jour les statistiques affichees
      */
     private void mettreAJourStats() {
         scoreLabel.setText("Score : " + score);
@@ -454,7 +454,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
     }
 
     /**
-     * Crée un bouton stylisé
+     * cree un bouton stylise
      */
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
@@ -502,14 +502,14 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
             return;
         }
 
-        // Mettre à jour le joueur et le labyrinthe selon l'étape
+        // mettre a jour le joueur et le labyrinthe selon l'etape
         if (appManager.getModeDeJeu() instanceof ModeProgression && labyrinthe.getEtapeActuelle() == 3) {
             dessinerGrilleAvecVisionReduite();
         } else {
             dessinerLabyrinthe();
         }
 
-        // Mettre à jour les statistiques
+        // mettre a jour les statistiques
         mettreAJourStats();
     }
 

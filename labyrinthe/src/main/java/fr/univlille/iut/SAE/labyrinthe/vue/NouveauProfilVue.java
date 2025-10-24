@@ -12,7 +12,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
 /**
- * Vue de création d'un nouveau profil
+ * vue de creation d'un nouveau profil
  */
 public class NouveauProfilVue {
     private Scene scene;
@@ -31,12 +31,12 @@ public class NouveauProfilVue {
         root.setAlignment(Pos.CENTER);
         root.setStyle("-fx-background-color: #f0f0f0;");
         
-        // Titre
+        // titre
         Label titre = new Label("Nouveau Profil");
         titre.setFont(Font.font("Arial", FontWeight.BOLD, 24));
         titre.setTextFill(Color.DARKGRAY);
         
-        // Champ de saisie
+        // champ de saisie
         VBox saisieContainer = new VBox();
         saisieContainer.setSpacing(10);
         saisieContainer.setAlignment(Pos.CENTER);
@@ -63,11 +63,11 @@ public class NouveauProfilVue {
         
         saisieContainer.getChildren().addAll(nomLabel, nomField, erreurLabel);
         
-        // Boutons
+        // boutons
         Button creerButton = creerBouton("Créer le profil", 200, 50);
         Button retourButton = creerBouton("Retour", 200, 50);
         
-        // Actions des boutons
+        // actions des boutons
         creerButton.setOnAction(e -> creerProfil());
         retourButton.setOnAction(e -> appManager.afficherSelectionProfils());
         
@@ -77,7 +77,7 @@ public class NouveauProfilVue {
     }
     
     /**
-     * Crée un nouveau profil
+     * cree un nouveau profil
      */
     private void creerProfil() {
         String nom = nomField.getText().trim();
@@ -104,7 +104,7 @@ public class NouveauProfilVue {
     }
     
     /**
-     * Crée un bouton stylisé selon les maquettes
+     * cree un bouton stylise selon les maquettes
      */
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);

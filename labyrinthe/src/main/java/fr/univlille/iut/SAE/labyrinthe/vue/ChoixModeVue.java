@@ -8,15 +8,15 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 /**
- * Fenêtre de choix du mode de jeu pour une partie.
- * Permet au joueur de choisir entre le Mode Libre et le Mode Progression.
+ * fenetre de choix du mode de jeu pour une partie
+ * permet au joueur de choisir entre le mode libre et le mode progression
  */
 public class ChoixModeVue extends Stage {
 
     private Partie partie;
 
     /**
-     * Constructeur qui initialise la fenêtre avec les boutons de sélection de mode.
+     * constructeur qui initialise la fenetre avec les boutons de selection de mode
      * @param partie la partie en cours
      */
     public ChoixModeVue(Partie partie) {
@@ -41,7 +41,7 @@ public class ChoixModeVue extends Stage {
     }
 
     /**
-     * Ouvre la vue du Mode Libre et ferme la fenêtre actuelle.
+     * ouvre la vue du mode libre et ferme la fenetre actuelle
      */
     public void ChoixModeLibre() {
         this.close();

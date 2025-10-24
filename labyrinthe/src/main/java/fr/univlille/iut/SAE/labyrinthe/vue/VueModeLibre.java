@@ -13,8 +13,8 @@ import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 
 /**
- * Vue permettant de configurer et lancer un labyrinthe en mode libre.
- * L'utilisateur peut choisir la largeur, la hauteur et le pourcentage de murs.
+ * vue permettant de configurer et lancer un labyrinthe en mode libre
+ * l'utilisateur peut choisir la largeur, la hauteur et le pourcentage de murs
  */
 public class VueModeLibre extends Stage {
 
@@ -23,10 +23,10 @@ public class VueModeLibre extends Stage {
     private int pourcentageMur;
 
     /**
-     * Constructeur de la vue.
-     * Affiche un formulaire pour saisir les paramètres du labyrinthe.
+     * constructeur de la vue
+     * affiche un formulaire pour saisir les parametres du labyrinthe
      *
-     * @param partie La partie en cours 
+     * @param partie la partie en cours
      */
     public VueModeLibre(Partie partie) {
         GridPane grid = new GridPane();
@@ -86,12 +86,12 @@ public class VueModeLibre extends Stage {
     }
 
     /**
-     * Lance le labyrinthe en mode libre avec les paramètres choisis.
-     * Ferme cette fenêtre et ouvre la vue du labyrinthe.
+     * lance le labyrinthe en mode libre avec les parametres choisis
+     * ferme cette fenetre et ouvre la vue du labyrinthe
      *
-     * @param largeur La largeur du labyrinthe
-     * @param hauteur La hauteur du labyrinthe
-     * @param pourcentage Pourcentage de murs
+     * @param largeur la largeur du labyrinthe
+     * @param hauteur la hauteur du labyrinthe
+     * @param pourcentage pourcentage de murs
      */
     public void lancerModeLibre(int largeur, int hauteur, int pourcentage) {
         ModeLibre modelibre = new ModeLibre(largeur, hauteur, pourcentage);

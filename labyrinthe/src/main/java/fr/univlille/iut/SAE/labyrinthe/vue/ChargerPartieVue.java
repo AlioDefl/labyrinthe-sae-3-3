@@ -15,7 +15,7 @@ import javafx.scene.text.FontWeight;
 import java.util.List;
 
 /**
- * Vue de chargement d'une partie
+ * vue de chargement d'une partie
  */
 public class ChargerPartieVue {
     private Scene scene;

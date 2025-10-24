@@ -12,8 +12,8 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 /**
- * Fenêtre permettant de créer un nouveau joueur.
- * L'utilisateur peut saisir son nom et valider pour commencer une partie.
+ * fenetre permettant de creer un nouveau joueur
+ * l'utilisateur peut saisir son nom et valider pour commencer une partie
  */
 public class NouveauJoueurVue extends Stage {
 
@@ -22,7 +22,7 @@ public class NouveauJoueurVue extends Stage {
     private Label erreur;
 
     /**
-     * Constructeur qui initialise et affiche la fenêtre de création du joueur.
+     * constructeur qui initialise et affiche la fenetre de creation du joueur
      */
     public NouveauJoueurVue() {
         root = new VBox();
@@ -48,9 +48,9 @@ public class NouveauJoueurVue extends Stage {
     }
 
     /**
-     * Vérifie le nom saisi par l'utilisateur.
-     * Si valide, crée une partie avec le nouveau joueur et ferme cette fenêtre.
-     * Sinon, affiche un message d'erreur.
+     * verifie le nom saisi par l'utilisateur
+     * si valide, cree une partie avec le nouveau joueur et ferme cette fenetre
+     * sinon, affiche un message d'erreur
      */
     public void valider() {
         if (nomJoueur.getText().equals("Entrez le nom") || nomJoueur.getText().equals("")) {

@@ -11,7 +11,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
 /**
- * Vue de sélection du mode de jeu
+ * vue de selection du mode de jeu
  */
 public class SelectionModeVue {
     private Scene scene;
@@ -28,12 +28,12 @@ public class SelectionModeVue {
         root.setAlignment(Pos.CENTER);
         root.setStyle("-fx-background-color: #f0f0f0;");
         
-        // Titre
+        // titre
         Label titre = new Label("Choisissez votre mode de jeu");
         titre.setFont(Font.font("Arial", FontWeight.BOLD, 24));
         titre.setTextFill(Color.DARKGRAY);
         
-        // Container pour les deux modes
+        // container pour les deux modes
         HBox modesContainer = new HBox();
         modesContainer.setSpacing(50);
         modesContainer.setAlignment(Pos.CENTER);
@@ -52,7 +52,7 @@ public class SelectionModeVue {
         
         modesContainer.getChildren().addAll(modeLibreContainer, modeProgressionContainer);
         
-        // Bouton retour
+        // bouton retour
         Button retourButton = creerBouton("Retour", 150, 40);
         retourButton.setOnAction(e -> {
             if (appManager.getJoueurActuel() != null) {
@@ -68,7 +68,7 @@ public class SelectionModeVue {
     }
     
     /**
-     * Crée un container pour un mode de jeu
+     * cree un container pour un mode de jeu
      */
     private VBox creerModeContainer(String titre, String description) {
         VBox container = new VBox();
@@ -91,7 +91,7 @@ public class SelectionModeVue {
     }
     
     /**
-     * Crée un bouton stylisé selon les maquettes
+     * cree un bouton stylise selon les maquettes
      */
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);

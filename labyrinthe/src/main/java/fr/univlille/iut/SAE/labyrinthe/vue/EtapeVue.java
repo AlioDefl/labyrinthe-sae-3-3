@@ -20,10 +20,10 @@ public class EtapeVue {
     }
 
     private void creerInterface() {
-        //Liste des étapes
+        //liste des etapes
         VBox root = new VBox();
 
-        //Joueur actuel
+        //joueur actuel
         Label joueurLabel = new Label("Joueur : " + appManager.getJoueurActuel().getNom());
         joueurLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
         joueurLabel.setTextFill(Color.BLUE);
@@ -38,7 +38,7 @@ public class EtapeVue {
         Button etape2Button = new Button("Étape 2 ");
         Button etape3Button = new Button("Étape 3");
 
-        //Taille des boutons
+        //taille des boutons
         etape1Button.setPrefWidth(200);
         etape2Button.setPrefWidth(200);
         etape3Button.setPrefWidth(200);

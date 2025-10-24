@@ -10,7 +10,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
 /**
- * Vue du mode progression
+ * vue du mode progression
  */
 public class ModeProgressionVue {
     private Scene scene;
@@ -32,18 +32,18 @@ public class ModeProgressionVue {
         titre.setFont(Font.font("Arial", FontWeight.BOLD, 24));
         titre.setTextFill(Color.DARKGRAY);
 
-        //Joueur actuel
+        //joueur actuel
         Label joueurLabel = new Label("Joueur : " + appManager.getJoueurActuel().getNom());
         joueurLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
         joueurLabel.setTextFill(Color.BLUE);
         root.getChildren().addAll(joueurLabel);
         
-        // Boutons
+        // boutons
         Button chargerPartieButton = creerBouton("Charger une partie", 200, 50);
         Button nouvellePartieButton = creerBouton("Nouvelle partie", 200, 50);
         Button quitterButton = creerBouton("Retour", 200, 50);
         
-        // Actions des boutons
+        // actions des boutons
         chargerPartieButton.setOnAction(e -> appManager.afficherChargerPartie());
         nouvellePartieButton.setOnAction(e -> appManager.afficherNouvellePartie());
         quitterButton.setOnAction(e -> appManager.afficherSelectionMode());
@@ -54,7 +54,7 @@ public class ModeProgressionVue {
     }
     
     /**
-     * Crée un bouton stylisé selon les maquettes
+     * cree un bouton stylise selon les maquettes
      */
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);

@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Gestionnaire principal de l'application qui gère la navigation entre les différentes vues
+ * gestionnaire principal de l'application qui gere la navigation entre les differentes vues
  */
 public class AppManager extends Application implements Serializable {
     private Stage primaryStage;
@@ -47,7 +47,7 @@ public class AppManager extends Application implements Serializable {
     }
 
     /**
-     * Initialise quelques joueurs de test pour la démonstration
+     * initialise quelques joueurs de test pour la demonstration
      */
     private void initialiserJoueursTest() {
         joueurs.add(new Joueur("Alex", 1200, 3));
@@ -58,7 +58,7 @@ public class AppManager extends Application implements Serializable {
     }
     
     /**
-     * Change la scène actuelle
+     * change la scene actuelle
      */
     public void changerScene(Scene nouvelleScene) {
         primaryStage.setScene(nouvelleScene);
@@ -67,7 +67,7 @@ public class AppManager extends Application implements Serializable {
     // ========== MÉTHODES DE NAVIGATION ==========
     
     /**
-     * Affiche le menu principal (non connecté)
+     * affiche le menu principal (non connecte)
      */
     public void afficherMenuPrincipal() {
         MenuPrincipalVue menuVue = new MenuPrincipalVue(this);
@@ -75,7 +75,7 @@ public class AppManager extends Application implements Serializable {
     }
     
     /**
-     * Affiche le menu principal avec un joueur connecté
+     * affiche le menu principal avec un joueur connecte
      */
     public void afficherMenuPrincipalConnecte() {
         MenuPrincipalConnecteVue menuVue = new MenuPrincipalConnecteVue(this);
@@ -83,7 +83,7 @@ public class AppManager extends Application implements Serializable {
     }
     
     /**
-     * Affiche la sélection des profils
+     * affiche la selection des profils
      */
     public void afficherSelectionProfils() {
         SelectionProfilsVue profilsVue = new SelectionProfilsVue(this);
@@ -97,7 +97,7 @@ public class AppManager extends Application implements Serializable {
     }
     
     /**
-     * Affiche la création d'un nouveau profil
+     * affiche la creation d'un nouveau profil
      */
     public void afficherNouveauProfil() {
         NouveauProfilVue nouveauProfilVue = new NouveauProfilVue(this);
@@ -105,7 +105,7 @@ public class AppManager extends Application implements Serializable {
     }
     
     /**
-     * Affiche les détails d'un profil
+     * affiche les details d'un profil
      */
     public void afficherProfilDetaille(Joueur joueur) {
         this.joueurActuel = joueur;
@@ -120,7 +120,7 @@ public class AppManager extends Application implements Serializable {
     }
     
     /**
-     * Affiche la sélection du mode de jeu
+     * affiche la selection du mode de jeu
      */
     public void afficherSelectionMode() {
         SelectionModeVue modeVue = new SelectionModeVue(this);
@@ -128,7 +128,7 @@ public class AppManager extends Application implements Serializable {
     }
     
     /**
-     * Affiche le mode libre avec paramètres
+     * affiche le mode libre avec parametres
      */
     public void afficherModeLibre() {
         ModeLibreVue modeLibreVue = new ModeLibreVue(this);
@@ -136,7 +136,7 @@ public class AppManager extends Application implements Serializable {
     }
     
     /**
-     * Affiche le mode progression
+     * affiche le mode progression
      */
     public void afficherModeProgression() {
         ModeProgressionVue modeProgressionVue = new ModeProgressionVue(this);
@@ -144,7 +144,7 @@ public class AppManager extends Application implements Serializable {
     }
     
     /**
-     * Affiche la sélection de difficulté pour une nouvelle partie
+     * affiche la selection de difficulte pour une nouvelle partie
      */
     public void afficherNouvellePartie() {
         this.modeDeJeu = new ModeProgression();
@@ -153,7 +153,7 @@ public class AppManager extends Application implements Serializable {
     }
     
     /**
-     * Affiche la sélection de partie à charger
+     * affiche la selection de partie a charger
      */
     public void afficherChargerPartie() {
         ChargerPartieVue chargerPartieVue = new ChargerPartieVue(this);
@@ -161,7 +161,7 @@ public class AppManager extends Application implements Serializable {
     }
     
     /**
-     * Affiche l'interface de jeu
+     * affiche l'interface de jeu
      */
     public void afficherJeu(LabyrintheModele labyrinthe) {
         JeuVue jeuVue = new JeuVue(this, labyrinthe);
@@ -169,7 +169,7 @@ public class AppManager extends Application implements Serializable {
     }
     
     /**
-     * Connecte un joueur et affiche le menu principal connecté
+     * connecte un joueur et affiche le menu principal connecte
      */
     public void connecterJoueur(Joueur joueur) {
         this.joueurActuel = joueur;
@@ -206,35 +206,35 @@ public class AppManager extends Application implements Serializable {
     }
 
     /**
-     * Ajoute un nouveau joueur à la liste
+     * ajoute un nouveau joueur a la liste
      */
     public void ajouterJoueur(Joueur joueur) {
         joueurs.add(joueur);
     }
     
     /**
-     * Retourne la liste des joueurs
+     * retourne la liste des joueurs
      */
     public List<Joueur> getJoueurs() {
         return joueurs;
     }
     
     /**
-     * Retourne le joueur actuellement connecté
+     * retourne le joueur actuellement connecte
      */
     public Joueur getJoueurActuel() {
         return joueurActuel;
     }
     
     /**
-     * Déconnecte le joueur actuel
+     * deconnecte le joueur actuel
      */
     public void deconnecterJoueur() {
         this.joueurActuel = null;
     }
     
     /**
-     * Retourne les dimensions de la fenêtre
+     * retourne les dimensions de la fenetre
      */
     public int getWindowWidth() {
         return WINDOW_WIDTH;

@@ -13,7 +13,7 @@ import javafx.scene.text.FontWeight;
 import java.util.List;
 
 /**
- * Vue de sélection des profils
+ * vue de selection des profils
  */
 public class SelectionProfilsVue {
     private Scene scene;
@@ -30,12 +30,12 @@ public class SelectionProfilsVue {
         root.setAlignment(Pos.CENTER);
         root.setStyle("-fx-background-color: #f0f0f0;");
         
-        // Titre
+        // titre
         Label titre = new Label("Vos profils");
         titre.setFont(Font.font("Arial", FontWeight.BOLD, 24));
         titre.setTextFill(Color.DARKGRAY);
         
-        // Liste des profils
+        // liste des profils
         VBox profilsContainer = new VBox();
         profilsContainer.setSpacing(10);
         profilsContainer.setAlignment(Pos.CENTER);
@@ -49,7 +49,7 @@ public class SelectionProfilsVue {
             profilsContainer.getChildren().add(profilButton);
         }
         
-        // Boutons d'action
+        // boutons d'action
         Button nouveauProfilButton = creerBouton("Nouveau Profil", 200, 40);
         Button quitterButton = creerBouton("Quitter", 200, 40);
         
@@ -63,7 +63,7 @@ public class SelectionProfilsVue {
     }
     
     /**
-     * Crée un bouton de profil
+     * cree un bouton de profil
      */
     private Button creerBoutonProfil(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
@@ -110,7 +110,7 @@ public class SelectionProfilsVue {
     }
     
     /**
-     * Crée un bouton stylisé selon les maquettes
+     * cree un bouton stylise selon les maquettes
      */
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
