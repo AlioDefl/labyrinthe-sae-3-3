@@ -151,6 +151,55 @@ Nous avons un peu de mal à organiser nos branches mais avec de la communication
 <li>Implémenter la possibiliter de charger une partie</li>
 li>Améliorer les tests</li>
 </ul>
+</span>
+
+
+### Semaine du 20 octobre
+
+<span style="background-color:#eef2f7; padding:6px 10px; border-radius:6px; display:block; color:black;">
+<ul style="color:black">
+<li>Finir toutes les fonctionnalités demandées au jalon 1</li>  
+<li>Mettre en place une sauvegarde efficace</li>  
+<li>Finaliser le mode progression</li>  
+<li>Poursuivre les tests</li>  
+<li>Améliorer le visuel</li>  
+<li>Maintenir une Javadoc à jour</li>
+</ul>
+</span>
+
+
+---
+
+### Tâches attribuées
+
+| Tâche                                                                                                                                   | Membre du groupe                 |
+|-----------------------------------------------------------------------------------------------------------------------------------------|----------------------------------|
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Mise en place d’une sauvegarde efficace</span> | Alex MARESCAUX, Matthieu CALESSE |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Amélioration du mode progression</span>        | Alex MARESCAUX                   |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Tests</span>                                   | Enzo DEWAME                      |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Amélioration du visuel</span>                  | Aliocha DEFLOU                   |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Maintien d’une Javadoc à jour</span> | Emile CAMARD                     |
+
+
+
+### Sur quoi avons-nous bloqué
+
+<span style="background-color:#f5f5f5; padding:6px 10px; border-radius:6px; display:block; color:black;">
+Nous rencontrons quelques difficultés dans l’organisation et l’attribution des tâches ; nous devons améliorer notre communication afin d’être plus efficaces et de mieux répartir le travail. </span>
+
+### Qu'allons-nous faire la semaine prochaine
+
+<span style="background-color:#f5f5f5; padding:6px 10px; border-radius:6px; display:block; color:black;">
+<ul>
+<li>Régler les bugs potentiels</li>  
+<li>Préparer la suite et le jalon 2</li>
+
+</ul>
+</span>
+
+
+
+
 
 
 
