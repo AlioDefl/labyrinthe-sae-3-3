@@ -78,7 +78,7 @@ Le labyrinthe est représenté sous forme de <strong>grille</strong>, où chaque
 </ul>
 </span>
 
-### Semaine du 10 octobre
+### Semaine du 6 octobre
 
 <span style="background-color:#eef2f7; padding:6px 10px; border-radius:6px; display:block; color:black;">
 <ul style="color:black">
@@ -102,6 +102,7 @@ Le labyrinthe est représenté sous forme de <strong>grille</strong>, où chaque
 | <span style="background-color:#90EE90; padding:2px 6px; border-radius:4px; color:black;">Rendu Analyse</span>                     | Enzo DEWAME                      |
 | <span style="background-color:#FFD700; padding:2px 6px; border-radius:4px; color:black;">Diagramme de classe</span>               | Matthieu CALESSE, Alex MARESCAUX |
 | <span style="background-color:#90EE90; padding:2px 6px; border-radius:4px; color:black;">Test de logique code</span>              | Emile CAMARD                     |
+
 
 ### Semaine du 13 octobre
 
@@ -189,14 +190,19 @@ Nous rencontrons quelques difficultés dans l’organisation et l’attribution 
 
 ### Qu'allons-nous faire la semaine prochaine
 
-<span style="background-color:#f5f5f5; padding:6px 10px; border-radius:6px; display:block; color:black;">
+<span style="background-color:#000000; padding:6px 10px; border-radius:6px; display:block; color:#000000;">
 <ul>
 <li>Régler les bugs potentiels</li>  
 <li>Préparer la suite et le jalon 2</li>
+<li>Améliorer la documentation</li>
+<li>Optimiser le code</li>
+<li>Deplacement avec touches du clavier</li>
+<li>Améliorer l'affichage pour un rendu agreable et fluide</li>
+<li>Reflechir et implemter la gestion du score</li>
+<li>Gerer l'accesibilité au labyrinthe dans le mode progression</li>
 
 </ul>
 </span>
-
 
 
 
