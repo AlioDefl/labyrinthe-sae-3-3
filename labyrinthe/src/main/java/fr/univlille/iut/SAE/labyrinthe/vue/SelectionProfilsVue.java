@@ -13,33 +13,46 @@ import javafx.scene.text.FontWeight;
 import java.util.List;
 
 /**
- * vue de selection des profils
+ * Vue permettant à l'utilisateur de sélectionner un profil parmi les joueurs existants.
+ * <p>
+ * Cette classe affiche la liste des profils disponibles sous forme de boutons,
+ * ainsi que des boutons pour créer un nouveau profil ou quitter la sélection.
+ * </p>
  */
 public class SelectionProfilsVue {
     private Scene scene;
     private AppManager appManager;
-    
+
+    /**
+     * Constructeur qui initialise et crée l'interface de sélection des profils.
+     *
+     * @param appManager le gestionnaire principal de l'application
+     */
     public SelectionProfilsVue(AppManager appManager) {
         this.appManager = appManager;
         creerInterface();
     }
-    
+
+    /**
+     * Crée l'interface graphique de la vue.
+     * Affiche le titre, la liste des profils, et les boutons d'action.
+     */
     private void creerInterface() {
         VBox root = new VBox();
         root.setSpacing(15);
         root.setAlignment(Pos.CENTER);
         root.setStyle("-fx-background-color: #f0f0f0;");
-        
+
         // titre
         Label titre = new Label("Vos profils");
         titre.setFont(Font.font("Arial", FontWeight.BOLD, 24));
         titre.setTextFill(Color.DARKGRAY);
-        
+
         // liste des profils
         VBox profilsContainer = new VBox();
         profilsContainer.setSpacing(10);
         profilsContainer.setAlignment(Pos.CENTER);
-        
+
         List<Joueur> joueurs = appManager.getJoueurs();
         for (Joueur joueur : joueurs) {
             Button profilButton = creerBoutonProfil(joueur.getNom(), 200, 40);
@@ -48,114 +61,129 @@ public class SelectionProfilsVue {
             });
             profilsContainer.getChildren().add(profilButton);
         }
-        
+
         // boutons d'action
         Button nouveauProfilButton = creerBouton("Nouveau Profil", 200, 40);
         Button quitterButton = creerBouton("Quitter", 200, 40);
-        
+
         // Actions des boutons
         nouveauProfilButton.setOnAction(e -> appManager.afficherNouveauProfil());
         quitterButton.setOnAction(e -> appManager.afficherMenuPrincipal());
-        
+
         root.getChildren().addAll(titre, profilsContainer, nouveauProfilButton, quitterButton);
-        
+
         this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
     }
-    
+
     /**
-     * cree un bouton de profil
+     * Crée un bouton représentant un profil.
+     *
+     * @param texte   le texte affiché sur le bouton (nom du joueur)
+     * @param largeur la largeur préférée du bouton
+     * @param hauteur la hauteur préférée du bouton
+     * @return le bouton stylisé pour un profil
      */
     private Button creerBoutonProfil(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);
         bouton.setStyle(
-            "-fx-background-color: #e0e0e0; " +
-            "-fx-text-fill: #333333; " +
-            "-fx-font-size: 14px; " +
-            "-fx-font-weight: bold; " +
-            "-fx-border-radius: 5px; " +
-            "-fx-background-radius: 5px; " +
-            "-fx-border-color: #cccccc; " +
-            "-fx-border-width: 1px;"
-        );
-        
-        // Effet de survol
-        bouton.setOnMouseEntered(e -> 
-            bouton.setStyle(
-                "-fx-background-color: #d0d0d0; " +
-                "-fx-text-fill: #333333; " +
-                "-fx-font-size: 14px; " +
-                "-fx-font-weight: bold; " +
-                "-fx-border-radius: 5px; " +
-                "-fx-background-radius: 5px; " +
-                "-fx-border-color: #bbbbbb; " +
-                "-fx-border-width: 1px;"
-            )
-        );
-        
-        bouton.setOnMouseExited(e -> 
-            bouton.setStyle(
                 "-fx-background-color: #e0e0e0; " +
-                "-fx-text-fill: #333333; " +
-                "-fx-font-size: 14px; " +
-                "-fx-font-weight: bold; " +
-                "-fx-border-radius: 5px; " +
-                "-fx-background-radius: 5px; " +
-                "-fx-border-color: #cccccc; " +
-                "-fx-border-width: 1px;"
-            )
+                        "-fx-text-fill: #333333; " +
+                        "-fx-font-size: 14px; " +
+                        "-fx-font-weight: bold; " +
+                        "-fx-border-radius: 5px; " +
+                        "-fx-background-radius: 5px; " +
+                        "-fx-border-color: #cccccc; " +
+                        "-fx-border-width: 1px;"
         );
-        
+
+        // Effet de survol
+        bouton.setOnMouseEntered(e ->
+                bouton.setStyle(
+                        "-fx-background-color: #d0d0d0; " +
+                                "-fx-text-fill: #333333; " +
+                                "-fx-font-size: 14px; " +
+                                "-fx-font-weight: bold; " +
+                                "-fx-border-radius: 5px; " +
+                                "-fx-background-radius: 5px; " +
+                                "-fx-border-color: #bbbbbb; " +
+                                "-fx-border-width: 1px;"
+                )
+        );
+
+        bouton.setOnMouseExited(e ->
+                bouton.setStyle(
+                        "-fx-background-color: #e0e0e0; " +
+                                "-fx-text-fill: #333333; " +
+                                "-fx-font-size: 14px; " +
+                                "-fx-font-weight: bold; " +
+                                "-fx-border-radius: 5px; " +
+                                "-fx-background-radius: 5px; " +
+                                "-fx-border-color: #cccccc; " +
+                                "-fx-border-width: 1px;"
+                )
+        );
+
         return bouton;
     }
-    
+
     /**
-     * cree un bouton stylise selon les maquettes
+     * Crée un bouton stylisé générique selon les maquettes.
+     *
+     * @param texte   le texte affiché sur le bouton
+     * @param largeur la largeur préférée du bouton
+     * @param hauteur la hauteur préférée du bouton
+     * @return le bouton stylisé
      */
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);
         bouton.setStyle(
-            "-fx-background-color: #e0e0e0; " +
-            "-fx-text-fill: #333333; " +
-            "-fx-font-size: 16px; " +
-            "-fx-font-weight: bold; " +
-            "-fx-border-radius: 5px; " +
-            "-fx-background-radius: 5px; " +
-            "-fx-border-color: #cccccc; " +
-            "-fx-border-width: 1px;"
-        );
-        
-        // Effet de survol
-        bouton.setOnMouseEntered(e -> 
-            bouton.setStyle(
-                "-fx-background-color: #d0d0d0; " +
-                "-fx-text-fill: #333333; " +
-                "-fx-font-size: 16px; " +
-                "-fx-font-weight: bold; " +
-                "-fx-border-radius: 5px; " +
-                "-fx-background-radius: 5px; " +
-                "-fx-border-color: #bbbbbb; " +
-                "-fx-border-width: 1px;"
-            )
-        );
-        
-        bouton.setOnMouseExited(e -> 
-            bouton.setStyle(
                 "-fx-background-color: #e0e0e0; " +
-                "-fx-text-fill: #333333; " +
-                "-fx-font-size: 16px; " +
-                "-fx-font-weight: bold; " +
-                "-fx-border-radius: 5px; " +
-                "-fx-background-radius: 5px; " +
-                "-fx-border-color: #cccccc; " +
-                "-fx-border-width: 1px;"
-            )
+                        "-fx-text-fill: #333333; " +
+                        "-fx-font-size: 16px; " +
+                        "-fx-font-weight: bold; " +
+                        "-fx-border-radius: 5px; " +
+                        "-fx-background-radius: 5px; " +
+                        "-fx-border-color: #cccccc; " +
+                        "-fx-border-width: 1px;"
         );
-        
+
+        // Effet de survol
+        bouton.setOnMouseEntered(e ->
+                bouton.setStyle(
+                        "-fx-background-color: #d0d0d0; " +
+                                "-fx-text-fill: #333333; " +
+                                "-fx-font-size: 16px; " +
+                                "-fx-font-weight: bold; " +
+                                "-fx-border-radius: 5px; " +
+                                "-fx-background-radius: 5px; " +
+                                "-fx-border-color: #bbbbbb; " +
+                                "-fx-border-width: 1px;"
+                )
+        );
+
+        bouton.setOnMouseExited(e ->
+                bouton.setStyle(
+                        "-fx-background-color: #e0e0e0; " +
+                                "-fx-text-fill: #333333; " +
+                                "-fx-font-size: 16px; " +
+                                "-fx-font-weight: bold; " +
+                                "-fx-border-radius: 5px; " +
+                                "-fx-background-radius: 5px; " +
+                                "-fx-border-color: #cccccc; " +
+                                "-fx-border-width: 1px;"
+                )
+        );
+
         return bouton;
     }
-    
+
+    /**
+     * Retourne la scène principale de cette vue.
+     *
+     * @return la scène contenant l'interface de sélection des profils
+     */
     public Scene getScene() {
         return scene;
     }

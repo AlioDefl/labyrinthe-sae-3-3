@@ -13,18 +13,26 @@ import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 
 /**
- * vue permettant de configurer et lancer un labyrinthe en mode libre
- * l'utilisateur peut choisir la largeur, la hauteur et le pourcentage de murs
+ * Vue permettant de configurer et lancer un labyrinthe en mode libre.
+ *
+ * L'utilisateur peut choisir la largeur, la hauteur et le pourcentage de murs
+ * du labyrinthe. Cette fenêtre s'affiche comme une boîte de dialogue et
+ * ferme la fenêtre après validation pour lancer le labyrinthe.
  */
 public class VueModeLibre extends Stage {
 
+    /** Largeur du labyrinthe */
     private int largeur;
+
+    /** Hauteur du labyrinthe */
     private int hauteur;
+
+    /** Pourcentage de murs dans le labyrinthe */
     private int pourcentageMur;
 
     /**
-     * constructeur de la vue
-     * affiche un formulaire pour saisir les parametres du labyrinthe
+     * Constructeur de la vue.
+     * Affiche un formulaire permettant de saisir les paramètres du labyrinthe.
      *
      * @param partie la partie en cours
      */
@@ -72,30 +80,43 @@ public class VueModeLibre extends Stage {
         this.showAndWait(); // attend que l'utilisateur valide
     }
 
-    // getters et setters
+    /**
+     * Retourne la largeur du labyrinthe choisie par l'utilisateur.
+     *
+     * @return largeur du labyrinthe
+     */
     public int getLargeur() {
         return largeur;
     }
 
+    /**
+     * Retourne la hauteur du labyrinthe choisie par l'utilisateur.
+     *
+     * @return hauteur du labyrinthe
+     */
     public int getHauteur() {
         return hauteur;
     }
 
+    /**
+     * Retourne le pourcentage de murs choisi par l'utilisateur.
+     *
+     * @return pourcentage de murs
+     */
     public int getPourcentageMur() {
         return pourcentageMur;
     }
 
     /**
-     * lance le labyrinthe en mode libre avec les parametres choisis
-     * ferme cette fenetre et ouvre la vue du labyrinthe
+     * Lance le labyrinthe en mode libre avec les paramètres choisis.
+     * Ferme cette fenêtre et ouvre la vue du labyrinthe.
      *
-     * @param largeur la largeur du labyrinthe
-     * @param hauteur la hauteur du labyrinthe
+     * @param largeur largeur du labyrinthe
+     * @param hauteur hauteur du labyrinthe
      * @param pourcentage pourcentage de murs
      */
     public void lancerModeLibre(int largeur, int hauteur, int pourcentage) {
         ModeLibre modelibre = new ModeLibre(largeur, hauteur, pourcentage);
-
         modelibre.Lancer();
         this.close();
         VueLab vue = new VueLab(modelibre.getLabyrinthe());

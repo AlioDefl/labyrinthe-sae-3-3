@@ -172,13 +172,13 @@ li>Améliorer les tests</li>
 
 ### Tâches attribuées
 
-| Tâche                                                                                                                                   | Membre du groupe                 |
-|-----------------------------------------------------------------------------------------------------------------------------------------|----------------------------------|
-| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Mise en place d’une sauvegarde efficace</span> | Alex MARESCAUX, Matthieu CALESSE |
-| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Amélioration du mode progression</span>        | Alex MARESCAUX                   |
-| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Tests</span>                                   | Enzo DEWAME                      |
-| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Amélioration du visuel</span>                  | Aliocha DEFLOU                   |
-| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Maintien d’une Javadoc à jour</span> | Emile CAMARD                     |
+| Tâche                                                                                                                                                                | Membre du groupe                 |
+|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------|
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Mise en place d’une sauvegarde efficace</span>                              | Alex MARESCAUX, Matthieu CALESSE |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Amélioration du mode progression</span>                                     | Alex MARESCAUX                   |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Amélioration de la couverture des tests et ajouts de nouveaux tests.</span> | Enzo DEWAME                      |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Amélioration du visuel</span>                                               | Aliocha DEFLOU                   |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Maintien d’une Javadoc à jour</span>                                        | Emile CAMARD                     |
 
 
 

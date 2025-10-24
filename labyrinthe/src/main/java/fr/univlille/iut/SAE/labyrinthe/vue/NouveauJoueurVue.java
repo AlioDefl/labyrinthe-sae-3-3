@@ -12,8 +12,8 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 /**
- * fenetre permettant de creer un nouveau joueur
- * l'utilisateur peut saisir son nom et valider pour commencer une partie
+ * Fenêtre pour créer un nouveau joueur.
+ * L'utilisateur peut saisir son nom et commencer une partie.
  */
 public class NouveauJoueurVue extends Stage {
 
@@ -22,41 +22,54 @@ public class NouveauJoueurVue extends Stage {
     private Label erreur;
 
     /**
-     * constructeur qui initialise et affiche la fenetre de creation du joueur
+     * Constructeur.
+     * Initialise et affiche la fenêtre de création du joueur.
      */
     public NouveauJoueurVue() {
         root = new VBox();
         root.setAlignment(Pos.CENTER);
-        root.setSpacing(10);
+        root.setSpacing(15);
 
+        // Champ de saisie du nom
         HBox champ = new HBox();
         champ.setAlignment(Pos.CENTER);
         champ.setSpacing(10);
 
-        this.erreur = new Label();
-
         Label label = new Label("Nom :");
-        nomJoueur = new TextField("Entrez le nom");
+        nomJoueur = new TextField();
+        nomJoueur.setPromptText("Entrez le nom");
+
+        // Bouton de validation
         Button valider = new Button("Valider");
         valider.setOnAction(e -> valider());
 
         champ.getChildren().addAll(label, nomJoueur, valider);
+
+        // Label d'erreur
+        erreur = new Label();
+        erreur.setStyle("-fx-text-fill: red; -fx-font-weight: bold;");
+
         root.getChildren().addAll(champ, erreur);
-        Scene scene = new Scene(root, 400, 400);
+
+        Scene scene = new Scene(root, 400, 200);
+        this.setTitle("Nouveau Joueur");
         this.setScene(scene);
         this.show();
     }
 
     /**
-     * verifie le nom saisi par l'utilisateur
-     * si valide, cree une partie avec le nouveau joueur et ferme cette fenetre
-     * sinon, affiche un message d'erreur
+     * Vérifie le nom saisi par l'utilisateur.
+     * Si valide, crée une partie avec le nouveau joueur et ferme cette fenêtre.
+     * Sinon, affiche un message d'erreur.
      */
-    public void valider() {
-        if (nomJoueur.getText().equals("Entrez le nom") || nomJoueur.getText().equals("")) {
-            erreur.setText("Veuillez saisir le nom");
+    private void valider() {
+        String nom = nomJoueur.getText().trim();
+
+        if (nom.isEmpty()) {
+            erreur.setText("Veuillez saisir un nom valide");
         } else {
-            ChoixModeVue c = new ChoixModeVue(new Partie(new Joueur(nomJoueur.getText())));
+            Partie partie = new Partie(new Joueur(nom));
+            new ChoixModeVue(partie);
             this.close();
         }
     }

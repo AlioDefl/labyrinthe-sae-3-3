@@ -10,109 +10,126 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
 /**
- * vue du menu principal (etat connecte avec profil selectionne)
+ * Vue du menu principal lorsqu'un joueur est connecté et qu'un profil est sélectionné.
+ * <p>
+ * Affiche le nom et le score du joueur, ainsi que les boutons pour accéder au jeu, au profil ou se déconnecter.
+ * </p>
  */
 public class MenuPrincipalConnecteVue {
-    private Scene scene;
-    private AppManager appManager;
-    
+    private Scene scene; // scène principale de la vue
+    private AppManager appManager; // référence au gestionnaire principal
+
+    /**
+     * Constructeur.
+     * @param appManager gestionnaire principal
+     */
     public MenuPrincipalConnecteVue(AppManager appManager) {
         this.appManager = appManager;
         creerInterface();
     }
-    
+
+    /**
+     * Crée l'interface graphique du menu principal connecté.
+     */
     private void creerInterface() {
-        VBox root = new VBox();
-        root.setSpacing(20);
-        root.setAlignment(Pos.CENTER);
-        root.setStyle("-fx-background-color: #f0f0f0;");
-        
-        // Titre principal avec nom du joueur
+        VBox root = new VBox(); // container vertical
+        root.setSpacing(20); // espacement entre les éléments
+        root.setAlignment(Pos.CENTER); // centrer les éléments
+        root.setStyle("-fx-background-color: #f0f0f0;"); // couleur de fond
+
+        // Titre principal
         Label titre = new Label("Labyrinthe");
         titre.setFont(Font.font("Arial", FontWeight.BOLD, 36));
         titre.setTextFill(Color.DARKGRAY);
-        
-        // informations du joueur connecte
+
+        // Informations du joueur connecté
         Label joueurLabel = new Label("Connecté en tant que : " + appManager.getJoueurActuel().getNom());
         joueurLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
         joueurLabel.setTextFill(Color.BLUE);
-        
+
         Label scoreLabel = new Label("Score : " + appManager.getJoueurActuel().getScore());
         scoreLabel.setFont(Font.font("Arial", 14));
         scoreLabel.setTextFill(Color.DARKGRAY);
-        
-        // boutons du menu
+
+        // Boutons du menu
         Button jouerButton = creerBouton("Jouer", 200, 50);
         Button profilButton = creerBouton("Profil", 200, 50);
-        
+
         // Actions des boutons
         jouerButton.setOnAction(e -> appManager.afficherSelectionMode());
+
         profilButton.setOnAction(e -> {
             if (appManager.getJoueurActuel() != null) {
+                // Affiche le profil détaillé du joueur
                 appManager.afficherProfilDetaille(appManager.getJoueurActuel());
             } else {
+                // Si pas de joueur sélectionné, affiche la sélection de profils
                 appManager.afficherSelectionProfils();
             }
         });
-        
+
         // Bouton de déconnexion
         Button deconnecterButton = creerBouton("Se déconnecter", 200, 50);
-        deconnecterButton.setOnAction(e -> {
-            appManager.afficherMenuPrincipal();
-        });
-        
+        deconnecterButton.setOnAction(e -> appManager.afficherMenuPrincipal());
+
+        // Ajouter tous les éléments à la VBox principale
         root.getChildren().addAll(titre, joueurLabel, scoreLabel, jouerButton, profilButton, deconnecterButton);
-        
+
+        // Créer la scène principale avec les dimensions de la fenêtre
         this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
     }
-    
+
     /**
-     * cree un bouton stylise selon les maquettes
+     * Crée un bouton stylisé avec effet de survol.
+     * @param texte texte affiché sur le bouton
+     * @param largeur largeur du bouton
+     * @param hauteur hauteur du bouton
+     * @return bouton stylisé
      */
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);
         bouton.setStyle(
-            "-fx-background-color: #e0e0e0; " +
-            "-fx-text-fill: #333333; " +
-            "-fx-font-size: 16px; " +
-            "-fx-font-weight: bold; " +
-            "-fx-border-radius: 5px; " +
-            "-fx-background-radius: 5px; " +
-            "-fx-border-color: #cccccc; " +
-            "-fx-border-width: 1px;"
-        );
-        
-        // Effet de survol
-        bouton.setOnMouseEntered(e -> 
-            bouton.setStyle(
-                "-fx-background-color: #d0d0d0; " +
-                "-fx-text-fill: #333333; " +
-                "-fx-font-size: 16px; " +
-                "-fx-font-weight: bold; " +
-                "-fx-border-radius: 5px; " +
-                "-fx-background-radius: 5px; " +
-                "-fx-border-color: #bbbbbb; " +
-                "-fx-border-width: 1px;"
-            )
-        );
-        
-        bouton.setOnMouseExited(e -> 
-            bouton.setStyle(
                 "-fx-background-color: #e0e0e0; " +
-                "-fx-text-fill: #333333; " +
-                "-fx-font-size: 16px; " +
-                "-fx-font-weight: bold; " +
-                "-fx-border-radius: 5px; " +
-                "-fx-background-radius: 5px; " +
-                "-fx-border-color: #cccccc; " +
-                "-fx-border-width: 1px;"
-            )
+                        "-fx-text-fill: #333333; " +
+                        "-fx-font-size: 16px; " +
+                        "-fx-font-weight: bold; " +
+                        "-fx-border-radius: 5px; " +
+                        "-fx-background-radius: 5px; " +
+                        "-fx-border-color: #cccccc; " +
+                        "-fx-border-width: 1px;"
         );
-        
+
+        // Effet survol : change légèrement la couleur et la bordure
+        bouton.setOnMouseEntered(e ->
+                bouton.setStyle(
+                        "-fx-background-color: #d0d0d0; " +
+                                "-fx-text-fill: #333333; " +
+                                "-fx-font-size: 16px; " +
+                                "-fx-font-weight: bold; " +
+                                "-fx-border-radius: 5px; " +
+                                "-fx-background-radius: 5px; " +
+                                "-fx-border-color: #bbbbbb; " +
+                                "-fx-border-width: 1px;"
+                )
+        );
+
+        bouton.setOnMouseExited(e ->
+                bouton.setStyle(
+                        "-fx-background-color: #e0e0e0; " +
+                                "-fx-text-fill: #333333; " +
+                                "-fx-font-size: 16px; " +
+                                "-fx-font-weight: bold; " +
+                                "-fx-border-radius: 5px; " +
+                                "-fx-background-radius: 5px; " +
+                                "-fx-border-color: #cccccc; " +
+                                "-fx-border-width: 1px;"
+                )
+        );
+
         return bouton;
     }
-    
+
     public Scene getScene() {
         return scene;
     }

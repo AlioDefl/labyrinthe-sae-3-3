@@ -13,20 +13,37 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
 
-
-
+/**
+ * Vue du labyrinthe.
+ *
+ * Cette classe représente l'affichage graphique du labyrinthe.
+ * Elle observe le modèle LabyrintheModele et met à jour la grille
+ * en fonction de la position du joueur et de l'état des cases.
+ *
+ * Elle fournit également des boutons pour déplacer le joueur
+ * (haut, bas, gauche, droite).
+ */
 public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObservateur {
+    /** Grille de rectangles représentant le labyrinthe */
     private Rectangle[][] grille;
+
+    /** Modèle du labyrinthe observé */
     private LabyrintheModele labyrinthe;
+
+    /** Conteneur JavaFX pour la grille */
     private GridPane grid;
+
+    /** Taille des cases du labyrinthe */
     private int taille_case = 20;
+
+    /** Controleur gérant les déplacements du joueur */
     private Controleur controleur;
 
     /**
-     * constructeur de la vue du labyrinthe
-     * initialise l'affichage de la grille et les boutons de deplacement
+     * Constructeur de la vue du labyrinthe.
+     * Initialise l'affichage de la grille et les boutons de déplacement.
      *
-     * @param labyrinthe le modele du labyrinthe a afficher
+     * @param labyrinthe le modèle du labyrinthe à afficher
      */
     public VueLab(LabyrintheModele labyrinthe) {
         this.labyrinthe = labyrinthe;
@@ -41,19 +58,19 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
         labyrinthe.genererLaby();
         initialiserGrille();
 
-        // creation des boutons de deplacement
+        // création des boutons de déplacement
         Button haut = new Button("↑");
         Button bas = new Button("↓");
         Button gauche = new Button("←");
         Button droite = new Button("→");
 
-        // Actions des boutons
+        // actions des boutons
         haut.setOnAction(e -> controleur.seDeplacer("haut"));
         bas.setOnAction(e -> controleur.seDeplacer("bas"));
         gauche.setOnAction(e -> controleur.seDeplacer("gauche"));
         droite.setOnAction(e -> controleur.seDeplacer("droite"));
 
-        // Organisation des boutons
+        // organisation des boutons
         HBox controles = new HBox();
         controles.setSpacing(5);
         controles.setAlignment(Pos.CENTER);
@@ -74,7 +91,8 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
     }
 
     /**
-     * ajuste dynamiquement la taille des cases pour que le labyrinthe rentre dans la fenetre
+     * Ajuste dynamiquement la taille des cases pour que le labyrinthe
+     * rentre correctement dans la fenêtre.
      */
     private void ajusterTailleCases() {
         double maxLargeurScene = 800;
@@ -101,12 +119,11 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
         this.setHeight(Math.max(hauteurDispo, hauteurTotale) + margeHauteur);
     }
 
-
-
     /**
-     * met a jour l'affichage de la grille selon la position du joueur et l'etat du labyrinthe
+     * Met à jour l'affichage de la grille selon la position du joueur
+     * et l'état du labyrinthe.
      *
-     * @param modele le modele du labyrinthe observe
+     * @param modele le modèle du labyrinthe observé
      */
     @Override
     public void update(LabyrintheModele modele) {
@@ -134,8 +151,8 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
     }
 
     /**
-     * initialise et affiche la grille du labyrinthe
-     * cree les rectangles pour chaque case et les colore selon leur etat
+     * Initialise et affiche la grille du labyrinthe.
+     * Crée les rectangles pour chaque case et les colore selon leur état.
      */
     public void initialiserGrille() {
         ajusterTailleCases();
@@ -166,10 +183,20 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
         }
     }
 
-    // getters
+    /**
+     * Retourne la grille de rectangles représentant le labyrinthe.
+     *
+     * @return la grille
+     */
     public Rectangle[][] getGrille() {
         return grille;
     }
+
+    /**
+     * Retourne le modèle du labyrinthe observé.
+     *
+     * @return le modèle du labyrinthe
+     */
     public LabyrintheModele getLabyrinthe() {
         return labyrinthe;
     }
