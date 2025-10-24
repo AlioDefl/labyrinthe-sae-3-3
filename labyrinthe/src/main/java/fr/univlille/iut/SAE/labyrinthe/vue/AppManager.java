@@ -167,6 +167,8 @@ public class AppManager extends Application implements Serializable {
         JeuVue jeuVue = new JeuVue(this, labyrinthe);
         changerScene(jeuVue.getScene());
     }
+
+
     
     /**
      * connecte un joueur et affiche le menu principal connecte
@@ -174,6 +176,24 @@ public class AppManager extends Application implements Serializable {
     public void connecterJoueur(Joueur joueur) {
         this.joueurActuel = joueur;
         afficherMenuPrincipalConnecte();
+    }
+
+    public void saveGame() {
+        SauvegardeManager.saveGame(joueurActuel, modeDeJeu);
+    }
+
+    public void chargerPartie(String nomFichier) {
+        SauvegardeManager.SauvegardeData data = SauvegardeManager.loadGame(nomFichier);
+        if (data != null) {
+            this.joueurActuel = data.joueurActuel();
+            this.modeDeJeu = data.modeDeJeu();
+            this.modeDeJeu.initialiserObs();
+            System.out.println("Partie chargée pour le joueur : " + joueurActuel.getNom());
+            System.out.println("Mode de jeu : " + modeDeJeu.getClass().getSimpleName());
+            EtapeVue etapeVue = new EtapeVue(this);
+            changerScene(etapeVue.getScene());
+
+        }
     }
 
 

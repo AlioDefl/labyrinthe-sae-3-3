@@ -3,6 +3,7 @@ package fr.univlille.iut.SAE.labyrinthe.modele;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.Serializable;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -11,7 +12,7 @@ import java.util.ArrayList;
  * Chaque étape contient plusieurs défis, et chaque défi possède son propre labyrinthe.
  * Les étapes peuvent être chargées depuis un fichier CSV.
  */
-public class ModeProgression implements ModeDeJeu {
+public class ModeProgression implements ModeDeJeu, Serializable {
 
     private List<Etape> etapes;
     private LabyrintheModele labyrintheActuel;
@@ -108,6 +109,14 @@ public class ModeProgression implements ModeDeJeu {
             }
         }
         return null;
+    }
+
+    public void initialiserObs(){
+        for (Etape e : etapes) {
+            for (Defi d : e.getDefis()) {
+                d.getLabyrinthe().reinitialiserObservateurs();
+            }
+        }
     }
 
 

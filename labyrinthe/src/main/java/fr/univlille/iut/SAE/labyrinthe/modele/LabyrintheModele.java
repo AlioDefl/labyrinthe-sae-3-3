@@ -1,9 +1,10 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 import fr.univlille.iut.SAE.labyrinthe.modele.JeuObservateur;
 
+import java.io.Serializable;
 import java.util.*;
 
-public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
+public class LabyrintheModele implements Labyrinthe, Serializable {
     private boolean[][] grille;
     private int largeur;
     private int hauteur;
@@ -40,6 +41,7 @@ public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
         this.murHorizontaux = new boolean[hauteur - 1][largeur];
 
         initialiserMurs(largeur, hauteur);
+        genererLaby();
     }
 
     public LabyrintheModele(int largeur, int hauteur, int pourcentageMur, int etapeActuelle, int niveauDefi) {
@@ -57,6 +59,7 @@ public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
         this.etapeActuelle = etapeActuelle;
         this.niveauDefi = niveauDefi;
         initialiserMurs(largeur, hauteur);
+        genererLaby();
     }
 
     public int getEtapeActuelle() {
@@ -283,10 +286,9 @@ public class LabyrintheModele implements Labyrinthe, java.io.Serializable {
                 }
             }
         }
+
+
     }
-
-
-
 
 
 

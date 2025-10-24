@@ -1,12 +1,14 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 
+import java.io.Serializable;
+
 /**
  * Représente un joueur dans le jeu de labyrinthe.
  * <p>
  * Un joueur possède un nom, un score et le numéro de l'étape maximale atteinte.
  * </p>
  */
-public class Joueur extends saveCsv{
+public class Joueur extends saveCsv implements Serializable {
     
     /** Le nom du joueur */
     public String nom;

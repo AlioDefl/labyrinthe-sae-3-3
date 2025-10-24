@@ -1,8 +1,6 @@
 package fr.univlille.iut.SAE.labyrinthe.vue;
 
-import fr.univlille.iut.SAE.labyrinthe.modele.LabyrintheModele;
-import fr.univlille.iut.SAE.labyrinthe.modele.Difficulte;
-import fr.univlille.iut.SAE.labyrinthe.modele.SauvegardePartie;
+import fr.univlille.iut.SAE.labyrinthe.modele.SauvegardeManager;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -12,6 +10,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
+import java.io.File;
 import java.util.List;
 
 /**
@@ -38,7 +37,7 @@ public class ChargerPartieVue {
         titre.setTextFill(Color.DARKGRAY);
         root.getChildren().add(titre);
 
-        List<SauvegardePartie> sauvegardes = SauvegardePartie.listerSauvegardes(appManager.getJoueurActuel().getNom());
+        List<File> sauvegardes = SauvegardeManager.getSauvegardesJoueur(appManager.getJoueurActuel().getNom());
         if(sauvegardes.isEmpty()) {
             Label aucuneSauvegardeLabel = new Label("Aucune sauvegarde disponible.");
             aucuneSauvegardeLabel.setFont(Font.font("Arial", 16));
@@ -50,8 +49,11 @@ public class ChargerPartieVue {
             selectionLabel.setTextFill(Color.DARKGRAY);
             root.getChildren().add(selectionLabel);
         }
-        for (SauvegardePartie sauvegarde : sauvegardes) {
-            Button btn = new Button("Sauvegarde: " + sauvegarde.getNomSauvegarde());
+        for (File sauvegarde : sauvegardes) {
+            Button btn = new Button("Sauvegarde: " + sauvegarde.getName());
+            btn.setOnAction(e -> {
+                appManager.chargerPartie(sauvegarde.getName());
+            });
             root.getChildren().add(btn);
         }
 
@@ -61,6 +63,8 @@ public class ChargerPartieVue {
 
         scene = new Scene(root, 600, 400);
     }
+
+
     public Scene getScene() {
         return scene;
     }

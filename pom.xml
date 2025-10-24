@@ -8,24 +8,20 @@
     <artifactId>Labyrinthes</artifactId>
     <version>1.0</version>
 
-    <properties>
-        <javafx.version>21.0.5</javafx.version>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    </properties>
-
+    <!-- ===================== -->
+    <!--      Dépendances      -->
+    <!-- ===================== -->
     <dependencies>
         <!-- JavaFX -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
-            <version>${javafx.version}</version>
+            <version>17.0.6</version>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-fxml</artifactId>
-            <version>${javafx.version}</version>
+            <version>17.0.6</version>
         </dependency>
 
         <!-- CSV -->
@@ -44,20 +40,25 @@
         </dependency>
     </dependencies>
 
+    <!-- ===================== -->
+    <!--   Configuration Build  -->
+    <!-- ===================== -->
     <build>
+        <!-- On indique à Maven où se trouvent les sources -->
         <sourceDirectory>labyrinthe/src/main/java</sourceDirectory>
-        <testSourceDirectory>labyrinthe/test</testSourceDirectory>
+        <testSourceDirectory>labyrinthe/test/java</testSourceDirectory>
 
+        <!-- Plugins -->
         <plugins>
+
             <!-- Compilation -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
                 <configuration>
-                    <source>${maven.compiler.source}</source>
-                    <target>${maven.compiler.target}</target>
-                    <encoding>UTF-8</encoding>
+                    <source>17</source>
+                    <target>17</target>
                 </configuration>
             </plugin>
 
@@ -66,10 +67,23 @@
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
-                <configuration>
-                    <mainClass>fr.univlille.iut.SAE.labyrinthe.App</mainClass>
-                </configuration>
+                <executions>
+                    <execution>
+                        <id>default-cli</id>
+                        <configuration>
+                            <!-- Classe principale -->
+                            <mainClass>fr.univlille.iut.SAE.labyrinthe.App</mainClass>
+                            <launcher>app</launcher>
+                            <jlinkZipName>app</jlinkZipName>
+                            <jlinkImageName>app</jlinkImageName>
+                            <noManPages>true</noManPages>
+                            <stripDebug>true</stripDebug>
+                            <noHeaderFiles>true</noHeaderFiles>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
+
         </plugins>
     </build>
 

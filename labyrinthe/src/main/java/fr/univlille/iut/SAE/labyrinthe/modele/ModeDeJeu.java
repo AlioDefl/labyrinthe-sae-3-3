@@ -16,4 +16,5 @@ public interface ModeDeJeu {
 
     public Etape getEtape(int numero);
 
+    void initialiserObs();
 }

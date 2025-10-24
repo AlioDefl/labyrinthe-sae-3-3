@@ -1,4 +1,5 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
+import java.io.Serializable;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -8,7 +9,7 @@ import java.util.ArrayList;
  * Une étape possède un numéro, une liste de défis et un indicateur de réussite.
  * </p>
  */
-public class Etape {
+public class Etape implements Serializable {
     
     /** Le numéro de l'étape */
     private int numero;

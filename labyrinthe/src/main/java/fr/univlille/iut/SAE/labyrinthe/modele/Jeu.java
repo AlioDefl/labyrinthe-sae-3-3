@@ -1,5 +1,7 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 
+import java.io.Serializable;
+
 /**
  * Représente une instance de jeu.
  * <p>
@@ -7,7 +9,7 @@ package fr.univlille.iut.SAE.labyrinthe.modele;
  * les étapes et les défis.
  * </p>
  */
-public class Jeu {
+public class Jeu implements Serializable {
     
     /** La partie associée à ce jeu */
     private Partie partie;

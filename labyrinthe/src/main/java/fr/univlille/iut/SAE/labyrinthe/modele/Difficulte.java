@@ -1,5 +1,7 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 
+import java.io.Serializable;
+
 /**
  * Représente les différents niveaux de difficulté possibles
  * pour un défi ou une étape dans le jeu du labyrinthe.
@@ -11,7 +13,7 @@ package fr.univlille.iut.SAE.labyrinthe.modele;
  *     <li>{@link #DIFFICILE} — pour les labyrinthes complexes.</li>
  * </ul>
  */
-public enum Difficulte {
+public enum Difficulte implements Serializable {
     /** Niveau de difficulté facile. */
     FACILE,
 

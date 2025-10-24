@@ -1,5 +1,7 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 
+import java.io.Serializable;
+
 /**
  * Représente un défi dans le labyrinthe.
  * <p>
@@ -7,7 +9,7 @@ package fr.univlille.iut.SAE.labyrinthe.modele;
  * et un indicateur de réussite.
  * </p>
  */
-public class Defi {
+public class Defi implements Serializable {
     
     /** La difficulté du défi */
     public Difficulte difficulte;

@@ -41,6 +41,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
     private int coupsRestants;
     private int tailleCase = 30; // Réduire pour les grandes cartes
 
+
     public JeuVue(AppManager appManager, LabyrintheModele labyrinthe ) {
         this.appManager = appManager;
         this.labyrinthe = labyrinthe;
@@ -49,8 +50,6 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         this.coupsRestants = labyrinthe.getLargeur() * labyrinthe.getHauteur() / 2;
 
         // Générer le labyrinthe avant de créer l'interface
-
-        labyrinthe.genererLaby();
         creerInterface();
         labyrinthe.add(this);
 
@@ -303,8 +302,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         Button sauvegarderButton = creerBouton("Sauvegarder", 150, 40);
         sauvegarderButton.setOnAction(e -> {
             if (appManager.getJoueurActuel().getNom() != "invité" && appManager.getModeDeJeu() instanceof ModeProgression) {
-                SauvegardePartie sauvegarde = new SauvegardePartie(appManager);
-                sauvegarde.sauvegarder();
+                appManager.saveGame();
                 System.out.println("Partie sauvegardée !");
             }else {
                 erreurLabel.setText("Erreur, vous devez être connecté pour sauvegarder.");
