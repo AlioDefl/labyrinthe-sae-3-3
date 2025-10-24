@@ -8,7 +8,7 @@ import java.io.Serializable;
  * Un joueur possède un nom, un score et le numéro de l'étape maximale atteinte.
  * </p>
  */
-public class Joueur extends saveCsv implements Serializable {
+public class Joueur implements Serializable {
     
     /** Le nom du joueur */
     public String nom;
