@@ -131,6 +131,10 @@ public class saveCsv {
         }
     }
 
+    public boolean enregistrerPartie(String nom, ModeProgression mp){
+        return true;
+    }
+
 
 
     /**
@@ -189,11 +193,14 @@ public class saveCsv {
     }
 
 
+
+
     // exemple de save, recherche, suppression d'un joueur généré par ia
     public static void main(String[] args) {
         saveCsv save = new saveCsv();
 
         // --- 1. Création et sauvegarde d'un joueur ---
+
         Joueur j1 = new Joueur("Charlie", 200, 4);
         j1.difficultesDebloquees[1] = true; // débloque la difficulté moyenne
 
@@ -204,7 +211,9 @@ public class saveCsv {
             System.out.println("❌ Échec de la sauvegarde !");
         }
 
+
         // --- 2. Recherche / Chargement du joueur ---
+
         Joueur loaded = save.chargerJoueur("Charlie");
         if (loaded != null) {
             System.out.println("✅ Joueur trouvé : " + loaded.getNom() +
@@ -213,7 +222,10 @@ public class saveCsv {
         } else {
             System.out.println("❌ Joueur non trouvé !");
         }
+
+
         // --- 3. Suppression du joueur ---
+
         boolean deleted = save.supprimerJoueur("Charlie");
         if (deleted) {
             System.out.println("✅ Joueur supprimé : Charlie");
@@ -221,7 +233,10 @@ public class saveCsv {
             System.out.println("❌ Échec de la suppression !");
         }
 
+
+
         // --- 4. Vérification après suppression ---
+
         Joueur check = save.chargerJoueur("Charlie");
         if (check == null) {
             System.out.println("✅ Vérification : joueur non présent après suppression");

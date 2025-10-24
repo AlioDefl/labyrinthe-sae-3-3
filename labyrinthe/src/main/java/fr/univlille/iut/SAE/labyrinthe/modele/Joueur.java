@@ -6,7 +6,7 @@ package fr.univlille.iut.SAE.labyrinthe.modele;
  * Un joueur possède un nom, un score et le numéro de l'étape maximale atteinte.
  * </p>
  */
-public class Joueur {
+public class Joueur extends saveCsv{
     
     /** Le nom du joueur */
     public String nom;
