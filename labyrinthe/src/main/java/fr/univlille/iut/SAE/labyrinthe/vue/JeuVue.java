@@ -66,6 +66,8 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
     /**
      * Crée l'interface graphique principale du jeu.
      */
+    // Dans JeuVue.java
+
     private void creerInterface() {
         HBox root = new HBox();
         root.setSpacing(20);
@@ -95,6 +97,28 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         int hauteurFenetre = Math.max(600, hauteurLabyrinthe * tailleCase + 100);
 
         this.scene = new Scene(root, largeurFenetre, hauteurFenetre);
+
+        // Ajouter le gestionnaire d'événements de clavier à la scène
+        scene.setOnKeyPressed(event -> {
+            switch (event.getCode()) {
+                case W:
+                    deplacerEtMettreAJour("haut");
+                    break;
+                case A:
+                    deplacerEtMettreAJour("gauche");
+                    break;
+                case S:
+                    deplacerEtMettreAJour("bas");
+                    break;
+                case D:
+                    deplacerEtMettreAJour("droite");
+                    break;
+                default:
+                    // Ignorer les autres touches
+                    break;
+            }
+            event.consume(); // Empêche l'événement de se propager davantage
+        });
     }
 
     /**
@@ -393,7 +417,23 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         mettreAJourStats();
     }
 
+
     public Scene getScene() {
         return scene;
     }
+
+    private void deplacerEtMettreAJour(String direction) {
+
+        controleur.seDeplacer(direction);
+
+        coupsJoues++;
+        coupsRestants--;
+
+        // Mise à jour des labels
+        mettreAJourStats();
+    }
 }
+
+
+
+
