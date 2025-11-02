@@ -101,24 +101,35 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         // Ajouter le gestionnaire d'événements de clavier à la scène
         scene.setOnKeyPressed(event -> {
             switch (event.getCode()) {
-                case W:
-                    deplacerEtMettreAJour("haut");
+                case Z:
+                case UP:
+                    deplacerEtMettreAJourStats("haut");
                     break;
-                case A:
-                    deplacerEtMettreAJour("gauche");
+                case Q:
+                case LEFT:
+                    deplacerEtMettreAJourStats("gauche");
                     break;
                 case S:
-                    deplacerEtMettreAJour("bas");
+                case DOWN:
+                    deplacerEtMettreAJourStats("bas");
                     break;
                 case D:
-                    deplacerEtMettreAJour("droite");
+                case RIGHT:
+                    deplacerEtMettreAJourStats("droite");
                     break;
                 default:
-                    // Ignorer les autres touches
                     break;
             }
-            event.consume(); // Empêche l'événement de se propager davantage
+            event.consume();
         });
+
+    }
+
+    public void deplacerEtMettreAJourStats(String direction) {
+        controleur.seDeplacer(direction);
+        coupsJoues++;
+        coupsRestants--;
+        mettreAJourStats();
     }
 
     /**
@@ -372,6 +383,8 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         coupsRestantsLabel.setText("Nombres de coups Restant : " + coupsRestants);
     }
 
+
+
     /**
      * Crée un bouton stylisé simple.
      */
@@ -422,16 +435,6 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         return scene;
     }
 
-    private void deplacerEtMettreAJour(String direction) {
-
-        controleur.seDeplacer(direction);
-
-        coupsJoues++;
-        coupsRestants--;
-
-        // Mise à jour des labels
-        mettreAJourStats();
-    }
 }
 
 
