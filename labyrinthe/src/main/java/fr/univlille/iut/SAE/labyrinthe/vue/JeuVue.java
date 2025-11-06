@@ -57,7 +57,8 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         this.appManager = appManager;
         this.labyrinthe = labyrinthe;
         this.controleur = new Controleur(labyrinthe);
-        this.coupsRestants = labyrinthe.getLargeur() * labyrinthe.getHauteur() / 2;
+        this.coupsRestants = labyrinthe.getCoupsRestants();
+
 
         creerInterface();
         labyrinthe.add(this); // s'abonner aux mises à jour du labyrinthe

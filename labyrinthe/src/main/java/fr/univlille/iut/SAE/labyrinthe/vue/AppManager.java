@@ -142,7 +142,13 @@ public class AppManager extends Application implements Serializable {
         ModeProgressionVue modeProgressionVue = new ModeProgressionVue(this);
         changerScene(modeProgressionVue.getScene());
     }
-    
+
+    public void afficherMenuBoutique() {
+        MenuBoutiqueVue vue = new MenuBoutiqueVue(this);
+        primaryStage.setScene(vue.getScene());
+    }
+
+
     /**
      * affiche la selection de difficulte pour une nouvelle partie
      */
