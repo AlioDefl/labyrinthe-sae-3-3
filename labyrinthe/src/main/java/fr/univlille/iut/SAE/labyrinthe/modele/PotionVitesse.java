@@ -2,11 +2,15 @@ package fr.univlille.iut.SAE.labyrinthe.modele;
 
 public class PotionVitesse implements Article {
 
+    private static int COMPTEUR = 0; // static pour partager entre toutes les instances
+    private int id;
     private final String nom;
     private final int prix;
-    private final int bonusCoups; // bonus de coups supplémentaires
+    private final int bonusCoups;
 
     public PotionVitesse() {
+        this.id = COMPTEUR;
+        COMPTEUR++;
         this.nom = "Potion de vitesse";
         this.prix = 50;
         this.bonusCoups = 10;
@@ -23,7 +27,7 @@ public class PotionVitesse implements Article {
     }
 
     @Override
-    public boolean utilisation(Joueur joueur, Labyrinthe laby) {
+    public boolean utilisation(Joueur joueur, LabyrintheModele laby) {
         if (laby instanceof LabyrintheModele) {
             LabyrintheModele labyModele = (LabyrintheModele) laby;
             labyModele.ajouterCoupsRestants(bonusCoups);

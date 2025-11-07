@@ -11,5 +11,5 @@ public interface Article {
 
     int getPrix();
 
-    boolean utilisation(Joueur J, Labyrinthe laby);
+    boolean utilisation(Joueur J, LabyrintheModele laby);
 }
