@@ -1,6 +1,5 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 
-import fr.univlille.iut.SAE.labyrinthe.modele.Joueur;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,11 +20,13 @@ public class Boutique {
      */
     public Boutique() {
         this.articlesDisponibles = new ArrayList<>();
+        articlesDisponibles.add(new PotionVitesse());
+        articlesDisponibles.add(new Marteau());
     }
 
     /**
      * Retourne la liste des articles actuellement disponibles.
-     * 
+     *
      * @return la liste des articles disponibles
      */
     public List<Article> getArticlesDisponibles() {
@@ -34,7 +35,7 @@ public class Boutique {
 
     /**
      * Permet à un joueur d'acheter un article.
-     * 
+     *
      * @param joueur le joueur qui effectue l'achat
      * @param article l'article que le joueur souhaite acheter
      * @return {@code true} si l'achat a réussi, {@code false} sinon
@@ -42,6 +43,7 @@ public class Boutique {
     public boolean acheterArticle(Joueur joueur, Article article) {
         if (joueur.getArgent() >= article.getPrix()) {
             joueur.retirerArgent(article.getPrix());
+            joueur.ajouterArticle(article);
             System.out.println(joueur.getNom() + " a acheté : " + article.getNom());
             return true;
         } else {

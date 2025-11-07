@@ -3,6 +3,7 @@ package fr.univlille.iut.SAE.labyrinthe.vue;
 import fr.univlille.iut.SAE.labyrinthe.modele.Article;
 import fr.univlille.iut.SAE.labyrinthe.modele.Joueur;
 import fr.univlille.iut.SAE.labyrinthe.modele.PotionVitesse;
+import fr.univlille.iut.SAE.labyrinthe.modele.Marteau;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -27,44 +28,71 @@ public class MenuBoutiqueVue {
         this.appManager = appManager;
         this.joueur = appManager.getJoueurActuel();
 
-        // Liste d'articles disponibles
+        // Liste des articles disponibles dans la boutique
         articlesDispo = new ArrayList<>();
         articlesDispo.add(new PotionVitesse());
-        // Tu pourras en ajouter d’autres ici : articlesDispo.add(new PotionVie()); etc.
+        articlesDispo.add(new Marteau()); // ✅ Nouveau produit ajouté ici
 
         VBox root = new VBox();
-        root.setSpacing(20);
+        root.setSpacing(25);
         root.setAlignment(Pos.CENTER);
-        root.setPadding(new Insets(30));
+        root.setPadding(new Insets(40));
         root.setStyle("-fx-background-color: #f8f8f8;");
 
         Label titre = new Label("Boutique");
-        titre.setFont(Font.font("Arial", FontWeight.BOLD, 26));
+        titre.setFont(Font.font("Arial", FontWeight.BOLD, 30));
         titre.setTextFill(Color.DARKBLUE);
 
         Label argentLabel = new Label("Argent du joueur : " + joueur.getArgent() + " pièces");
         argentLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
+        argentLabel.setTextFill(Color.DARKGRAY);
 
         VBox articlesBox = new VBox();
-        articlesBox.setSpacing(15);
+        articlesBox.setSpacing(20);
         articlesBox.setAlignment(Pos.CENTER);
 
         for (Article article : articlesDispo) {
             HBox ligne = new HBox();
-            ligne.setSpacing(20);
+            ligne.setSpacing(25);
             ligne.setAlignment(Pos.CENTER);
+            ligne.setStyle("-fx-background-color: #eaeaea; -fx-padding: 10; -fx-border-radius: 8; -fx-background-radius: 8;");
 
             Label nom = new Label(article.getNom() + " - " + article.getPrix() + " pièces");
-            nom.setFont(Font.font("Arial", 14));
+            nom.setFont(Font.font("Arial", FontWeight.NORMAL, 15));
+            nom.setTextFill(Color.DARKSLATEGRAY);
 
             Button acheter = new Button("Acheter");
+            acheter.setFont(Font.font("Arial", FontWeight.BOLD, 14));
+            acheter.setStyle(
+                    "-fx-background-color: #d0d0ff; " +
+                            "-fx-text-fill: #222; " +
+                            "-fx-border-color: #888; " +
+                            "-fx-border-radius: 6; " +
+                            "-fx-background-radius: 6;"
+            );
+
+            acheter.setOnMouseEntered(e -> acheter.setStyle(
+                    "-fx-background-color: #b0b0ff; " +
+                            "-fx-text-fill: #000; " +
+                            "-fx-border-color: #666; " +
+                            "-fx-border-radius: 6; " +
+                            "-fx-background-radius: 6;"
+            ));
+            acheter.setOnMouseExited(e -> acheter.setStyle(
+                    "-fx-background-color: #d0d0ff; " +
+                            "-fx-text-fill: #222; " +
+                            "-fx-border-color: #888; " +
+                            "-fx-border-radius: 6; " +
+                            "-fx-background-radius: 6;"
+            ));
+
             acheter.setOnAction(e -> {
                 boolean succes = joueur.acheterArticle(article);
                 if (succes) {
                     argentLabel.setText("Argent du joueur : " + joueur.getArgent() + " pièces");
-                    System.out.println("Achat réussi de " + article.getNom());
+                    System.out.println("✅ Achat réussi : " + article.getNom());
                 } else {
-                    System.out.println("Pas assez d’argent !");
+                    System.out.println("❌ Pas assez d’argent pour acheter " + article.getNom());
                 }
             });
 
@@ -73,6 +101,28 @@ public class MenuBoutiqueVue {
         }
 
         Button retourButton = new Button("Retour");
+        retourButton.setFont(Font.font("Arial", FontWeight.BOLD, 16));
+        retourButton.setStyle(
+                "-fx-background-color: #e0e0e0; " +
+                        "-fx-text-fill: #333; " +
+                        "-fx-border-color: #bbb; " +
+                        "-fx-border-radius: 6; " +
+                        "-fx-background-radius: 6;"
+        );
+        retourButton.setOnMouseEntered(e -> retourButton.setStyle(
+                "-fx-background-color: #d0d0d0; " +
+                        "-fx-text-fill: #111; " +
+                        "-fx-border-color: #999; " +
+                        "-fx-border-radius: 6; " +
+                        "-fx-background-radius: 6;"
+        ));
+        retourButton.setOnMouseExited(e -> retourButton.setStyle(
+                "-fx-background-color: #e0e0e0; " +
+                        "-fx-text-fill: #333; " +
+                        "-fx-border-color: #bbb; " +
+                        "-fx-border-radius: 6; " +
+                        "-fx-background-radius: 6;"
+        ));
         retourButton.setOnAction(e -> appManager.afficherSelectionMode());
 
         root.getChildren().addAll(titre, argentLabel, articlesBox, retourButton);
