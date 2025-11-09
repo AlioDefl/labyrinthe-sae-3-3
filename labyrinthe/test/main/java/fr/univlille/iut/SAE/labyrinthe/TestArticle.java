@@ -15,7 +15,7 @@ public class TestArticle {
     @BeforeEach
     public void setUp() {
         joueur = new Joueur("Testeur");
-        joueur.setArgent(200); // donne un peu d’argent
+        joueur.setArgent(200);
         boutique = new Boutique();
 
         boolean[][] labStructure = new boolean[][]{
@@ -37,18 +37,17 @@ public class TestArticle {
         assertTrue(boutique.acheterArticle(joueur, prototypeMarteau));
 
         // Vérifie qu'il en a bien deux dans l'inventaire
-        assertEquals(2, joueur.getInventaire().size(), "Le joueur devrait avoir 2 marteaux");
+        assertEquals(2, joueur.getInventaire().size());
 
         // Utilisation du premier marteau
         Article premier = joueur.getInventaire().get(0);
         premier.utilisation(joueur, laby);
 
         // Après utilisation, il ne devrait en rester qu’un
-        assertEquals(1, joueur.getInventaire().size(),
-                "Après utilisation d’un marteau, il ne devrait en rester qu’un seul dans l’inventaire");
+        assertEquals(1, joueur.getInventaire().size());
 
         // Vérifie que l’autre marteau est toujours présent et bien une instance différente
         Article restant = joueur.getInventaire().get(0);
-        assertNotEquals(premier, restant, "Le marteau restant doit être une autre instance");
+        assertNotEquals(premier, restant);
     }
 }
