@@ -1,21 +1,19 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 
 import java.util.List;
+import java.util.Objects;
 
 public class Marteau implements Article {
-
-    private static int COMPTEUR = 0; // static pour partager entre toutes les instances
-    private int id;
-    private String nom;
-    private int prix;
+    private static int COMPTEUR = 0;
+    private final int id;
+    private final String nom;
+    private final int prix;
 
     public Marteau() {
-        this.id = COMPTEUR;
-        COMPTEUR++;
+        this.id = COMPTEUR++;
         this.nom = "Marteau";
         this.prix = 50;
     }
-
 
     @Override
     public String getNom() {
@@ -27,36 +25,41 @@ public class Marteau implements Article {
         return prix;
     }
 
-    /**
-     * Utilisation du marteau :
-     * Supprime un mur adjacent au joueur (aléatoirement s'il y en a plusieurs).
-     */
     @Override
     public boolean utilisation(Joueur joueur, LabyrintheModele laby) {
         Coordonnee pos = laby.getPositionJoueur();
         int ligne = pos.getX();
         int colonne = pos.getY();
 
-        // Récupère les voisins directs du joueur
         List<Coordonnee> voisins = laby.voisins(ligne, colonne);
-
-        // Cherche les voisins séparés par un mur
         for (Coordonnee v : voisins) {
             if (laby.estMur(ligne, colonne, v.getX(), v.getY())) {
                 laby.enleverMurs(ligne, colonne, v.getX(), v.getY());
-                joueur.retirerArticle(this);
-                System.out.println(" Un mur adjacent a été détruit par le marteau !");
-                laby.notifyObservers(); // met à jour la vue si elle est liée
+                joueur.retirerArticle(this); // ne retirera que CE marteau
+                System.out.println("Un mur adjacent a été détruit par le marteau !");
+                laby.notifyObservers();
                 return true;
             }
         }
-
-        System.out.println(" Aucun mur adjacent à casser !");
+        System.out.println("Aucun mur adjacent à casser !");
         return false;
     }
 
     @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Marteau)) return false;
+        Marteau marteau = (Marteau) o;
+        return id == marteau.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
+    }
+
+    @Override
     public String toString() {
-        return nom + " (prix : " + prix + ", bonus coups : " + ")";
+        return nom + " (id: " + id + ", prix : " + prix + ")";
     }
 }

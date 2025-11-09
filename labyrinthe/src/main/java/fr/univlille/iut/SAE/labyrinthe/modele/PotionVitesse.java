@@ -1,16 +1,17 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 
+import java.util.Objects;
+
 public class PotionVitesse implements Article {
 
-    private static int COMPTEUR = 0; // static pour partager entre toutes les instances
-    private int id;
+    private static int COMPTEUR = 0; // identifiant unique partagé entre toutes les instances
+    private final int id;
     private final String nom;
     private final int prix;
     private final int bonusCoups;
 
     public PotionVitesse() {
-        this.id = COMPTEUR;
-        COMPTEUR++;
+        this.id = COMPTEUR++;
         this.nom = "Potion de vitesse";
         this.prix = 50;
         this.bonusCoups = 10;
@@ -26,18 +27,34 @@ public class PotionVitesse implements Article {
         return prix;
     }
 
+    /**
+     * Utilisation de la potion :
+     * Ajoute des coups supplémentaires au joueur.
+     */
     @Override
     public boolean utilisation(Joueur joueur, LabyrintheModele laby) {
-        if (laby instanceof LabyrintheModele) {
-            LabyrintheModele labyModele = (LabyrintheModele) laby;
-            labyModele.ajouterCoupsRestants(bonusCoups);
-            return true;
-        }
-        return false;
+        laby.ajouterCoupsRestants(bonusCoups);
+        joueur.retirerArticle(this); // retire uniquement cette instance
+        System.out.println("Vous avez utilisé : " + nom + " (+ " + bonusCoups + " coups)");
+        laby.notifyObservers(); // met à jour la vue si nécessaire
+        return true;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof PotionVitesse)) return false;
+        PotionVitesse that = (PotionVitesse) o;
+        return id == that.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
     }
 
     @Override
     public String toString() {
-        return nom + " (prix : " + prix + ", bonus coups : " + bonusCoups + ")";
+        return nom + " (id: " + id + ", prix: " + prix + ", bonus coups: " + bonusCoups + ")";
     }
 }

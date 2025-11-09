@@ -200,9 +200,10 @@ public class Joueur implements Serializable {
      * @param article l'article à retirer
      * @return vrai si l'article a été retiré
      */
-public void retirerArticle(Article article) {
-    this.inventaire.remove(article); // supprime uniquement l'objet exact
-}
+    public void retirerArticle(Article article) {
+        this.inventaire.remove(article); // Supprime UNIQUEMENT cette instance
+    }
+
 
 
 

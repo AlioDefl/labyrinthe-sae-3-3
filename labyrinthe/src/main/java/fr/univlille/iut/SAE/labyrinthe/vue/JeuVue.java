@@ -407,34 +407,55 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
      */
     @Override
     public void update(LabyrintheModele modele) {
+        Joueur joueur = appManager.getJoueurActuel();
+
+        // Labyrinthe terminé avec succès
         if (modele.estReussi()) {
             labyrinthe.setReussi(true);
-            score += coupsRestants * 10;
 
-            if(appManager.getModeDeJeu() instanceof ModeProgression) {
-                for(Etape etape : appManager.getModeDeJeu().getEtapes()) {
+            // Calcul du score à ajouter
+            int pointsGagnes = coupsRestants * 10;
+            score += pointsGagnes;
+
+            // Ajout d'argent (exemple : moitié du score gagné)
+            int argentGagne = pointsGagnes / 2;
+            joueur.ajouterArgent(argentGagne);
+
+            System.out.println("Labyrinthe réussi !");
+            System.out.println("Score gagné : " + pointsGagnes);
+            System.out.println("Argent gagné : " + argentGagne);
+
+            // Mise à jour des défis si en mode progression
+            if (appManager.getModeDeJeu() instanceof ModeProgression) {
+                for (Etape etape : appManager.getModeDeJeu().getEtapes()) {
                     etape.UpdateDefis();
                 }
             }
+
+            // Retirer l'observateur et afficher la réussite
             labyrinthe.remove(this);
             appManager.afficherReussis();
             return;
         }
 
+        // Si le joueur n'a plus de coups
         if (coupsRestants <= 0) {
             labyrinthe.remove(this);
             appManager.afficherSelectionMode();
             return;
         }
 
+        // Dessiner le labyrinthe selon le mode et l'étape
         if (appManager.getModeDeJeu() instanceof ModeProgression && labyrinthe.getEtapeActuelle() == 3) {
             dessinerGrilleAvecVisionReduite();
         } else {
             dessinerLabyrinthe();
         }
 
+        // Mettre à jour les statistiques à l'écran
         mettreAJourStats();
     }
+
 
 
     public Scene getScene() {
@@ -459,15 +480,17 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         Label titre = new Label("Vos objets");
         titre.setFont(Font.font("Arial", FontWeight.BOLD, 18));
         titre.setTextFill(Color.DARKGRAY);
+        root.getChildren().add(titre);
 
-        // Liste des articles
         if (joueur.getInventaire().isEmpty()) {
-            root.getChildren().addAll(titre, new Label("Inventaire vide."));
+            root.getChildren().add(new Label("Inventaire vide."));
         } else {
             VBox articlesBox = new VBox(10);
             articlesBox.setAlignment(Pos.CENTER);
 
-            for (Article article : joueur.getInventaire()) {
+            // On parcourt la liste réelle du joueur (pas une copie)
+            for (int i = 0; i < joueur.getInventaire().size(); i++) {
+                Article article = joueur.getInventaire().get(i);
                 Button articleBtn = new Button(article.getNom() + " (" + article.getPrix() + "€)");
                 articleBtn.setPrefWidth(200);
                 articleBtn.setStyle(
@@ -475,21 +498,25 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
                                 "-fx-border-radius: 5px; -fx-background-radius: 5px; -fx-border-color: #cccccc;"
                 );
 
+                int index = i; // nécessaire pour retirer l'article exact après usage
                 articleBtn.setOnAction(ev -> {
+                    articleBtn.setDisable(true); // éviter double clic
                     boolean utilise = article.utilisation(joueur, labyrinthe);
                     if (utilise) {
-                        joueur.retirerArticle(article);
+                        // retire **l'article précis** de l'inventaire du joueur
+                        joueur.getInventaire().remove(article);
                         System.out.println("Vous avez utilisé : " + article.getNom());
-                        inventaireStage.close();
+                        articlesBox.getChildren().remove(articleBtn);
                     } else {
                         System.out.println("Impossible d’utiliser cet article.");
+                        articleBtn.setDisable(false);
                     }
                 });
 
                 articlesBox.getChildren().add(articleBtn);
             }
 
-            root.getChildren().addAll(titre, articlesBox);
+            root.getChildren().add(articlesBox);
         }
 
         Button fermerBtn = new Button("Fermer");
@@ -501,7 +528,6 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         inventaireStage.setScene(scene);
         inventaireStage.show();
     }
-
 
 }
 

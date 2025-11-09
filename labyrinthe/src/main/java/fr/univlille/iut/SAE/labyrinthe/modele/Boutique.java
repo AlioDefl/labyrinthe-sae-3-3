@@ -43,12 +43,25 @@ public class Boutique {
     public boolean acheterArticle(Joueur joueur, Article article) {
         if (joueur.getArgent() >= article.getPrix()) {
             joueur.retirerArgent(article.getPrix());
-            joueur.ajouterArticle(article);
+
+            Article instanceUnique;
+            if (article instanceof PotionVitesse) {
+                instanceUnique = new PotionVitesse();
+            } else if (article instanceof Marteau) {
+                instanceUnique = new Marteau();
+            } else {
+                // Pour d'autres types d'articles futurs
+                System.out.println("Article inconnu !");
+                return false;
+            }
+
+            joueur.ajouterArticle(instanceUnique);
             System.out.println(joueur.getNom() + " a acheté : " + article.getNom());
             return true;
-        } else {
-            System.out.println("Pas assez d'argent pour acheter " + article.getNom());
-            return false;
         }
+        System.out.println("Pas assez d'argent pour acheter " + article.getNom());
+        return false;
     }
+
+
 }
