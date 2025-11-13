@@ -12,6 +12,9 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
 
 /**
  * Vue du labyrinthe.
@@ -24,8 +27,8 @@ import javafx.scene.control.Button;
  * (haut, bas, gauche, droite).
  */
 public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObservateur {
-    /** Grille de rectangles représentant le labyrinthe */
-    private Rectangle[][] grille;
+    /** Grille de StackPane représentant le labyrinthe */
+    private StackPane[][] grille;
 
     /** Modèle du labyrinthe observé */
     private LabyrintheModele labyrinthe;
@@ -38,6 +41,11 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
 
     /** Controleur gérant les déplacements du joueur */
     private Controleur controleur;
+    
+    /** Images pour le thème Bob l'Éponge */
+    private Image bobImage;
+    private Image departImage;
+    private Image arriveImage;
 
     /**
      * Constructeur de la vue du labyrinthe.
@@ -47,9 +55,19 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
      */
     public VueLab(LabyrintheModele labyrinthe) {
         this.labyrinthe = labyrinthe;
-        this.grille = new Rectangle[labyrinthe.getLargeur()][labyrinthe.getHauteur()];
+        this.grille = new StackPane[labyrinthe.getLargeur()][labyrinthe.getHauteur()];
         this.grid = new GridPane();
         this.controleur = new Controleur(labyrinthe);
+        
+        // Charger les images du thème Bob l'Éponge
+        try {
+            bobImage = new Image(getClass().getResourceAsStream("/images/bob.png"));
+            departImage = new Image(getClass().getResourceAsStream("/images/depart.png"));
+            arriveImage = new Image(getClass().getResourceAsStream("/images/Arrive.jpg"));
+        } catch (Exception e) {
+            System.err.println("Erreur lors du chargement des images : " + e.getMessage());
+            e.printStackTrace();
+        }
 
         HBox content = new HBox();
         VBox laby = new VBox();
@@ -139,12 +157,47 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
         for (int i = 0; i < modele.getLargeur(); i++) {
             for (int j = 0; j < modele.getHauteur(); j++) {
                 Coordonnee coordonnee = new Coordonnee(i, j);
+                StackPane cellule = grille[i][j];
+                cellule.getChildren().clear();
+                
                 if (i == pos.getX() && j == pos.getY()) {
-                    grille[i][j].setFill(Color.RED);
+                    // Joueur = Bob l'Éponge
+                    if (bobImage != null) {
+                        ImageView bobView = new ImageView(bobImage);
+                        bobView.setFitWidth(taille_case);
+                        bobView.setFitHeight(taille_case);
+                        cellule.getChildren().add(bobView);
+                    } else {
+                        Rectangle rect = new Rectangle(taille_case, taille_case, Color.RED);
+                        cellule.getChildren().add(rect);
+                    }
                 } else if (labyrinthe.getSortie().equals(coordonnee)) {
-                    grille[i][j].setFill(Color.BLUE);
+                    // Sortie
+                    if (arriveImage != null) {
+                        ImageView arriveView = new ImageView(arriveImage);
+                        arriveView.setFitWidth(taille_case);
+                        arriveView.setFitHeight(taille_case);
+                        cellule.getChildren().add(arriveView);
+                    } else {
+                        Rectangle rect = new Rectangle(taille_case, taille_case, Color.BLUE);
+                        cellule.getChildren().add(rect);
+                    }
+                } else if (labyrinthe.getEntree().equals(coordonnee)) {
+                    // Entrée
+                    if (departImage != null) {
+                        ImageView departView = new ImageView(departImage);
+                        departView.setFitWidth(taille_case);
+                        departView.setFitHeight(taille_case);
+                        cellule.getChildren().add(departView);
+                    } else {
+                        Rectangle rect = new Rectangle(taille_case, taille_case, Color.GREEN);
+                        cellule.getChildren().add(rect);
+                    }
                 } else {
-                    grille[i][j].setFill(lab[i][j] ? Color.BLACK : Color.WHITE);
+                    Rectangle rect = new Rectangle(taille_case, taille_case);
+                    rect.setFill(lab[i][j] ? Color.BLACK : Color.WHITE);
+                    rect.setStroke(null);
+                    cellule.getChildren().add(rect);
                 }
             }
         }
@@ -162,33 +215,67 @@ public class VueLab extends Stage implements fr.univlille.iut.SAE.labyrinthe.mod
         int largeur = labyrinthe.getLargeur();
         int hauteur = labyrinthe.getHauteur();
 
-        grille = new Rectangle[largeur][hauteur];
+        grille = new StackPane[largeur][hauteur];
 
         for (int i = 0; i < largeur; i++) {
             for (int j = 0; j < hauteur; j++) {
-                Rectangle rect = new Rectangle(taille_case, taille_case);
-                rect.setStroke(null);
+                StackPane cellule = new StackPane();
+                cellule.setPrefSize(taille_case, taille_case);
+                
+                Coordonnee coordonnee = new Coordonnee(i, j);
 
                 if (i == pos.getX() && j == pos.getY()) {
-                    rect.setFill(Color.RED);
-                } else if (i == largeur - 1 && j == hauteur - 1) {
-                    rect.setFill(Color.BLUE);
+                    // Joueur = Bob l'Éponge
+                    if (bobImage != null) {
+                        ImageView bobView = new ImageView(bobImage);
+                        bobView.setFitWidth(taille_case);
+                        bobView.setFitHeight(taille_case);
+                        cellule.getChildren().add(bobView);
+                    } else {
+                        Rectangle rect = new Rectangle(taille_case, taille_case, Color.RED);
+                        cellule.getChildren().add(rect);
+                    }
+                } else if (labyrinthe.getSortie().equals(coordonnee)) {
+                    // Sortie
+                    if (arriveImage != null) {
+                        ImageView arriveView = new ImageView(arriveImage);
+                        arriveView.setFitWidth(taille_case);
+                        arriveView.setFitHeight(taille_case);
+                        cellule.getChildren().add(arriveView);
+                    } else {
+                        Rectangle rect = new Rectangle(taille_case, taille_case, Color.BLUE);
+                        cellule.getChildren().add(rect);
+                    }
+                } else if (labyrinthe.getEntree().equals(coordonnee)) {
+                    // Entrée
+                    if (departImage != null) {
+                        ImageView departView = new ImageView(departImage);
+                        departView.setFitWidth(taille_case);
+                        departView.setFitHeight(taille_case);
+                        cellule.getChildren().add(departView);
+                    } else {
+                        Rectangle rect = new Rectangle(taille_case, taille_case, Color.GREEN);
+                        cellule.getChildren().add(rect);
+                    }
                 } else {
+                    Rectangle rect = new Rectangle(taille_case, taille_case);
                     rect.setFill(lab[i][j] ? Color.BLACK : Color.WHITE);
+                    rect.setStroke(null);
+                    cellule.getChildren().add(rect);
                 }
 
-                grille[i][j] = rect;
-                grid.add(rect, i, j);
+                grille[i][j] = cellule;
+                grid.add(cellule, i, j);
             }
         }
     }
 
     /**
-     * Retourne la grille de rectangles représentant le labyrinthe.
+     * Retourne la grille de cellules représentant le labyrinthe.
      *
      * @return la grille
      */
-    public Rectangle[][] getGrille() {
+    public StackPane[][] getGrille() {
         return grille;
     }
 

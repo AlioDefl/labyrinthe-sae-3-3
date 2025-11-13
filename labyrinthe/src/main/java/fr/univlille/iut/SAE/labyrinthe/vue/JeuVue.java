@@ -16,6 +16,13 @@ import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.BackgroundImage;
+import javafx.scene.layout.BackgroundPosition;
+import javafx.scene.layout.BackgroundRepeat;
+import javafx.scene.layout.BackgroundSize;
+import javafx.scene.layout.Background;
 
 /**
  * Vue de jeu améliorée avec affichage du labyrinthe et des statistiques.
@@ -70,7 +77,18 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
     private void creerInterface() {
         HBox root = new HBox();
         root.setSpacing(20);
-        root.setStyle("-fx-background-color: #f0f0f0;");
+        
+        // Charger l'image d'arrière-plan
+        try {
+            Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan.png"));
+            BackgroundSize bgSize = new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false, true);
+            BackgroundImage backgroundImage = new BackgroundImage(bgImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, bgSize);
+            root.setBackground(new Background(backgroundImage));
+        } catch (Exception e) {
+            // Si l'image ne charge pas, utiliser une couleur de fond marine
+            root.setStyle("-fx-background-color: #87CEEB;");
+            e.printStackTrace();
+        }
 
         // zone de jeu
         VBox jeuContainer = new VBox();
@@ -180,19 +198,50 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         left.setStroke(Color.BLACK); right.setStroke(Color.BLACK);
         canvas.getChildren().addAll(top, bottom, left, right);
 
-        // joueur
-        Coordonnee positionJoueur = labyrinthe.getPositionJoueur();
-        Circle joueur = new Circle(positionJoueur.getY() * size + size / 2, positionJoueur.getX() * size + size / 2, size / 3, Color.BLUE);
-        canvas.getChildren().add(joueur);
-
-        // entrée et sortie
+        // entrée
         Coordonnee entree = labyrinthe.getEntree();
-        Circle start = new Circle(entree.getY() * size + size / 2, entree.getX() * size + size / 2, size / 3, Color.GREEN);
-        canvas.getChildren().add(start);
+        try {
+            Image departImage = new Image(getClass().getResourceAsStream("/images/depart.png"));
+            ImageView departView = new ImageView(departImage);
+            departView.setFitWidth(size);
+            departView.setFitHeight(size);
+            departView.setX(entree.getY() * size);
+            departView.setY(entree.getX() * size);
+            canvas.getChildren().add(departView);
+        } catch (Exception e) {
+            Circle start = new Circle(entree.getY() * size + size / 2, entree.getX() * size + size / 2, size / 3, Color.GREEN);
+            canvas.getChildren().add(start);
+        }
 
+        // sortie
         Coordonnee sortie = labyrinthe.getSortie();
-        Circle end = new Circle(sortie.getY() * size + size / 2, sortie.getX() * size + size / 2, size / 3, Color.RED);
-        canvas.getChildren().add(end);
+        try {
+            Image arriveImage = new Image(getClass().getResourceAsStream("/images/Arrive.jpg"));
+            ImageView arriveView = new ImageView(arriveImage);
+            arriveView.setFitWidth(size);
+            arriveView.setFitHeight(size);
+            arriveView.setX(sortie.getY() * size);
+            arriveView.setY(sortie.getX() * size);
+            canvas.getChildren().add(arriveView);
+        } catch (Exception e) {
+            Circle end = new Circle(sortie.getY() * size + size / 2, sortie.getX() * size + size / 2, size / 3, Color.RED);
+            canvas.getChildren().add(end);
+        }
+
+        // joueur (dessiné en dernier pour être au-dessus)
+        Coordonnee positionJoueur = labyrinthe.getPositionJoueur();
+        try {
+            Image bobImage = new Image(getClass().getResourceAsStream("/images/bob.png"));
+            ImageView bobView = new ImageView(bobImage);
+            bobView.setFitWidth(size);
+            bobView.setFitHeight(size);
+            bobView.setX(positionJoueur.getY() * size);
+            bobView.setY(positionJoueur.getX() * size);
+            canvas.getChildren().add(bobView);
+        } catch (Exception e) {
+            Circle joueur = new Circle(positionJoueur.getY() * size + size / 2, positionJoueur.getX() * size + size / 2, size / 3, Color.BLUE);
+            canvas.getChildren().add(joueur);
+        }
 
         canvas.setPrefSize(largeur * size, hauteur * size);
     }
@@ -235,11 +284,47 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
             }
         }
 
-        // joueur, entrée, sortie et bordures
-        Circle joueur = new Circle(posJoueur.getY() * size + size / 2, posJoueur.getX() * size + size / 2, size / 3, Color.BLUE);
-        Circle start = new Circle(labyrinthe.getEntree().getY() * size + size / 2, labyrinthe.getEntree().getX() * size + size / 2, size / 3, Color.GREEN);
-        Circle end = new Circle(labyrinthe.getSortie().getY() * size + size / 2, labyrinthe.getSortie().getX() * size + size / 2, size / 3, Color.RED);
-        canvas.getChildren().addAll(joueur, start, end);
+        // entrée
+        try {
+            Image departImage = new Image(getClass().getResourceAsStream("/images/depart.png"));
+            ImageView departView = new ImageView(departImage);
+            departView.setFitWidth(size);
+            departView.setFitHeight(size);
+            departView.setX(labyrinthe.getEntree().getY() * size);
+            departView.setY(labyrinthe.getEntree().getX() * size);
+            canvas.getChildren().add(departView);
+        } catch (Exception e) {
+            Circle start = new Circle(labyrinthe.getEntree().getY() * size + size / 2, labyrinthe.getEntree().getX() * size + size / 2, size / 3, Color.GREEN);
+            canvas.getChildren().add(start);
+        }
+
+        // sortie
+        try {
+            Image arriveImage = new Image(getClass().getResourceAsStream("/images/Arrive.jpg"));
+            ImageView arriveView = new ImageView(arriveImage);
+            arriveView.setFitWidth(size);
+            arriveView.setFitHeight(size);
+            arriveView.setX(labyrinthe.getSortie().getY() * size);
+            arriveView.setY(labyrinthe.getSortie().getX() * size);
+            canvas.getChildren().add(arriveView);
+        } catch (Exception e) {
+            Circle end = new Circle(labyrinthe.getSortie().getY() * size + size / 2, labyrinthe.getSortie().getX() * size + size / 2, size / 3, Color.RED);
+            canvas.getChildren().add(end);
+        }
+
+        // joueur (dessiné en dernier pour être au-dessus)
+        try {
+            Image bobImage = new Image(getClass().getResourceAsStream("/images/bob.png"));
+            ImageView bobView = new ImageView(bobImage);
+            bobView.setFitWidth(size);
+            bobView.setFitHeight(size);
+            bobView.setX(posJoueur.getY() * size);
+            bobView.setY(posJoueur.getX() * size);
+            canvas.getChildren().add(bobView);
+        } catch (Exception e) {
+            Circle joueur = new Circle(posJoueur.getY() * size + size / 2, posJoueur.getX() * size + size / 2, size / 3, Color.BLUE);
+            canvas.getChildren().add(joueur);
+        }
 
         Line top = new Line(0, 0, largeur * size, 0);
         Line bottom = new Line(0, hauteur * size, largeur * size, hauteur * size);
@@ -260,10 +345,11 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         statsContainer.setSpacing(20);
         statsContainer.setAlignment(Pos.CENTER);
         statsContainer.setPrefWidth(200);
+        statsContainer.setStyle("-fx-background-color: rgba(255, 255, 255, 0.8); -fx-padding: 15px; -fx-background-radius: 10px;");
 
         Label statsTitre = new Label("Vos stats");
         statsTitre.setFont(Font.font("Arial", FontWeight.BOLD, 18));
-        statsTitre.setTextFill(Color.DARKGRAY);
+        statsTitre.setTextFill(Color.web("#FF1493"));
 
         VBox statsVBox = new VBox();
         statsVBox.setSpacing(10);
@@ -361,18 +447,18 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);
         bouton.setStyle(
-                "-fx-background-color: #e0e0e0; -fx-text-fill: #333333; -fx-font-size: 16px; -fx-font-weight: bold; " +
-                        "-fx-border-radius: 20px; -fx-background-radius: 20px; -fx-border-color: #cccccc; -fx-border-width: 1px;"
+                "-fx-background-color: #FFD700; -fx-text-fill: #8B4513; -fx-font-size: 16px; -fx-font-weight: bold; " +
+                        "-fx-border-radius: 20px; -fx-background-radius: 20px; -fx-border-color: #FFA500; -fx-border-width: 2px;"
         );
 
         bouton.setOnMouseEntered(e -> bouton.setStyle(
-                "-fx-background-color: #d0d0d0; -fx-text-fill: #333333; -fx-font-size: 16px; -fx-font-weight: bold; " +
-                        "-fx-border-radius: 20px; -fx-background-radius: 20px; -fx-border-color: #bbbbbb; -fx-border-width: 1px;"
+                "-fx-background-color: #FFA500; -fx-text-fill: #8B4513; -fx-font-size: 16px; -fx-font-weight: bold; " +
+                        "-fx-border-radius: 20px; -fx-background-radius: 20px; -fx-border-color: #FF8C00; -fx-border-width: 2px;"
         ));
 
         bouton.setOnMouseExited(e -> bouton.setStyle(
-                "-fx-background-color: #e0e0e0; -fx-text-fill: #333333; -fx-font-size: 16px; -fx-font-weight: bold; " +
-                        "-fx-border-radius: 20px; -fx-background-radius: 20px; -fx-border-color: #cccccc; -fx-border-width: 1px;"
+                "-fx-background-color: #FFD700; -fx-text-fill: #8B4513; -fx-font-size: 16px; -fx-font-weight: bold; " +
+                        "-fx-border-radius: 20px; -fx-background-radius: 20px; -fx-border-color: #FFA500; -fx-border-width: 2px;"
         ));
 
         return bouton;
@@ -395,8 +481,19 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);
-        bouton.setStyle("-fx-background-color: #e0e0e0; -fx-text-fill: #333333; -fx-font-size: 16px; -fx-font-weight: bold; " +
-                "-fx-border-radius: 5px; -fx-background-radius: 5px; -fx-border-color: #cccccc; -fx-border-width: 1px;");
+        bouton.setStyle("-fx-background-color: #87CEEB; -fx-text-fill: #000080; -fx-font-size: 16px; -fx-font-weight: bold; " +
+                "-fx-border-radius: 5px; -fx-background-radius: 5px; -fx-border-color: #4682B4; -fx-border-width: 2px;");
+        
+        bouton.setOnMouseEntered(e -> bouton.setStyle(
+                "-fx-background-color: #4682B4; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; " +
+                "-fx-border-radius: 5px; -fx-background-radius: 5px; -fx-border-color: #000080; -fx-border-width: 2px;"
+        ));
+        
+        bouton.setOnMouseExited(e -> bouton.setStyle(
+                "-fx-background-color: #87CEEB; -fx-text-fill: #000080; -fx-font-size: 16px; -fx-font-weight: bold; " +
+                "-fx-border-radius: 5px; -fx-background-radius: 5px; -fx-border-color: #4682B4; -fx-border-width: 2px;"
+        ));
+        
         return bouton;
     }
 
