@@ -22,6 +22,7 @@ public class Boutique {
         this.articlesDisponibles = new ArrayList<>();
         articlesDisponibles.add(new PotionVitesse());
         articlesDisponibles.add(new Marteau());
+        articlesDisponibles.add(new Teleporteur());
     }
 
     /**
@@ -49,6 +50,8 @@ public class Boutique {
                 instanceUnique = new PotionVitesse();
             } else if (article instanceof Marteau) {
                 instanceUnique = new Marteau();
+            }else if (article instanceof Teleporteur) {
+                    instanceUnique = new Teleporteur();
             } else {
                 // Pour d'autres types d'articles futurs
                 System.out.println("Article inconnu !");

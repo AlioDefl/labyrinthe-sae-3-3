@@ -1,9 +1,6 @@
 package fr.univlille.iut.SAE.labyrinthe.vue;
 
-import fr.univlille.iut.SAE.labyrinthe.modele.Article;
-import fr.univlille.iut.SAE.labyrinthe.modele.Joueur;
-import fr.univlille.iut.SAE.labyrinthe.modele.PotionVitesse;
-import fr.univlille.iut.SAE.labyrinthe.modele.Marteau;
+import fr.univlille.iut.SAE.labyrinthe.modele.*;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -31,7 +28,8 @@ public class MenuBoutiqueVue {
         // Liste des articles disponibles dans la boutique
         articlesDispo = new ArrayList<>();
         articlesDispo.add(new PotionVitesse());
-        articlesDispo.add(new Marteau()); // ✅ Nouveau produit ajouté ici
+        articlesDispo.add(new Marteau());
+        articlesDispo.add(new Teleporteur());
 
         VBox root = new VBox();
         root.setSpacing(25);

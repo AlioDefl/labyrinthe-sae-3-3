@@ -1,8 +1,9 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 
+import java.io.Serializable;
 import java.util.Objects;
 
-public class PotionVitesse implements Article {
+public class PotionVitesse implements Article, Serializable {
 
     private static int COMPTEUR = 0; // identifiant unique partagé entre toutes les instances
     private final int id;

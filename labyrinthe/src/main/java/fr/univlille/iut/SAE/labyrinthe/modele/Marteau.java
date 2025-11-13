@@ -1,9 +1,10 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 
+import java.io.Serializable;
 import java.util.List;
 import java.util.Objects;
 
-public class Marteau implements Article {
+public class Marteau implements Article, Serializable {
     private static int COMPTEUR = 0;
     private final int id;
     private final String nom;
