@@ -35,5 +35,6 @@ public class LabyrintheParfait extends LabyrintheModele implements Serializable 
     @Override
     public void genererLaby() {
         initialiserMurs(getLargeur(), getHauteur());
+        genererParfait();
     }
 }
