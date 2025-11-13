@@ -30,6 +30,21 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
     public static final Random RAND = new Random();
     public int etapeActuelle;
     public int niveauDefi;
+    private int coupsRestants = 0;
+
+    public int getCoupsRestants() {
+        return coupsRestants;
+    }
+
+    public void setCoupsRestants(int coupsRestants) {
+        this.coupsRestants = coupsRestants;
+    }
+
+    public void ajouterCoupsRestants(int nb) {
+        this.coupsRestants += nb;
+    }
+
+
 
     /**
      * Constructeur principal pour créer un labyrinthe vide avec dimensions et densité de murs.
@@ -50,6 +65,8 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
         this.reussi = false;
         this.murVerticaux = new boolean[largeur - 1][hauteur];
         this.murHorizontaux = new boolean[hauteur - 1][largeur];
+        this.coupsRestants = largeur * hauteur / 2;
+
 
         initialiserMurs(largeur, hauteur);
         genererLaby();

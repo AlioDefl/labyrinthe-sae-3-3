@@ -66,6 +66,10 @@ public class SelectionModeVue {
 
         modesContainer.getChildren().addAll(modeLibreContainer, modeProgressionContainer);
 
+        // --- BOUTON BOUTIQUE ---
+        Button boutiqueButton = creerBouton("Boutique", 200, 50);
+        boutiqueButton.setOnAction(e -> appManager.afficherMenuBoutique());
+
         // bouton retour
         Button retourButton = creerBouton("Retour", 150, 40);
         retourButton.setOnAction(e -> {
@@ -76,7 +80,8 @@ public class SelectionModeVue {
             }
         });
 
-        root.getChildren().addAll(titre, modesContainer, retourButton);
+        // Ajout de tous les éléments à la racine
+        root.getChildren().addAll(titre, modesContainer, boutiqueButton, retourButton);
 
         this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
     }
