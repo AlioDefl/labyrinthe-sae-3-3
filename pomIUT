@@ -46,7 +46,7 @@
     <build>
         <!-- On indique à Maven où se trouvent les sources -->
         <sourceDirectory>labyrinthe/src/main/java</sourceDirectory>
-        <testSourceDirectory>labyrinthe/test/java</testSourceDirectory>
+        <testSourceDirectory>labyrinthe/test/main/java</testSourceDirectory>
 
         <!-- Plugins -->
         <plugins>
