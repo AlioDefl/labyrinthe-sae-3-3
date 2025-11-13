@@ -40,8 +40,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
 
     // Statistiques
     private int score = 0; // score du joueur
-    private int coupsJoues = 0; // nombre de coups joués
-    private int coupsRestants; // nombre de coups restants
+    private int coupsJoues = 0; // nombre de coups joués$
     private int tailleCase = 30; // taille des cases du labyrinthe
 
     /**
@@ -57,7 +56,6 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         this.appManager = appManager;
         this.labyrinthe = labyrinthe;
         this.controleur = new Controleur(labyrinthe);
-        this.coupsRestants = labyrinthe.getCoupsRestants();
 
 
         creerInterface();
@@ -129,7 +127,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
     public void deplacerEtMettreAJourStats(String direction) {
         controleur.seDeplacer(direction);
         coupsJoues++;
-        coupsRestants--;
+        labyrinthe.enelverCoupsRestants(1);
         mettreAJourStats();
     }
 
@@ -273,7 +271,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
 
         scoreLabel = new Label("Score : " + score);
         coupsJouesLabel = new Label("Nombres de coups joué : " + coupsJoues);
-        coupsRestantsLabel = new Label("Nombres de coups Restant : " + coupsRestants);
+        coupsRestantsLabel = new Label("Nombres de coups Restant : " + labyrinthe.getCoupsRestants());
         statsVBox.getChildren().addAll(scoreLabel, coupsJouesLabel, coupsRestantsLabel);
 
         VBox controlesContainer = creerControlesContainer();
@@ -332,7 +330,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         Button hautButton = creerBoutonControle("^", 40, 40);
         hautButton.setOnAction(e -> {
             controleur.seDeplacer("haut");
-            coupsJoues++; coupsRestants--;
+            coupsJoues++; labyrinthe.enelverCoupsRestants(1);;
             mettreAJourStats();
         });
 
@@ -340,17 +338,17 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         ligneCentrale.setSpacing(10); ligneCentrale.setAlignment(Pos.CENTER);
 
         Button gaucheButton = creerBoutonControle("<", 40, 40);
-        gaucheButton.setOnAction(e -> { controleur.seDeplacer("gauche"); coupsJoues++; coupsRestants--; mettreAJourStats(); });
+        gaucheButton.setOnAction(e -> { controleur.seDeplacer("gauche"); coupsJoues++; labyrinthe.enelverCoupsRestants(1); mettreAJourStats(); });
 
         Button centreButton = new Button(); centreButton.setPrefSize(40, 40); centreButton.setDisable(true); centreButton.setStyle("-fx-background-color: transparent;");
 
         Button droiteButton = creerBoutonControle(">", 40, 40);
-        droiteButton.setOnAction(e -> { controleur.seDeplacer("droite"); coupsJoues++; coupsRestants--; mettreAJourStats(); });
+        droiteButton.setOnAction(e -> { controleur.seDeplacer("droite"); coupsJoues++; labyrinthe.enelverCoupsRestants(1); mettreAJourStats(); });
 
         ligneCentrale.getChildren().addAll(gaucheButton, centreButton, droiteButton);
 
         Button basButton = creerBoutonControle("v", 40, 40);
-        basButton.setOnAction(e -> { controleur.seDeplacer("bas"); coupsJoues++; coupsRestants--; mettreAJourStats(); });
+        basButton.setOnAction(e -> { controleur.seDeplacer("bas"); coupsJoues++; labyrinthe.enelverCoupsRestants(1); mettreAJourStats(); });
 
         controlesContainer.getChildren().addAll(hautButton, ligneCentrale, basButton);
         return controlesContainer;
@@ -386,7 +384,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
     private void mettreAJourStats() {
         scoreLabel.setText("Score : " + score);
         coupsJouesLabel.setText("Nombres de coups joué : " + coupsJoues);
-        coupsRestantsLabel.setText("Nombres de coups Restant : " + coupsRestants);
+        coupsRestantsLabel.setText("Nombres de coups Restant : " + labyrinthe.getCoupsRestants());
     }
 
 
@@ -414,7 +412,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
             labyrinthe.setReussi(true);
 
             // Calcul du score à ajouter
-            int pointsGagnes = coupsRestants * 10;
+            int pointsGagnes = labyrinthe.getCoupsRestants() * 10;
             score += pointsGagnes;
 
             // Ajout d'argent (exemple : moitié du score gagné)
@@ -439,7 +437,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         }
 
         // Si le joueur n'a plus de coups
-        if (coupsRestants <= 0) {
+        if (labyrinthe.getCoupsRestants() <= 0) {
             labyrinthe.remove(this);
             appManager.afficherSelectionMode();
             return;

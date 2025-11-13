@@ -33,9 +33,10 @@ public class PotionVitesse implements Article {
      */
     @Override
     public boolean utilisation(Joueur joueur, LabyrintheModele laby) {
+        System.out.println(laby.getCoupsRestants());
         laby.ajouterCoupsRestants(bonusCoups);
         joueur.retirerArticle(this); // retire uniquement cette instance
-        System.out.println("Vous avez utilisé : " + nom + " (+ " + bonusCoups + " coups)");
+        System.out.println(laby.getCoupsRestants());
         laby.notifyObservers(); // met à jour la vue si nécessaire
         return true;
     }
