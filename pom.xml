@@ -46,7 +46,7 @@
 
     <build>
         <sourceDirectory>labyrinthe/src/main/java</sourceDirectory>
-        <testSourceDirectory>labyrinthe/test</testSourceDirectory>
+        <testSourceDirectory>labyrinthe/test/main/java</testSourceDirectory>
         
         <resources>
             <resource>
