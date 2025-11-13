@@ -4,7 +4,8 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
+import javafx.scene.image.Image;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
@@ -35,14 +36,28 @@ public class MenuPrincipalVue {
         VBox root = new VBox(); // Container vertical
         root.setSpacing(20); // espacement entre les éléments
         root.setAlignment(Pos.CENTER); // centrer les éléments
+        
+        // Charger l'image d'arrière-plan
+        try {
+            Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
+            BackgroundSize bgSize = new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false, true);
+            BackgroundImage backgroundImage = new BackgroundImage(bgImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, bgSize);
+            root.setBackground(new Background(backgroundImage));
+        } catch (Exception e) {
+            root.setStyle("-fx-background-color: #87CEEB;");
+            e.printStackTrace();
+        }
 
         // Label affichant le joueur actuel (même si c'est un invité)
         Label connectedAsLabel = new Label("Connecté en tant que : " + appManager.getJoueurActuel().getNom());
+        connectedAsLabel.setFont(Font.font("Arial", FontWeight.BOLD, 14));
+        connectedAsLabel.setTextFill(Color.web("#8B4513")); // Marron
 
-        // Titre principal
+        // Titre principal - Style Bob l'Éponge
         Label titre = new Label("Labyrinthe");
-        titre.setFont(Font.font("Arial", FontWeight.BOLD, 36));
-        titre.setTextFill(Color.DARKGRAY);
+        titre.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, 80)); // Police amusante et plus grande
+        titre.setTextFill(Color.web("#FFD700")); // Jaune vif de Bob l'Éponge
+        titre.setStyle("-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 10, 0, 0, 2);"); // Ombre pour plus de relief
 
         // Boutons du menu
         Button jouerButton = creerBouton("Jouer", 400, 50);
@@ -72,40 +87,40 @@ public class MenuPrincipalVue {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);
         bouton.setStyle(
-                "-fx-background-color: #e0e0e0; " +
-                        "-fx-text-fill: #333333; " +
-                        "-fx-font-size: 16px; " +
+                "-fx-background-color: #FFD700; " +
+                        "-fx-text-fill: #8B4513; " +
+                        "-fx-font-size: 18px; " +
                         "-fx-font-weight: bold; " +
-                        "-fx-border-radius: 5px; " +
-                        "-fx-background-radius: 5px; " +
-                        "-fx-border-color: #cccccc; " +
-                        "-fx-border-width: 1px;"
+                        "-fx-border-radius: 10px; " +
+                        "-fx-background-radius: 10px; " +
+                        "-fx-border-color: #FFA500; " +
+                        "-fx-border-width: 3px;"
         );
 
-        // Effet de survol : couleur légèrement modifiée et bordure ajustée
+        // Effet de survol : couleur orange vif
         bouton.setOnMouseEntered(e ->
                 bouton.setStyle(
-                        "-fx-background-color: #d0d0d0; " +
-                                "-fx-text-fill: #333333; " +
-                                "-fx-font-size: 16px; " +
+                        "-fx-background-color: #FFA500; " +
+                                "-fx-text-fill: #8B4513; " +
+                                "-fx-font-size: 18px; " +
                                 "-fx-font-weight: bold; " +
-                                "-fx-border-radius: 5px; " +
-                                "-fx-background-radius: 5px; " +
-                                "-fx-border-color: #bbbbbb; " +
-                                "-fx-border-width: 1px;"
+                                "-fx-border-radius: 10px; " +
+                                "-fx-background-radius: 10px; " +
+                                "-fx-border-color: #FF8C00; " +
+                                "-fx-border-width: 3px;"
                 )
         );
 
         bouton.setOnMouseExited(e ->
                 bouton.setStyle(
-                        "-fx-background-color: #e0e0e0; " +
-                                "-fx-text-fill: #333333; " +
-                                "-fx-font-size: 16px; " +
+                        "-fx-background-color: #FFD700; " +
+                                "-fx-text-fill: #8B4513; " +
+                                "-fx-font-size: 18px; " +
                                 "-fx-font-weight: bold; " +
-                                "-fx-border-radius: 5px; " +
-                                "-fx-background-radius: 5px; " +
-                                "-fx-border-color: #cccccc; " +
-                                "-fx-border-width: 1px;"
+                                "-fx-border-radius: 10px; " +
+                                "-fx-background-radius: 10px; " +
+                                "-fx-border-color: #FFA500; " +
+                                "-fx-border-width: 3px;"
                 )
         );
 

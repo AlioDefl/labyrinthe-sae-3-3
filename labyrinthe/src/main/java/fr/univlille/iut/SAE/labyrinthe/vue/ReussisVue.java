@@ -6,9 +6,11 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.image.Image;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 
 /**
  * Classe représentant la vue affichée lorsque le joueur réussit un labyrinthe.
@@ -38,12 +40,25 @@ public class ReussisVue {
      */
     private void creerInterface() {
         StackPane root = new StackPane();
+        
+        // Charger l'image d'arrière-plan
+        try {
+            Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
+            BackgroundSize bgSize = new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false, true);
+            BackgroundImage backgroundImage = new BackgroundImage(bgImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, bgSize);
+            root.setBackground(new Background(backgroundImage));
+        } catch (Exception e) {
+            root.setStyle("-fx-background-color: #87CEEB;");
+            e.printStackTrace();
+        }
 
         VBox container = new VBox(30);
         container.setAlignment(Pos.CENTER);
         container.setPadding(new Insets(50));
 
         Label titre = new Label("Félicitations ! Vous avez réussi le labyrinthe dans un mode " + appManager.getModeDeJeu().getClass().getSimpleName());
+        titre.setFont(Font.font("Arial", FontWeight.BOLD, 24));
+        titre.setTextFill(Color.web("#FF1493")); // Rose Patrick
 
         Button revenir;
         if(appManager.getModeDeJeu() instanceof ModeLibre) {
@@ -56,6 +71,36 @@ public class ReussisVue {
                 appManager.changerScene(etapeVue.getScene());
             });
         }
+
+        // Style du bouton Bob l'Éponge
+        revenir.setPrefSize(300, 50);
+        revenir.setFont(Font.font("Arial", FontWeight.BOLD, 16));
+        revenir.setStyle(
+                "-fx-background-color: #FFD700; " +
+                "-fx-text-fill: #8B4513; " +
+                "-fx-border-color: #FFA500; " +
+                "-fx-border-radius: 10px; " +
+                "-fx-background-radius: 10px; " +
+                "-fx-border-width: 3px;"
+        );
+        
+        revenir.setOnMouseEntered(e -> revenir.setStyle(
+                "-fx-background-color: #FFA500; " +
+                "-fx-text-fill: #8B4513; " +
+                "-fx-border-color: #FF8C00; " +
+                "-fx-border-radius: 10px; " +
+                "-fx-background-radius: 10px; " +
+                "-fx-border-width: 3px;"
+        ));
+        
+        revenir.setOnMouseExited(e -> revenir.setStyle(
+                "-fx-background-color: #FFD700; " +
+                "-fx-text-fill: #8B4513; " +
+                "-fx-border-color: #FFA500; " +
+                "-fx-border-radius: 10px; " +
+                "-fx-background-radius: 10px; " +
+                "-fx-border-width: 3px;"
+        ));
 
         container.getChildren().addAll(titre, revenir);
 
