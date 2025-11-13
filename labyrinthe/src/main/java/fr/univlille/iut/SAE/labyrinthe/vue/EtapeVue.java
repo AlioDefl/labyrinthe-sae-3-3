@@ -1,5 +1,6 @@
 package fr.univlille.iut.SAE.labyrinthe.vue;
 
+import fr.univlille.iut.SAE.labyrinthe.modele.ModeProgression;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -70,7 +71,13 @@ public class EtapeVue {
         // bouton pour revenir au menu précédent
         Button backButton = new Button("Retour au menu précédent");
         backButton.setPrefWidth(200);
-        backButton.setOnAction(e -> { appManager.afficherModeProgression(); });
+        backButton.setOnAction(e -> {
+            appManager.afficherModeProgression();
+            if (!appManager.getJoueurActuel().getNom().equals("invité") && appManager.getModeDeJeu() instanceof ModeProgression) {
+                appManager.saveGame();
+            }
+        });
+
         backButton.setStyle("-fx-background-color: #3498db;");
 
         // ajout des boutons au conteneur
