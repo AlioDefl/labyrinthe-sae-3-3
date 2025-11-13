@@ -403,4 +403,7 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
         if (observables == null) observables = new ArrayList<>();
         if (rand == null) rand = new Random();
     }
+    public void enelverCoupsRestants(int nb) {
+        this.coupsRestants -= nb;
+    }
 }
