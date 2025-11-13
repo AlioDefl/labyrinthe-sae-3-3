@@ -44,9 +44,7 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
         this.coupsRestants += nb;
     }
 
-    public void enelverCoupsRestants(int nb) {
-        this.coupsRestants -= nb;
-    }
+
 
     /**
      * Constructeur principal pour créer un labyrinthe vide avec dimensions et densité de murs.
@@ -71,7 +69,6 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
 
 
         initialiserMurs(largeur, hauteur);
-        genererLaby();
     }
 
     /**
@@ -227,10 +224,12 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
      */
     @Override
     public void genererLaby() {
-        int totalMurs = compterMurs();
-        int mursASupprimer = (int)(totalMurs * ((100 - pourcentageMur) / 100.0));
-        for (int i = 0; i < mursASupprimer; i++) retirerMurAleatoire();
+        initialiserMurs(largeur, hauteur);
+        genererParfait();
+        genererAleatoire();
+    }
 
+    protected void genererParfait() {
         boolean[][] visite = new boolean[hauteur][largeur];
         Stack<Coordonnee> pile = new Stack<>();
 
@@ -238,18 +237,73 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
         pile.push(start);
         visite[start.getX()][start.getY()] = true;
 
-        while (!pile.isEmpty()) {
-            Coordonnee current = pile.peek();
-            List<Coordonnee> voisinsNonVisites = voisins(current.getX(), current.getY()).stream()
-                    .filter(c -> !visite[c.getX()][c.getY()])
-                    .toList();
+        while (true) {
 
-            if (!voisinsNonVisites.isEmpty()) {
-                Coordonnee next = voisinsNonVisites.get(RAND.nextInt(voisinsNonVisites.size()));
-                enleverMurs(current.getX(), current.getY(), next.getX(), next.getY());
-                visite[next.getX()][next.getY()] = true;
-                pile.push(next);
-            } else pile.pop();
+            if (!pile.isEmpty()) {
+                Coordonnee current = pile.peek();
+
+                List<Coordonnee> voisinsNonVisites = voisins(current.getX(), current.getY()).stream()
+                        .filter(c -> !visite[c.getX()][c.getY()])
+                        .toList();
+
+                if (!voisinsNonVisites.isEmpty()) {
+                    Coordonnee next = voisinsNonVisites.get(RAND.nextInt(voisinsNonVisites.size()));
+                    enleverMurs(current.getX(), current.getY(), next.getX(), next.getY());
+                    visite[next.getX()][next.getY()] = true;
+                    pile.push(next);
+                } else {
+                    pile.pop();
+                }
+            }
+
+            if (pile.isEmpty()) {
+                Coordonnee newStart = null;
+                Coordonnee connectedNeighbor = null;
+
+                boolean foundNewStart = false;
+
+                for(int i = 0; i < hauteur; i++) {
+                    if (foundNewStart) break;
+                    for(int j = 0; j < largeur; j++) {
+                        if (!visite[i][j]) {
+                            newStart = new Coordonnee(i, j);
+
+                            connectedNeighbor = voisins(i, j).stream()
+                                    .filter(c -> visite[c.getX()][c.getY()])
+                                    .findAny()
+                                    .orElse(null);
+
+                            if (connectedNeighbor != null) {
+                                foundNewStart = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+
+                if (newStart == null) {
+                    break;
+                } else if (connectedNeighbor != null) {
+                    enleverMurs(newStart.getX(), newStart.getY(), connectedNeighbor.getX(), connectedNeighbor.getY());
+                    visite[newStart.getX()][newStart.getY()] = true;
+                    pile.push(newStart);
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+
+    /**
+     * Retire des murs aléatoirement pour créer des cycles (labyrinthe imparfait).
+     */
+    private void genererAleatoire() {
+        if (pourcentageMur > 0) {
+            int totalMurs = compterMurs();
+            int mursASupprimer = (int)(totalMurs * ((100.0 - pourcentageMur) / 100.0));
+            for (int i = 0; i < mursASupprimer; i++) {
+                retirerMurAleatoire();
+            }
         }
     }
 

@@ -8,6 +8,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
+// --- DEBUT MODIF ---
+import javafx.scene.layout.HBox;
+// --- FIN MODIF ---
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -24,6 +27,12 @@ public class ModeLibreVue {
     private TextField largeurField;
     private Slider pourcentageSlider;
     private Label pourcentageLabel;
+    private Button typeAleatoireButton;
+    private Button typeParfaitButton;
+    private VBox aleatoireSettings;
+    private VBox parfaitSettings;
+    private TextField distanceMinField;
+    private String typeLabyrinthe = "aleatoire";
 
     /**
      * Constructeur.
@@ -32,6 +41,7 @@ public class ModeLibreVue {
     public ModeLibreVue(AppManager appManager) {
         this.appManager = appManager;
         creerInterface();
+        setTypeLabyrinthe("aleatoire");
     }
 
     /**
@@ -48,10 +58,24 @@ public class ModeLibreVue {
         titre.setFont(Font.font("Arial", FontWeight.BOLD, 24));
         titre.setTextFill(Color.DARKGRAY);
 
-        // Container des paramètres
-        VBox parametresContainer = new VBox();
-        parametresContainer.setSpacing(15);
-        parametresContainer.setAlignment(Pos.CENTER);
+        Label typeTitre = new Label("Choisissez le type de labyrinthe");
+        typeTitre.setFont(Font.font("Arial", FontWeight.BOLD, 18));
+        typeTitre.setTextFill(Color.DARKGRAY);
+
+        HBox typeContainer = new HBox(10);
+        typeContainer.setAlignment(Pos.CENTER);
+        typeAleatoireButton = creerBoutonType("Aléatoire", 150);
+        typeParfaitButton = creerBoutonType("Parfait", 150);
+        typeContainer.getChildren().addAll(typeAleatoireButton, typeParfaitButton);
+
+        typeAleatoireButton.setOnAction(e -> { setTypeLabyrinthe("aleatoire"); });
+        typeParfaitButton.setOnAction(e -> { setTypeLabyrinthe("parfait"); });
+
+
+        VBox tailleContainer = new VBox();
+        tailleContainer.setSpacing(15);
+        tailleContainer.setAlignment(Pos.CENTER);
+
 
         // --- Paramètre : longueur ---
         VBox longueurContainer = new VBox();
@@ -93,20 +117,26 @@ public class ModeLibreVue {
         );
         largeurContainer.getChildren().addAll(largeurLabel, largeurField);
 
-        // --- Paramètre : pourcentage de murs ---
+
+        tailleContainer.getChildren().addAll(longueurContainer, largeurContainer);
+
+        aleatoireSettings = new VBox(15);
+        aleatoireSettings.setAlignment(Pos.CENTER);
+
+        // Paramètre : pourcentage de murs (Transféré dans aleatoireSettings)
         VBox pourcentageContainer = new VBox();
         pourcentageContainer.setSpacing(5);
         pourcentageContainer.setAlignment(Pos.CENTER);
-        Label pourcentageTitreLabel = new Label("Pourcentage de murs :");
+        Label pourcentageTitreLabel = new Label("Pourcentage de murs (Aléatoire) :");
         pourcentageTitreLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
         pourcentageTitreLabel.setTextFill(Color.DARKGRAY);
-        pourcentageSlider = new Slider(50, 100, 20); // min 50%, max 100%, valeur initiale 20%
+        pourcentageSlider = new Slider(50, 100, 75); // Valeur initiale modifiée à 75%
         pourcentageSlider.setShowTickLabels(true);
         pourcentageSlider.setShowTickMarks(true);
         pourcentageSlider.setMajorTickUnit(10);
         pourcentageSlider.setMinorTickCount(1);
         pourcentageSlider.setPrefWidth(200);
-        pourcentageLabel = new Label("20%");
+        pourcentageLabel = new Label("75%"); // Valeur initiale modifiée à 75%
         pourcentageLabel.setFont(Font.font("Arial", 14));
         pourcentageLabel.setTextFill(Color.DARKGRAY);
 
@@ -116,23 +146,53 @@ public class ModeLibreVue {
             pourcentageLabel.setText(valeur + "%");
         });
         pourcentageContainer.getChildren().addAll(pourcentageTitreLabel, pourcentageSlider, pourcentageLabel);
+        aleatoireSettings.getChildren().add(pourcentageContainer);
 
-        parametresContainer.getChildren().addAll(longueurContainer, largeurContainer, pourcentageContainer);
+
+        parfaitSettings = new VBox(15);
+        parfaitSettings.setAlignment(Pos.CENTER);
+
+        VBox distanceContainer = new VBox(5);
+        distanceContainer.setAlignment(Pos.CENTER);
+        Label distanceLabel = new Label("Distance min Entrée/Sortie (Parfait) :");
+        distanceLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
+        distanceLabel.setTextFill(Color.DARKGRAY);
+        distanceMinField = new TextField();
+        distanceMinField.setPromptText("distance min");
+        distanceMinField.setPrefSize(150, 35);
+        distanceMinField.setStyle(
+                "-fx-font-size: 14px; " +
+                        "-fx-border-radius: 5px; " +
+                        "-fx-background-radius: 5px; " +
+                        "-fx-border-color: #cccccc; " +
+                        "-fx-border-width: 1px; " +
+                        "-fx-padding: 5px;"
+        );
+        parfaitSettings.getChildren().add(distanceContainer);
+        distanceContainer.getChildren().addAll(distanceLabel, distanceMinField);
+
 
         // --- Boutons ---
         Button jouerButton = creerBouton("Jouer", 200, 50);
         Button quitterButton = creerBouton("Quitter", 200, 50);
 
         // Actions des boutons
-        jouerButton.setOnAction(e -> lancerModeLibre(
-                Integer.parseInt(longueurField.getText().trim()),
-                Integer.parseInt(largeurField.getText().trim()),
-                (int) Math.round(pourcentageSlider.getValue())
-        ));
+        jouerButton.setOnAction(e -> {
+            try {
+                int longueur = Integer.parseInt(longueurField.getText().trim());
+                int largeur = Integer.parseInt(largeurField.getText().trim());
+                int pourcentage = (int) Math.round(pourcentageSlider.getValue());
+                int distanceMin = "parfait".equals(typeLabyrinthe) ? Integer.parseInt(distanceMinField.getText().trim()) : 0;
+
+                lancerModeLibre(longueur, largeur, pourcentage, typeLabyrinthe, distanceMin);
+
+            } catch (NumberFormatException ex) {
+                System.out.println("Veuillez entrer des nombres valides pour la taille et les paramètres spécifiques.");
+            }
+        });
         quitterButton.setOnAction(e -> appManager.afficherSelectionMode());
 
-        // Ajouter tous les éléments à la racine
-        root.getChildren().addAll(titre, parametresContainer, jouerButton, quitterButton);
+        root.getChildren().addAll(titre, typeTitre, typeContainer, tailleContainer, aleatoireSettings, parfaitSettings, jouerButton, quitterButton);
 
         this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
     }
@@ -143,7 +203,8 @@ public class ModeLibreVue {
      * @param largeur largeur du labyrinthe
      * @param pourcentage pourcentage de murs
      */
-    public void lancerModeLibre(int longueur, int largeur, int pourcentage) {
+    // --- DEBUT MODIF : Mise à jour de la signature de lancerModeLibre ---
+    public void lancerModeLibre(int longueur, int largeur, int pourcentage, String type, int distanceMin) {
         try {
             if (longueur < 5 || longueur > 50 || largeur < 5 || largeur > 50) {
                 System.out.println("La longueur et la largeur doivent être entre 5 et 50");
@@ -151,21 +212,68 @@ public class ModeLibreVue {
             }
 
             // Créer le labyrinthe
-            LabyrintheModele labyrinthe = new LabyrintheModele(longueur, largeur, pourcentage);
+            // Ligne supprimée : LabyrintheModele labyrinthe = new LabyrintheModele(longueur, largeur, pourcentage);
 
-            appManager.setModeDeJeu(new ModeLibre(labyrinthe));
+            // Créer le ModeLibre avec les paramètres spécifiques et lancer le labyrinthe via le ModeDeJeu
+            ModeLibre modeLibre = new ModeLibre(longueur, largeur, pourcentage, type, distanceMin);
+            LabyrintheModele labyrinthe = modeLibre.lancerLabyrinthe(); // Le ModeLibre crée et retourne le bon type de labyrinthe
+
+            appManager.setModeDeJeu(modeLibre);
             appManager.afficherJeu(labyrinthe);
 
         } catch (NumberFormatException e) {
             System.out.println("Veuillez entrer des nombres valides");
         }
     }
+    /**
+     * Crée un bouton stylisé pour le choix du type.
+     */
+    private Button creerBoutonType(String texte, double largeur) {
+        Button bouton = new Button(texte);
+        bouton.setPrefSize(largeur, 35);
+        bouton.setStyle(
+                "-fx-background-color: #e0e0e0; " +
+                        "-fx-text-fill: #333333; " +
+                        "-fx-font-size: 14px; " +
+                        "-fx-border-radius: 5px; " +
+                        "-fx-background-radius: 5px; " +
+                        "-fx-border-color: #cccccc; " +
+                        "-fx-border-width: 1px;"
+        );
+        return bouton;
+    }
+
+    /**
+     * Gère l'affichage des paramètres spécifiques en fonction du type de labyrinthe choisi.
+     * @param type le type de labyrinthe ("aleatoire" ou "parfait")
+     */
+    private void setTypeLabyrinthe(String type) {
+        this.typeLabyrinthe = type;
+        if ("aleatoire".equals(type)) {
+            aleatoireSettings.setVisible(true);
+            aleatoireSettings.setManaged(true);
+            parfaitSettings.setVisible(false);
+            parfaitSettings.setManaged(false);
+            typeAleatoireButton.setStyle("-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;");
+            typeParfaitButton.setStyle("-fx-background-color: #e0e0e0; -fx-text-fill: #333333; -fx-font-weight: normal;");
+        } else {
+            aleatoireSettings.setVisible(false);
+            aleatoireSettings.setManaged(false);
+            parfaitSettings.setVisible(true);
+            parfaitSettings.setManaged(true);
+            typeAleatoireButton.setStyle("-fx-background-color: #e0e0e0; -fx-text-fill: #333333; -fx-font-weight: normal;");
+            typeParfaitButton.setStyle("-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;");
+        }
+    }
+    // --- FIN MODIF ---
+
 
     /**
      * Crée un bouton stylisé avec effet de survol.
      */
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
+        // ... (reste inchangé)
         bouton.setPrefSize(largeur, hauteur);
         bouton.setStyle(
                 "-fx-background-color: #e0e0e0; " +

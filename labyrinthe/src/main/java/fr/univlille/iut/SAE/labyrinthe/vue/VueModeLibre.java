@@ -116,7 +116,7 @@ public class VueModeLibre extends Stage {
      * @param pourcentage pourcentage de murs
      */
     public void lancerModeLibre(int largeur, int hauteur, int pourcentage) {
-        ModeLibre modelibre = new ModeLibre(largeur, hauteur, pourcentage);
+        ModeLibre modelibre = new ModeLibre(largeur, hauteur, pourcentage,"aleatoire",0);
         modelibre.Lancer();
         this.close();
         VueLab vue = new VueLab(modelibre.getLabyrinthe());

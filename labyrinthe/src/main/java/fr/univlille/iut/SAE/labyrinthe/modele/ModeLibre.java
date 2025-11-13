@@ -4,8 +4,8 @@ import java.io.Serializable;
 import java.util.List;
 
 /**
- * Mode de jeu "Libre" où le joueur peut explorer un labyrinthe généré aléatoirement
- * selon les paramètres de largeur, hauteur et densité de murs.
+ * Mode de jeu "Libre" où le joueur peut explorer un labyrinthe généré
+ * selon les paramètres de largeur, hauteur et type (Aléatoire ou Parfait).
  */
 public class ModeLibre implements ModeDeJeu, Serializable {
 
@@ -13,19 +13,29 @@ public class ModeLibre implements ModeDeJeu, Serializable {
     private int hauteur;
     private int pourcentage;
     private LabyrintheModele labyrinthe;
+    private String typeLabyrinthe;
 
     /**
      * Constructeur du mode libre.
      *
      * @param largeur    largeur du labyrinthe
      * @param hauteur    hauteur du labyrinthe
-     * @param pourcentage pourcentage de murs dans le labyrinthe
+     * @param pourcentage pourcentage de murs dans le labyrinthe (pour Aléatoire)
+     * @param typeLabyrinthe Type de labyrinthe ("aleatoire" ou "parfait")
+     * @param distanceMinimale Distance minimale entre entrée/sortie (pour Parfait)
      */
-    public ModeLibre(int largeur, int hauteur, int pourcentage) {
+    public ModeLibre(int largeur, int hauteur, int pourcentage, String typeLabyrinthe, int distanceMinimale) {
         this.largeur = largeur;
         this.hauteur = hauteur;
         this.pourcentage = pourcentage;
-        this.labyrinthe = new LabyrintheModele(largeur, hauteur, pourcentage);
+        this.typeLabyrinthe = typeLabyrinthe;
+
+        if ("parfait".equalsIgnoreCase(typeLabyrinthe)) {
+            this.labyrinthe = new LabyrintheParfait(largeur, hauteur, distanceMinimale);
+        } else {
+            this.labyrinthe = new LabyrintheModele(largeur, hauteur, pourcentage);
+        }
+        this.labyrinthe.genererLaby();
     }
 
     public ModeLibre(LabyrintheModele labyrinthe) {
@@ -39,7 +49,6 @@ public class ModeLibre implements ModeDeJeu, Serializable {
      * Lance le labyrinthe en générant les chemins et les murs.
      */
     public void Lancer() {
-        labyrinthe.genererLaby();
     }
 
     // Getters et setters
@@ -76,9 +85,17 @@ public class ModeLibre implements ModeDeJeu, Serializable {
         this.labyrinthe = labyrinthe;
     }
 
+    public String getTypeLabyrinthe() {
+        return typeLabyrinthe;
+    }
+
+    public void setTypeLabyrinthe(String typeLabyrinthe) {
+        this.typeLabyrinthe = typeLabyrinthe;
+    }
+
     @Override
     public LabyrintheModele lancerLabyrinthe() {
-        return null;
+        return labyrinthe;
     }
 
     @Override
@@ -98,6 +115,8 @@ public class ModeLibre implements ModeDeJeu, Serializable {
 
     @Override
     public void initialiserObs() {
-
+        if (labyrinthe != null) {
+            labyrinthe.reinitialiserObservateurs();
+        }
     }
 }
