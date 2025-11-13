@@ -44,6 +44,7 @@ public class ModeProgression implements ModeDeJeu, Serializable {
     public void chargerDepuisCSV(String cheminFichier) {
         etapes.clear();
         try (BufferedReader br = new BufferedReader(new FileReader(cheminFichier))) {
+            System.out.println("Chargement des étapes depuis " + cheminFichier);
             String ligne = br.readLine(); // ignorer l'entête
             Etape etapeEnCours = null;
             int etapeCourante = -1;
@@ -69,12 +70,19 @@ public class ModeProgression implements ModeDeJeu, Serializable {
                         Difficulte.getDifficulte(idx),
                         new LabyrintheModele(largeur, hauteur, pourcentageMurs, etapeCourante, idx), etapeCourante
                 );
+                if(etapeCourante <=3){
+                    defi.getLabyrinthe().genererLaby();
+                }else{
+                    defi.getLabyrinthe().genererParfait();
+                }
+
                 etapeEnCours.getDefis().add(defi);
             }
 
             if (etapeEnCours != null) {
                 etapes.add(etapeEnCours);
             }
+            System.out.println("Chargement terminé. Nombre d'étapes : " + etapes.size());
         } catch (IOException e) {
             e.printStackTrace();
         }

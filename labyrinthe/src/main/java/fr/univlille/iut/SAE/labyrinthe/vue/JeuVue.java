@@ -158,6 +158,11 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         int largeur = labyrinthe.getLargeur();
         int hauteur = labyrinthe.getHauteur();
 
+
+        Rectangle fond = new Rectangle(0, 0, largeur * size, hauteur * size);
+        fond.setFill(Color.rgb(255, 255, 255, 0.65)); // 50 % transparent
+        canvas.getChildren().add(fond);
+
         boolean[][] mursV = labyrinthe.getMurVerticaux();
         boolean[][] mursH = labyrinthe.getMurHorizontaux();
 

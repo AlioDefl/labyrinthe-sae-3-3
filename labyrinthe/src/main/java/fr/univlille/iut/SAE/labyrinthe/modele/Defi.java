@@ -38,6 +38,7 @@ public class Defi implements Serializable {
         this.reussi = false;
         this.nbEssais = 0;
         this.etapeAssociee = etapeAssociee;
+        System.out.println("Création du défi : " + this.toString());
 
     }
 
