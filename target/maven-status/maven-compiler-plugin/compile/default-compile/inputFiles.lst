@@ -1,5 +1,7 @@
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/App.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/controleur/Controleur.java
+/Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Article.java
+/Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Boutique.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Coordonnee.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Defi.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Difficulte.java
@@ -9,10 +11,13 @@
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Joueur.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Labyrinthe.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/LabyrintheModele.java
+/Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/LabyrintheParfait.java
+/Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Marteau.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/ModeDeJeu.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/ModeLibre.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/ModeProgression.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Partie.java
+/Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/PotionVitesse.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/SauvegardeManager.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/AppManager.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/ChargerPartieVue.java
@@ -20,6 +25,7 @@
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/EtapeVue.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/JeuObservateur.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/JeuVue.java
+/Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/MenuBoutiqueVue.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/MenuPrincipalConnecteVue.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/MenuPrincipalVue.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/ModeLibreVue.java

@@ -33,5 +33,6 @@ fr/univlille/iut/SAE/labyrinthe/modele/JeuObservateur.class
 fr/univlille/iut/SAE/labyrinthe/modele/LabyrintheModele.class
 fr/univlille/iut/SAE/labyrinthe/modele/ModeProgression.class
 fr/univlille/iut/SAE/labyrinthe/vue/JeuVue.class
+fr/univlille/iut/SAE/labyrinthe/modele/LabyrintheParfait.class
 fr/univlille/iut/SAE/labyrinthe/vue/NouveauJoueurVue.class
 fr/univlille/iut/SAE/labyrinthe/modele/Difficulte.class
