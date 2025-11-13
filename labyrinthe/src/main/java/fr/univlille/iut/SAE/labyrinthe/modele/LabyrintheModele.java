@@ -44,7 +44,9 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
         this.coupsRestants += nb;
     }
 
-
+    public void enelverCoupsRestants(int nb) {
+        this.coupsRestants -= nb;
+    }
 
     /**
      * Constructeur principal pour créer un labyrinthe vide avec dimensions et densité de murs.
