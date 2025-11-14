@@ -10,6 +10,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import javafx.scene.Group;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
@@ -23,6 +24,7 @@ import javafx.scene.layout.BackgroundPosition;
 import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.Background;
+import javafx.scene.transform.Rotate;
 
 /**
  * Vue de jeu améliorée avec affichage du labyrinthe et des statistiques.
@@ -49,6 +51,8 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
     private int score = 0; // score du joueur
     private int coupsJoues = 0; // nombre de coups joués$
     private int tailleCase = 30; // taille des cases du labyrinthe
+    private String directionActuelle = "droite"; // Direction actuelle du personnage (pour la rotation)
+    private Image bobImage; // Image de Bob chargée une seule fois
 
     /**
      * Constructeur de la vue de jeu.
@@ -64,6 +68,13 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         this.labyrinthe = labyrinthe;
         this.controleur = new Controleur(labyrinthe);
 
+        // Charger l'image de Bob une seule fois
+        try {
+            this.bobImage = new Image(getClass().getResourceAsStream("/images/bob.png"));
+        } catch (Exception e) {
+            System.err.println("Erreur lors du chargement de l'image de Bob : " + e.getMessage());
+            this.bobImage = null;
+        }
 
         creerInterface();
         labyrinthe.add(this); // s'abonner aux mises à jour du labyrinthe
@@ -80,7 +91,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         
         // Charger l'image d'arrière-plan
         try {
-            Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan.png"));
+            Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
             BackgroundSize bgSize = new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false, true);
             BackgroundImage backgroundImage = new BackgroundImage(bgImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, bgSize);
             root.setBackground(new Background(backgroundImage));
@@ -143,6 +154,8 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
     }
 
     public void deplacerEtMettreAJourStats(String direction) {
+        directionActuelle = direction; // Mettre à jour la direction pour la rotation
+        System.out.println("Direction mise à jour : " + directionActuelle + " (rotation: " + getRotationPourDirection(directionActuelle) + "°)");
         controleur.seDeplacer(direction);
         coupsJoues++;
         labyrinthe.enelverCoupsRestants(1);
@@ -235,15 +248,44 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
 
         // joueur (dessiné en dernier pour être au-dessus)
         Coordonnee positionJoueur = labyrinthe.getPositionJoueur();
-        try {
-            Image bobImage = new Image(getClass().getResourceAsStream("/images/bob.png"));
+        if (bobImage != null) {
+            // Créer un Group pour contenir l'image et appliquer le clipping
+            Group bobGroup = new Group();
+            
+            // Créer un rectangle de clipping pour limiter l'image à la case
+            Rectangle clip = new Rectangle(0, 0, size, size);
+            bobGroup.setClip(clip);
+            
             ImageView bobView = new ImageView(bobImage);
             bobView.setFitWidth(size);
             bobView.setFitHeight(size);
-            bobView.setX(positionJoueur.getY() * size);
-            bobView.setY(positionJoueur.getX() * size);
-            canvas.getChildren().add(bobView);
-        } catch (Exception e) {
+            bobView.setSmooth(true);
+            
+            // Positionner l'image au coin supérieur gauche du Group
+            bobView.setX(0);
+            bobView.setY(0);
+            
+            // Appliquer la rotation selon la direction
+            // Le pivot est au centre de l'image (coordonnées locales)
+            double rotation = getRotationPourDirection(directionActuelle);
+            Rotate rotate = new Rotate(rotation, size / 2, size / 2);
+            bobView.getTransforms().clear();
+            bobView.getTransforms().add(rotate);
+            
+            // Ajouter l'image au Group
+            bobGroup.getChildren().add(bobView);
+            
+            // Positionner le Group au coin supérieur gauche de la case
+            double x = positionJoueur.getY() * size;
+            double y = positionJoueur.getX() * size;
+            bobGroup.setLayoutX(x);
+            bobGroup.setLayoutY(y);
+            
+            System.out.println("Dessin de Bob à (" + positionJoueur.getX() + "," + positionJoueur.getY() + ") direction=" + directionActuelle + " rotation=" + rotation);
+            
+            canvas.getChildren().add(bobGroup);
+        } else {
+            // Fallback si l'image n'est pas chargée
             Circle joueur = new Circle(positionJoueur.getY() * size + size / 2, positionJoueur.getX() * size + size / 2, size / 3, Color.BLUE);
             canvas.getChildren().add(joueur);
         }
@@ -318,15 +360,44 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         }
 
         // joueur (dessiné en dernier pour être au-dessus)
-        try {
-            Image bobImage = new Image(getClass().getResourceAsStream("/images/bob.png"));
+        if (bobImage != null) {
+            // Créer un Group pour contenir l'image et appliquer le clipping
+            Group bobGroup = new Group();
+            
+            // Créer un rectangle de clipping pour limiter l'image à la case
+            Rectangle clip = new Rectangle(0, 0, size, size);
+            bobGroup.setClip(clip);
+            
             ImageView bobView = new ImageView(bobImage);
             bobView.setFitWidth(size);
             bobView.setFitHeight(size);
-            bobView.setX(posJoueur.getY() * size);
-            bobView.setY(posJoueur.getX() * size);
-            canvas.getChildren().add(bobView);
-        } catch (Exception e) {
+            bobView.setSmooth(true);
+            
+            // Positionner l'image au coin supérieur gauche du Group
+            bobView.setX(0);
+            bobView.setY(0);
+            
+            // Appliquer la rotation selon la direction
+            // Le pivot est au centre de l'image (coordonnées locales)
+            double rotation = getRotationPourDirection(directionActuelle);
+            Rotate rotate = new Rotate(rotation, size / 2, size / 2);
+            bobView.getTransforms().clear();
+            bobView.getTransforms().add(rotate);
+            
+            // Ajouter l'image au Group
+            bobGroup.getChildren().add(bobView);
+            
+            // Positionner le Group au coin supérieur gauche de la case
+            double x = posJoueur.getY() * size;
+            double y = posJoueur.getX() * size;
+            bobGroup.setLayoutX(x);
+            bobGroup.setLayoutY(y);
+            
+            System.out.println("Dessin de Bob (vision réduite) à (" + posJoueur.getX() + "," + posJoueur.getY() + ") direction=" + directionActuelle + " rotation=" + rotation);
+            
+            canvas.getChildren().add(bobGroup);
+        } else {
+            // Fallback si l'image n'est pas chargée
             Circle joueur = new Circle(posJoueur.getY() * size + size / 2, posJoueur.getX() * size + size / 2, size / 3, Color.BLUE);
             canvas.getChildren().add(joueur);
         }
@@ -420,6 +491,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
 
         Button hautButton = creerBoutonControle("^", 40, 40);
         hautButton.setOnAction(e -> {
+            directionActuelle = "haut";
             controleur.seDeplacer("haut");
             coupsJoues++; labyrinthe.enelverCoupsRestants(1);;
             mettreAJourStats();
@@ -429,17 +501,35 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         ligneCentrale.setSpacing(10); ligneCentrale.setAlignment(Pos.CENTER);
 
         Button gaucheButton = creerBoutonControle("<", 40, 40);
-        gaucheButton.setOnAction(e -> { controleur.seDeplacer("gauche"); coupsJoues++; labyrinthe.enelverCoupsRestants(1); mettreAJourStats(); });
+        gaucheButton.setOnAction(e -> { 
+            directionActuelle = "gauche";
+            controleur.seDeplacer("gauche"); 
+            coupsJoues++; 
+            labyrinthe.enelverCoupsRestants(1); 
+            mettreAJourStats(); 
+        });
 
         Button centreButton = new Button(); centreButton.setPrefSize(40, 40); centreButton.setDisable(true); centreButton.setStyle("-fx-background-color: transparent;");
 
         Button droiteButton = creerBoutonControle(">", 40, 40);
-        droiteButton.setOnAction(e -> { controleur.seDeplacer("droite"); coupsJoues++; labyrinthe.enelverCoupsRestants(1); mettreAJourStats(); });
+        droiteButton.setOnAction(e -> { 
+            directionActuelle = "droite";
+            controleur.seDeplacer("droite"); 
+            coupsJoues++; 
+            labyrinthe.enelverCoupsRestants(1); 
+            mettreAJourStats(); 
+        });
 
         ligneCentrale.getChildren().addAll(gaucheButton, centreButton, droiteButton);
 
         Button basButton = creerBoutonControle("v", 40, 40);
-        basButton.setOnAction(e -> { controleur.seDeplacer("bas"); coupsJoues++; labyrinthe.enelverCoupsRestants(1); mettreAJourStats(); });
+        basButton.setOnAction(e -> { 
+            directionActuelle = "bas";
+            controleur.seDeplacer("bas"); 
+            coupsJoues++; 
+            labyrinthe.enelverCoupsRestants(1); 
+            mettreAJourStats(); 
+        });
 
         controlesContainer.getChildren().addAll(hautButton, ligneCentrale, basButton);
         return controlesContainer;
@@ -476,6 +566,29 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         scoreLabel.setText("Score : " + score);
         coupsJouesLabel.setText("Nombres de coups joué : " + coupsJoues);
         coupsRestantsLabel.setText("Nombres de coups Restant : " + labyrinthe.getCoupsRestants());
+    }
+
+    /**
+     * Retourne l'angle de rotation en degrés selon la direction du personnage.
+     * @param direction la direction ("haut", "bas", "gauche", "droite")
+     * @return l'angle de rotation en degrés
+     */
+    private double getRotationPourDirection(String direction) {
+        switch (direction.toLowerCase()) {
+            case "haut":
+            case "up":
+                return 0; // Rotation vers le haut
+            case "bas":
+            case "down":
+                return 180; // Rotation vers le bas
+            case "gauche":
+            case "left":
+                return -90; // Rotation vers la gauche
+            case "droite":
+            case "right":
+            default:
+                return 90; // Pas de rotation (vers la droite)
+        }
     }
 
 
@@ -546,6 +659,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         }
 
         // Dessiner le labyrinthe selon le mode et l'étape
+        System.out.println("Redessin du labyrinthe avec direction : " + directionActuelle);
         if (appManager.getModeDeJeu() instanceof ModeProgression && labyrinthe.getEtapeActuelle() == 3) {
             dessinerGrilleAvecVisionReduite();
         } else {

@@ -6,7 +6,8 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
+import javafx.scene.image.Image;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
@@ -26,12 +27,22 @@ public class ProfilDetailleVue {
         VBox root = new VBox();
         root.setSpacing(20);
         root.setAlignment(Pos.CENTER);
-        root.setStyle("-fx-background-color: #f0f0f0;");
+        
+        // Charger l'image d'arrière-plan
+        try {
+            Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
+            BackgroundSize bgSize = new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false, true);
+            BackgroundImage backgroundImage = new BackgroundImage(bgImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, bgSize);
+            root.setBackground(new Background(backgroundImage));
+        } catch (Exception e) {
+            root.setStyle("-fx-background-color: #87CEEB;");
+            e.printStackTrace();
+        }
 
         // titre avec le nom du joueur
         Label titre = new Label(joueur.getNom());
-        titre.setFont(Font.font("Arial", FontWeight.BOLD, 28));
-        titre.setTextFill(Color.DARKGRAY);
+        titre.setFont(Font.font("Arial", FontWeight.BOLD, 36));
+        titre.setTextFill(Color.web("#FF1493")); // Rose Patrick
 
         // statistiques du joueur
         VBox statsContainer = new VBox();
@@ -39,17 +50,17 @@ public class ProfilDetailleVue {
         statsContainer.setAlignment(Pos.CENTER);
 
         Label scoreLabel = new Label("Score total : " + joueur.getScore());
-        scoreLabel.setFont(Font.font("Arial", 16));
-        scoreLabel.setTextFill(Color.DARKGRAY);
+        scoreLabel.setFont(Font.font("Arial", FontWeight.BOLD, 18));
+        scoreLabel.setTextFill(Color.web("#8B4513")); // Marron
 
         Label niveauxLabel = new Label("Nombre de niveaux terminés : " + joueur.getEtapeMax());
-        niveauxLabel.setFont(Font.font("Arial", 16));
-        niveauxLabel.setTextFill(Color.DARKGRAY);
+        niveauxLabel.setFont(Font.font("Arial", FontWeight.BOLD, 18));
+        niveauxLabel.setTextFill(Color.web("#8B4513")); // Marron
 
         String difficulteMax = determinerDifficulteMax(joueur.getEtapeMax());
         Label difficulteLabel = new Label("Difficulté maximale atteinte : " + difficulteMax);
-        difficulteLabel.setFont(Font.font("Arial", 16));
-        difficulteLabel.setTextFill(Color.DARKGRAY);
+        difficulteLabel.setFont(Font.font("Arial", FontWeight.BOLD, 18));
+        difficulteLabel.setTextFill(Color.web("#8B4513")); // Marron
 
         statsContainer.getChildren().addAll(scoreLabel, niveauxLabel, difficulteLabel);
 
@@ -59,8 +70,8 @@ public class ProfilDetailleVue {
         argentInventaireContainer.setAlignment(Pos.CENTER);
 
         Label argentLabel = new Label("Argent : " + joueur.getArgent() + " pièces");
-        argentLabel.setFont(Font.font("Arial", 16));
-        argentLabel.setTextFill(Color.DARKGRAY);
+        argentLabel.setFont(Font.font("Arial", FontWeight.BOLD, 18));
+        argentLabel.setTextFill(Color.web("#8B4513")); // Marron
 
         VBox articlesContainer = new VBox();
         articlesContainer.setAlignment(Pos.CENTER);
@@ -112,39 +123,39 @@ public class ProfilDetailleVue {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);
         bouton.setStyle(
-                "-fx-background-color: #e0e0e0; " +
-                        "-fx-text-fill: #333333; " +
+                "-fx-background-color: #FFD700; " +
+                        "-fx-text-fill: #8B4513; " +
                         "-fx-font-size: 16px; " +
                         "-fx-font-weight: bold; " +
-                        "-fx-border-radius: 5px; " +
-                        "-fx-background-radius: 5px; " +
-                        "-fx-border-color: #cccccc; " +
-                        "-fx-border-width: 1px;"
+                        "-fx-border-radius: 10px; " +
+                        "-fx-background-radius: 10px; " +
+                        "-fx-border-color: #FFA500; " +
+                        "-fx-border-width: 2px;"
         );
 
         bouton.setOnMouseEntered(e ->
                 bouton.setStyle(
-                        "-fx-background-color: #d0d0d0; " +
-                                "-fx-text-fill: #333333; " +
+                        "-fx-background-color: #FFA500; " +
+                                "-fx-text-fill: #8B4513; " +
                                 "-fx-font-size: 16px; " +
                                 "-fx-font-weight: bold; " +
-                                "-fx-border-radius: 5px; " +
-                                "-fx-background-radius: 5px; " +
-                                "-fx-border-color: #bbbbbb; " +
-                                "-fx-border-width: 1px;"
+                                "-fx-border-radius: 10px; " +
+                                "-fx-background-radius: 10px; " +
+                                "-fx-border-color: #FF8C00; " +
+                                "-fx-border-width: 2px;"
                 )
         );
 
         bouton.setOnMouseExited(e ->
                 bouton.setStyle(
-                        "-fx-background-color: #e0e0e0; " +
-                                "-fx-text-fill: #333333; " +
+                        "-fx-background-color: #FFD700; " +
+                                "-fx-text-fill: #8B4513; " +
                                 "-fx-font-size: 16px; " +
                                 "-fx-font-weight: bold; " +
-                                "-fx-border-radius: 5px; " +
-                                "-fx-background-radius: 5px; " +
-                                "-fx-border-color: #cccccc; " +
-                                "-fx-border-width: 1px;"
+                                "-fx-border-radius: 10px; " +
+                                "-fx-background-radius: 10px; " +
+                                "-fx-border-color: #FFA500; " +
+                                "-fx-border-width: 2px;"
                 )
         );
 

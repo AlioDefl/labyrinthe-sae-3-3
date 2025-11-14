@@ -5,7 +5,8 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
+import javafx.scene.image.Image;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
@@ -41,12 +42,22 @@ public class SelectionProfilsVue {
         VBox root = new VBox();
         root.setSpacing(15);
         root.setAlignment(Pos.CENTER);
-        root.setStyle("-fx-background-color: #f0f0f0;");
+        
+        // Charger l'image d'arrière-plan
+        try {
+            Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
+            BackgroundSize bgSize = new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false, true);
+            BackgroundImage backgroundImage = new BackgroundImage(bgImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, bgSize);
+            root.setBackground(new Background(backgroundImage));
+        } catch (Exception e) {
+            root.setStyle("-fx-background-color: #87CEEB;");
+            e.printStackTrace();
+        }
 
         // titre
         Label titre = new Label("Vos profils");
-        titre.setFont(Font.font("Arial", FontWeight.BOLD, 24));
-        titre.setTextFill(Color.DARKGRAY);
+        titre.setFont(Font.font("Arial", FontWeight.BOLD, 36));
+        titre.setTextFill(Color.web("#FF1493")); // Rose Patrick
 
         // liste des profils
         VBox profilsContainer = new VBox();
@@ -87,40 +98,40 @@ public class SelectionProfilsVue {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);
         bouton.setStyle(
-                "-fx-background-color: #e0e0e0; " +
-                        "-fx-text-fill: #333333; " +
-                        "-fx-font-size: 14px; " +
+                "-fx-background-color: #FFD700; " +
+                        "-fx-text-fill: #8B4513; " +
+                        "-fx-font-size: 16px; " +
                         "-fx-font-weight: bold; " +
-                        "-fx-border-radius: 5px; " +
-                        "-fx-background-radius: 5px; " +
-                        "-fx-border-color: #cccccc; " +
-                        "-fx-border-width: 1px;"
+                        "-fx-border-radius: 10px; " +
+                        "-fx-background-radius: 10px; " +
+                        "-fx-border-color: #FFA500; " +
+                        "-fx-border-width: 2px;"
         );
 
         // Effet de survol
         bouton.setOnMouseEntered(e ->
                 bouton.setStyle(
-                        "-fx-background-color: #d0d0d0; " +
-                                "-fx-text-fill: #333333; " +
-                                "-fx-font-size: 14px; " +
+                        "-fx-background-color: #FFA500; " +
+                                "-fx-text-fill: #8B4513; " +
+                                "-fx-font-size: 16px; " +
                                 "-fx-font-weight: bold; " +
-                                "-fx-border-radius: 5px; " +
-                                "-fx-background-radius: 5px; " +
-                                "-fx-border-color: #bbbbbb; " +
-                                "-fx-border-width: 1px;"
+                                "-fx-border-radius: 10px; " +
+                                "-fx-background-radius: 10px; " +
+                                "-fx-border-color: #FF8C00; " +
+                                "-fx-border-width: 2px;"
                 )
         );
 
         bouton.setOnMouseExited(e ->
                 bouton.setStyle(
-                        "-fx-background-color: #e0e0e0; " +
-                                "-fx-text-fill: #333333; " +
-                                "-fx-font-size: 14px; " +
+                        "-fx-background-color: #FFD700; " +
+                                "-fx-text-fill: #8B4513; " +
+                                "-fx-font-size: 16px; " +
                                 "-fx-font-weight: bold; " +
-                                "-fx-border-radius: 5px; " +
-                                "-fx-background-radius: 5px; " +
-                                "-fx-border-color: #cccccc; " +
-                                "-fx-border-width: 1px;"
+                                "-fx-border-radius: 10px; " +
+                                "-fx-background-radius: 10px; " +
+                                "-fx-border-color: #FFA500; " +
+                                "-fx-border-width: 2px;"
                 )
         );
 
@@ -139,40 +150,40 @@ public class SelectionProfilsVue {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);
         bouton.setStyle(
-                "-fx-background-color: #e0e0e0; " +
-                        "-fx-text-fill: #333333; " +
+                "-fx-background-color: #FFD700; " +
+                        "-fx-text-fill: #8B4513; " +
                         "-fx-font-size: 16px; " +
                         "-fx-font-weight: bold; " +
-                        "-fx-border-radius: 5px; " +
-                        "-fx-background-radius: 5px; " +
-                        "-fx-border-color: #cccccc; " +
-                        "-fx-border-width: 1px;"
+                        "-fx-border-radius: 10px; " +
+                        "-fx-background-radius: 10px; " +
+                        "-fx-border-color: #FFA500; " +
+                        "-fx-border-width: 2px;"
         );
 
         // Effet de survol
         bouton.setOnMouseEntered(e ->
                 bouton.setStyle(
-                        "-fx-background-color: #d0d0d0; " +
-                                "-fx-text-fill: #333333; " +
+                        "-fx-background-color: #FFA500; " +
+                                "-fx-text-fill: #8B4513; " +
                                 "-fx-font-size: 16px; " +
                                 "-fx-font-weight: bold; " +
-                                "-fx-border-radius: 5px; " +
-                                "-fx-background-radius: 5px; " +
-                                "-fx-border-color: #bbbbbb; " +
-                                "-fx-border-width: 1px;"
+                                "-fx-border-radius: 10px; " +
+                                "-fx-background-radius: 10px; " +
+                                "-fx-border-color: #FF8C00; " +
+                                "-fx-border-width: 2px;"
                 )
         );
 
         bouton.setOnMouseExited(e ->
                 bouton.setStyle(
-                        "-fx-background-color: #e0e0e0; " +
-                                "-fx-text-fill: #333333; " +
+                        "-fx-background-color: #FFD700; " +
+                                "-fx-text-fill: #8B4513; " +
                                 "-fx-font-size: 16px; " +
                                 "-fx-font-weight: bold; " +
-                                "-fx-border-radius: 5px; " +
-                                "-fx-background-radius: 5px; " +
-                                "-fx-border-color: #cccccc; " +
-                                "-fx-border-width: 1px;"
+                                "-fx-border-radius: 10px; " +
+                                "-fx-background-radius: 10px; " +
+                                "-fx-border-color: #FFA500; " +
+                                "-fx-border-width: 2px;"
                 )
         );
 

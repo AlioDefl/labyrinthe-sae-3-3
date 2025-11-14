@@ -6,8 +6,8 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
+import javafx.scene.image.Image;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
@@ -35,15 +35,25 @@ public class MenuBoutiqueVue {
         root.setSpacing(25);
         root.setAlignment(Pos.CENTER);
         root.setPadding(new Insets(40));
-        root.setStyle("-fx-background-color: #f8f8f8;");
+        
+        // Charger l'image d'arrière-plan
+        try {
+            Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
+            BackgroundSize bgSize = new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false, true);
+            BackgroundImage backgroundImage = new BackgroundImage(bgImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, bgSize);
+            root.setBackground(new Background(backgroundImage));
+        } catch (Exception e) {
+            root.setStyle("-fx-background-color: #87CEEB;");
+            e.printStackTrace();
+        }
 
         Label titre = new Label("Boutique");
-        titre.setFont(Font.font("Arial", FontWeight.BOLD, 30));
-        titre.setTextFill(Color.DARKBLUE);
+        titre.setFont(Font.font("Arial", FontWeight.BOLD, 40));
+        titre.setTextFill(Color.web("#FF1493")); // Rose Patrick
 
         Label argentLabel = new Label("Argent du joueur : " + joueur.getArgent() + " pièces");
-        argentLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
-        argentLabel.setTextFill(Color.DARKGRAY);
+        argentLabel.setFont(Font.font("Arial", FontWeight.BOLD, 18));
+        argentLabel.setTextFill(Color.web("#8B4513")); // Marron
 
         VBox articlesBox = new VBox();
         articlesBox.setSpacing(20);
@@ -53,35 +63,38 @@ public class MenuBoutiqueVue {
             HBox ligne = new HBox();
             ligne.setSpacing(25);
             ligne.setAlignment(Pos.CENTER);
-            ligne.setStyle("-fx-background-color: #eaeaea; -fx-padding: 10; -fx-border-radius: 8; -fx-background-radius: 8;");
+            ligne.setStyle("-fx-background-color: rgba(255, 255, 255, 0.7); -fx-padding: 15; -fx-border-radius: 10; -fx-background-radius: 10; -fx-border-color: #FFA500; -fx-border-width: 2px;");
 
             Label nom = new Label(article.getNom() + " - " + article.getPrix() + " pièces");
-            nom.setFont(Font.font("Arial", FontWeight.NORMAL, 15));
-            nom.setTextFill(Color.DARKSLATEGRAY);
+            nom.setFont(Font.font("Arial", FontWeight.BOLD, 16));
+            nom.setTextFill(Color.web("#8B4513")); // Marron
 
             Button acheter = new Button("Acheter");
             acheter.setFont(Font.font("Arial", FontWeight.BOLD, 14));
             acheter.setStyle(
-                    "-fx-background-color: #d0d0ff; " +
-                            "-fx-text-fill: #222; " +
-                            "-fx-border-color: #888; " +
-                            "-fx-border-radius: 6; " +
-                            "-fx-background-radius: 6;"
+                    "-fx-background-color: #FFD700; " +
+                            "-fx-text-fill: #8B4513; " +
+                            "-fx-border-color: #FFA500; " +
+                            "-fx-border-radius: 8px; " +
+                            "-fx-background-radius: 8px; " +
+                            "-fx-border-width: 2px;"
             );
 
             acheter.setOnMouseEntered(e -> acheter.setStyle(
-                    "-fx-background-color: #b0b0ff; " +
-                            "-fx-text-fill: #000; " +
-                            "-fx-border-color: #666; " +
-                            "-fx-border-radius: 6; " +
-                            "-fx-background-radius: 6;"
+                    "-fx-background-color: #FFA500; " +
+                            "-fx-text-fill: #8B4513; " +
+                            "-fx-border-color: #FF8C00; " +
+                            "-fx-border-radius: 8px; " +
+                            "-fx-background-radius: 8px; " +
+                            "-fx-border-width: 2px;"
             ));
             acheter.setOnMouseExited(e -> acheter.setStyle(
-                    "-fx-background-color: #d0d0ff; " +
-                            "-fx-text-fill: #222; " +
-                            "-fx-border-color: #888; " +
-                            "-fx-border-radius: 6; " +
-                            "-fx-background-radius: 6;"
+                    "-fx-background-color: #FFD700; " +
+                            "-fx-text-fill: #8B4513; " +
+                            "-fx-border-color: #FFA500; " +
+                            "-fx-border-radius: 8px; " +
+                            "-fx-background-radius: 8px; " +
+                            "-fx-border-width: 2px;"
             ));
 
             acheter.setOnAction(e -> {
@@ -101,25 +114,28 @@ public class MenuBoutiqueVue {
         Button retourButton = new Button("Retour");
         retourButton.setFont(Font.font("Arial", FontWeight.BOLD, 16));
         retourButton.setStyle(
-                "-fx-background-color: #e0e0e0; " +
-                        "-fx-text-fill: #333; " +
-                        "-fx-border-color: #bbb; " +
-                        "-fx-border-radius: 6; " +
-                        "-fx-background-radius: 6;"
+                "-fx-background-color: #FFD700; " +
+                        "-fx-text-fill: #8B4513; " +
+                        "-fx-border-color: #FFA500; " +
+                        "-fx-border-radius: 10px; " +
+                        "-fx-background-radius: 10px; " +
+                        "-fx-border-width: 2px;"
         );
         retourButton.setOnMouseEntered(e -> retourButton.setStyle(
-                "-fx-background-color: #d0d0d0; " +
-                        "-fx-text-fill: #111; " +
-                        "-fx-border-color: #999; " +
-                        "-fx-border-radius: 6; " +
-                        "-fx-background-radius: 6;"
+                "-fx-background-color: #FFA500; " +
+                        "-fx-text-fill: #8B4513; " +
+                        "-fx-border-color: #FF8C00; " +
+                        "-fx-border-radius: 10px; " +
+                        "-fx-background-radius: 10px; " +
+                        "-fx-border-width: 2px;"
         ));
         retourButton.setOnMouseExited(e -> retourButton.setStyle(
-                "-fx-background-color: #e0e0e0; " +
-                        "-fx-text-fill: #333; " +
-                        "-fx-border-color: #bbb; " +
-                        "-fx-border-radius: 6; " +
-                        "-fx-background-radius: 6;"
+                "-fx-background-color: #FFD700; " +
+                        "-fx-text-fill: #8B4513; " +
+                        "-fx-border-color: #FFA500; " +
+                        "-fx-border-radius: 10px; " +
+                        "-fx-background-radius: 10px; " +
+                        "-fx-border-width: 2px;"
         ));
         retourButton.setOnAction(e -> appManager.afficherSelectionMode());
 
