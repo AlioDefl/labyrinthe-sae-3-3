@@ -9,6 +9,7 @@ fr/univlille/iut/SAE/labyrinthe/modele/ModeLibre.class
 fr/univlille/iut/SAE/labyrinthe/vue/JeuObservateur.class
 fr/univlille/iut/SAE/labyrinthe/vue/SelectionProfilsVue.class
 fr/univlille/iut/SAE/labyrinthe/vue/defisVue.class
+fr/univlille/iut/SAE/labyrinthe/modele/Teleporteur.class
 fr/univlille/iut/SAE/labyrinthe/modele/Labyrinthe.class
 fr/univlille/iut/SAE/labyrinthe/vue/MenuPrincipalVue.class
 fr/univlille/iut/SAE/labyrinthe/modele/ModeProgression.class

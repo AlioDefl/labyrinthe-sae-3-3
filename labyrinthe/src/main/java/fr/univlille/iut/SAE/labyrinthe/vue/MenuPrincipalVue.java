@@ -5,6 +5,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -54,11 +55,19 @@ public class MenuPrincipalVue {
         connectedAsLabel.setTextFill(Color.web("#8B4513")); // Marron
 
         // Titre principal - Style Bob l'Éponge
-        Label titre = new Label("Labyrinthe");
+
+        //ON met une image pour le titre
+        Image Timage = new Image(getClass().getResourceAsStream("/images/textemenu.png"));
+        ImageView view = new ImageView(Timage) ;
+        view.setFitWidth(500);
+        view.setPreserveRatio(true);
+
+
+        /*Label titre = new Label("Labyrinthe");
         titre.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, 80)); // Police amusante et plus grande
         titre.setTextFill(Color.web("#FFD700")); // Jaune vif de Bob l'Éponge
         titre.setStyle("-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 10, 0, 0, 2);"); // Ombre pour plus de relief
-
+        */
         // Boutons du menu
         Button jouerButton = creerBouton("Jouer", 400, 50);
         Button seConnecterButton = creerBouton("Se connecter / Créer nouveau profil", 400, 50);
@@ -70,7 +79,7 @@ public class MenuPrincipalVue {
         quitterButton.setOnAction(e -> appManager.quitterApplication());
 
         // Ajouter tous les éléments au VBox
-        root.getChildren().addAll(titre, jouerButton, seConnecterButton, quitterButton, connectedAsLabel);
+        root.getChildren().addAll(view, jouerButton, seConnecterButton, quitterButton, connectedAsLabel);
 
         // Créer la scène principale avec les dimensions de la fenêtre
         this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
@@ -87,7 +96,7 @@ public class MenuPrincipalVue {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);
         bouton.setStyle(
-                "-fx-background-color: #FFD700; " +
+                "-fx-background-color: #f8ec62; " +
                         "-fx-text-fill: #8B4513; " +
                         "-fx-font-size: 18px; " +
                         "-fx-font-weight: bold; " +
@@ -100,7 +109,7 @@ public class MenuPrincipalVue {
         // Effet de survol : couleur orange vif
         bouton.setOnMouseEntered(e ->
                 bouton.setStyle(
-                        "-fx-background-color: #FFA500; " +
+                        "-fx-background-color: #f8ec62; " +
                                 "-fx-text-fill: #8B4513; " +
                                 "-fx-font-size: 18px; " +
                                 "-fx-font-weight: bold; " +
