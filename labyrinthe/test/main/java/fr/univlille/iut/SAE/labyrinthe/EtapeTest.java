@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.ArrayList;
 
 
-class DefiSimuleTest {
+class EtapeTest {
 
     private Etape etape;
     private Defi defi1;
