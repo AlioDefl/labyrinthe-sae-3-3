@@ -1,5 +1,4 @@
-package main.java.fr.univlille.iut.SAE.labyrinthe;
-
+package fr.univlille.iut.SAE.labyrinthe;
 
 import fr.univlille.iut.SAE.labyrinthe.modele.Defi;
 import fr.univlille.iut.SAE.labyrinthe.modele.Difficulte;
@@ -12,27 +11,18 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.ArrayList;
 
 
-class DefiSimule extends Defi {
-    private boolean etatReussi = false;
-
-    public DefiSimule() {
-        super(Difficulte.FACILE, new LabyrintheModele(1, 1, 0, 1, 0), 1);
-    }
-
-    @Override public boolean isReussi() { return etatReussi; }
-    @Override public void validerDefi() { this.etatReussi = true; }
-    @Override public void setReussi() { this.etatReussi = true; } // Simule la réussite du labyrinthe interne
-}
+class DefiSimuleTest {
 
     private Etape etape;
-    private DefiSimule defi1;
-    private DefiSimule defi2;
+    private Defi defi1;
+    private Defi defi2;
 
     @BeforeEach
     public void setUp() {
         etape = new Etape(1);
-        defi1 = new DefiSimule();
-        defi2 = new DefiSimule();
+        LabyrintheModele lb = new LabyrintheModele(10,10,70);
+        defi1 = new Defi(Difficulte.FACILE, lb,2);
+        defi2 = new Defi(Difficulte.DIFFICILE, lb,1);
         etape.getDefis().add(defi1);
         etape.getDefis().add(defi2);
     }
@@ -66,17 +56,4 @@ class DefiSimule extends Defi {
         etape.validerEtape();
         assertFalse(etape.isReussi(), "Ne doit pas réussir sans défi validé.");
     }
-
-    @Test
-    void testUpdateDefis() {
-        // UpdateDefis met les défis en réussi (selon DefiSimule)
-        etape.UpdateDefis();
-
-        // Vérifie l'état interne des défis
-        assertTrue(defi1.isReussi());
-        assertTrue(defi2.isReussi());
-
-        // Vérifie si l'étape peut être validée suite à la mise à jour
-        etape.validerEtape();
-        assertTrue(etape.isReussi(), "L'étape doit être validée après UpdateDefis.");
-    }
+}

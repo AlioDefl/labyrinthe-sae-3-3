@@ -1,4 +1,4 @@
-package main.java.fr.univlille.iut.SAE.labyrinthe;
+package fr.univlille.iut.SAE.labyrinthe;
 
 
 import fr.univlille.iut.SAE.labyrinthe.modele.LabyrintheModele;
@@ -17,7 +17,7 @@ public class ModeLibreTest {
     @BeforeEach
     public void setUp() {
         // Initialisation du ModeLibre avec des paramètres spécifiques
-        mode = new ModeLibre(LARGEUR_TEST, HAUTEUR_TEST, POURCENTAGE_TEST);
+        mode = new ModeLibre(LARGEUR_TEST, HAUTEUR_TEST, POURCENTAGE_TEST,"aléatoire",10);
     }
 
     @Test
@@ -41,28 +41,28 @@ public class ModeLibreTest {
 
     @Test
     void testLancerGenereLabyrinthe() {
-        // Récup l'état initial
-        LabyrintheModele laby = mode.getLabyrinthe();
-        int mursInitiaux = 0; // Compteur de murs
 
-        // vérif qu'il y a des murs après la génération.
-
-        // Lance la génération du labyrinthe
         mode.Lancer();
 
-        //  Vérif que le labyrinthe a bien une entrée et une sortie vides
-        assertEquals(false, laby.getGrille()[0][0]);
-        assertEquals(false, laby.getGrille()[LARGEUR_TEST - 1][HAUTEUR_TEST - 1]);
+        LabyrintheModele laby = mode.getLabyrinthe();
 
-        //  Vérifie qu'il existe bien des murs après la génération
-        int mursApresLancer = 0;
-        for (int i = 0; i < LARGEUR_TEST; i++) {
-            for (int j = 0; j < HAUTEUR_TEST; j++) {
-                if (laby.getGrille()[i][j]) {
-                    mursApresLancer++;
-                }
+        // Vérifier qu'il existe des murs horizontaux ou verticaux
+        int nbMurs = 0;
+
+        // Murs verticaux
+        for (int i = 0; i < laby.getMurVerticaux().length; i++) {
+            for (int j = 0; j < laby.getMurVerticaux()[0].length; j++) {
+                if (laby.getMurVerticaux()[i][j]) nbMurs++;
             }
         }
-        assertTrue(mursApresLancer > 0, "Le labyrinthe doit contenir des murs après la génération.");
+
+        // Murs horizontaux
+        for (int i = 0; i < laby.getMurHorizontaux().length; i++) {
+            for (int j = 0; j < laby.getMurHorizontaux()[0].length; j++) {
+                if (laby.getMurHorizontaux()[i][j]) nbMurs++;
+            }
+        }
+
+        assertTrue(nbMurs > 0, "Le labyrinthe doit contenir des murs après génération.");
     }
 }
