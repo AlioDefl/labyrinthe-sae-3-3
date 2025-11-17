@@ -24,8 +24,6 @@ class DefiSimule extends Defi {
     @Override public void setReussi() { this.etatReussi = true; } // Simule la réussite du labyrinthe interne
 }
 
-public class EtapeTest {
-
     private Etape etape;
     private DefiSimule defi1;
     private DefiSimule defi2;
@@ -82,4 +80,3 @@ public class EtapeTest {
         etape.validerEtape();
         assertTrue(etape.isReussi(), "L'étape doit être validée après UpdateDefis.");
     }
-}
