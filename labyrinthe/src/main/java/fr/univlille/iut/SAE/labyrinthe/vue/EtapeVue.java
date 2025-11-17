@@ -1,11 +1,11 @@
 package fr.univlille.iut.SAE.labyrinthe.vue;
 
-import fr.univlille.iut.SAE.labyrinthe.modele.ModeProgression;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
+import javafx.scene.image.Image;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
@@ -38,30 +38,34 @@ public class EtapeVue {
     private void creerInterface() {
         // conteneur principal vertical
         VBox root = new VBox();
+        
+        // Charger l'image d'arrière-plan
+        try {
+            Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
+            BackgroundSize bgSize = new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false, true);
+            BackgroundImage backgroundImage = new BackgroundImage(bgImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, bgSize);
+            root.setBackground(new Background(backgroundImage));
+        } catch (Exception e) {
+            root.setStyle("-fx-background-color: #87CEEB;");
+            e.printStackTrace();
+        }
 
         // affichage du joueur actuel
         Label joueurLabel = new Label("Joueur : " + appManager.getJoueurActuel().getNom());
-        joueurLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
-        joueurLabel.setTextFill(Color.BLUE);
+        joueurLabel.setFont(Font.font("Arial", FontWeight.BOLD, 18));
+        joueurLabel.setTextFill(Color.web("#8B4513")); // Marron
         root.getChildren().addAll(joueurLabel);
 
         // titre de la vue
         Label titre = new Label("Choisissez une étape");
-        titre.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
+        titre.setFont(Font.font("Arial", FontWeight.BOLD, 36));
+        titre.setTextFill(Color.web("#FF1493")); // Rose Patrick
         root.getChildren().add(titre);
 
         // boutons pour chaque étape
-        Button etape1Button = new Button("Étape 1");
-        Button etape2Button = new Button("Étape 2");
-        Button etape3Button = new Button("Étape 3");
-
-        // taille des boutons
-        etape1Button.setPrefWidth(200);
-        etape1Button.setPrefHeight(60);
-        etape2Button.setPrefWidth(200);
-        etape2Button.setPrefHeight(60);
-        etape3Button.setPrefWidth(200);
-        etape3Button.setPrefHeight(60);
+        Button etape1Button = creerBouton("Étape 1", 250, 60);
+        Button etape2Button = creerBouton("Étape 2", 250, 60);
+        Button etape3Button = creerBouton("Étape 3", 250, 60);
 
         // actions au clic sur chaque bouton
         etape1Button.setOnAction(e -> { appManager.afficherDefi(1); });
@@ -69,24 +73,58 @@ public class EtapeVue {
         etape3Button.setOnAction(e -> { appManager.afficherDefi(3); });
 
         // bouton pour revenir au menu précédent
-        Button backButton = new Button("Retour au menu précédent");
-        backButton.setPrefWidth(200);
-        backButton.setOnAction(e -> {
-            appManager.afficherModeProgression();
-            if (!appManager.getJoueurActuel().getNom().equals("invité") && appManager.getModeDeJeu() instanceof ModeProgression) {
-                appManager.saveGame();
-            }
-        });
-
-        backButton.setStyle("-fx-background-color: #3498db;");
+        Button backButton = creerBouton("Retour au menu précédent", 250, 50);
+        backButton.setOnAction(e -> { appManager.afficherModeProgression(); });
 
         // ajout des boutons au conteneur
         root.getChildren().addAll(etape1Button, etape2Button, etape3Button, backButton);
-        root.setSpacing(10);
+        root.setSpacing(20);
         root.setAlignment(Pos.CENTER);
 
         // création de la scène avec les dimensions de l'application
         scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
+    }
+
+    /**
+     * Crée un bouton stylisé Bob l'Éponge.
+     */
+    private Button creerBouton(String texte, double largeur, double hauteur) {
+        Button bouton = new Button(texte);
+        bouton.setPrefSize(largeur, hauteur);
+        bouton.setStyle(
+                "-fx-background-color: #FFD700; " +
+                        "-fx-text-fill: #8B4513; " +
+                        "-fx-font-size: 16px; " +
+                        "-fx-font-weight: bold; " +
+                        "-fx-border-radius: 10px; " +
+                        "-fx-background-radius: 10px; " +
+                        "-fx-border-color: #FFA500; " +
+                        "-fx-border-width: 3px;"
+        );
+
+        bouton.setOnMouseEntered(e -> bouton.setStyle(
+                "-fx-background-color: #FFA500; " +
+                        "-fx-text-fill: #8B4513; " +
+                        "-fx-font-size: 16px; " +
+                        "-fx-font-weight: bold; " +
+                        "-fx-border-radius: 10px; " +
+                        "-fx-background-radius: 10px; " +
+                        "-fx-border-color: #FF8C00; " +
+                        "-fx-border-width: 3px;"
+        ));
+
+        bouton.setOnMouseExited(e -> bouton.setStyle(
+                "-fx-background-color: #FFD700; " +
+                        "-fx-text-fill: #8B4513; " +
+                        "-fx-font-size: 16px; " +
+                        "-fx-font-weight: bold; " +
+                        "-fx-border-radius: 10px; " +
+                        "-fx-background-radius: 10px; " +
+                        "-fx-border-color: #FFA500; " +
+                        "-fx-border-width: 3px;"
+        ));
+
+        return bouton;
     }
 
     public Scene getScene() {

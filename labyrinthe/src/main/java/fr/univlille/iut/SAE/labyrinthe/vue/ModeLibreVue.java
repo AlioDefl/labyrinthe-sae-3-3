@@ -9,9 +9,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
 // --- DEBUT MODIF ---
-import javafx.scene.layout.HBox;
-// --- FIN MODIF ---
-import javafx.scene.layout.VBox;
+import javafx.scene.image.Image;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
@@ -51,16 +50,26 @@ public class ModeLibreVue {
         VBox root = new VBox();
         root.setSpacing(20);
         root.setAlignment(Pos.CENTER);
-        root.setStyle("-fx-background-color: #f0f0f0;");
+        
+        // Charger l'image d'arrière-plan
+        try {
+            Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
+            BackgroundSize bgSize = new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false, true);
+            BackgroundImage backgroundImage = new BackgroundImage(bgImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, bgSize);
+            root.setBackground(new Background(backgroundImage));
+        } catch (Exception e) {
+            root.setStyle("-fx-background-color: #87CEEB;");
+            e.printStackTrace();
+        }
 
         // Titre
         Label titre = new Label("Mode libre");
-        titre.setFont(Font.font("Arial", FontWeight.BOLD, 24));
-        titre.setTextFill(Color.DARKGRAY);
+        titre.setFont(Font.font("Arial", FontWeight.BOLD, 36));
+        titre.setTextFill(Color.web("#FF1493")); // Rose Patrick
 
         Label typeTitre = new Label("Choisissez le type de labyrinthe");
-        typeTitre.setFont(Font.font("Arial", FontWeight.BOLD, 18));
-        typeTitre.setTextFill(Color.DARKGRAY);
+        typeTitre.setFont(Font.font("Arial", FontWeight.BOLD, 20));
+        typeTitre.setTextFill(Color.web("#8B4513")); // Marron
 
         HBox typeContainer = new HBox(10);
         typeContainer.setAlignment(Pos.CENTER);
@@ -82,18 +91,19 @@ public class ModeLibreVue {
         longueurContainer.setSpacing(5);
         longueurContainer.setAlignment(Pos.CENTER);
         Label longueurLabel = new Label("Longueur :");
-        longueurLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
-        longueurLabel.setTextFill(Color.DARKGRAY);
+        longueurLabel.setFont(Font.font("Arial", FontWeight.BOLD, 18));
+        longueurLabel.setTextFill(Color.web("#8B4513")); // Marron
         longueurField = new TextField();
         longueurField.setPromptText("XXX");
-        longueurField.setPrefSize(150, 35);
+        longueurField.setPrefSize(180, 40);
         longueurField.setStyle(
-                "-fx-font-size: 14px; " +
-                        "-fx-border-radius: 5px; " +
-                        "-fx-background-radius: 5px; " +
-                        "-fx-border-color: #cccccc; " +
-                        "-fx-border-width: 1px; " +
-                        "-fx-padding: 5px;"
+                "-fx-font-size: 16px; " +
+                        "-fx-border-radius: 8px; " +
+                        "-fx-background-radius: 8px; " +
+                        "-fx-border-color: #FFA500; " +
+                        "-fx-border-width: 2px; " +
+                        "-fx-padding: 8px; " +
+                        "-fx-background-color: white;"
         );
         longueurContainer.getChildren().addAll(longueurLabel, longueurField);
 
@@ -102,18 +112,19 @@ public class ModeLibreVue {
         largeurContainer.setSpacing(5);
         largeurContainer.setAlignment(Pos.CENTER);
         Label largeurLabel = new Label("Largeur :");
-        largeurLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
-        largeurLabel.setTextFill(Color.DARKGRAY);
+        largeurLabel.setFont(Font.font("Arial", FontWeight.BOLD, 18));
+        largeurLabel.setTextFill(Color.web("#8B4513")); // Marron
         largeurField = new TextField();
         largeurField.setPromptText("XXX");
-        largeurField.setPrefSize(150, 35);
+        largeurField.setPrefSize(180, 40);
         largeurField.setStyle(
-                "-fx-font-size: 14px; " +
-                        "-fx-border-radius: 5px; " +
-                        "-fx-background-radius: 5px; " +
-                        "-fx-border-color: #cccccc; " +
-                        "-fx-border-width: 1px; " +
-                        "-fx-padding: 5px;"
+                "-fx-font-size: 16px; " +
+                        "-fx-border-radius: 8px; " +
+                        "-fx-background-radius: 8px; " +
+                        "-fx-border-color: #FFA500; " +
+                        "-fx-border-width: 2px; " +
+                        "-fx-padding: 8px; " +
+                        "-fx-background-color: white;"
         );
         largeurContainer.getChildren().addAll(largeurLabel, largeurField);
 
@@ -128,8 +139,8 @@ public class ModeLibreVue {
         pourcentageContainer.setSpacing(5);
         pourcentageContainer.setAlignment(Pos.CENTER);
         Label pourcentageTitreLabel = new Label("Pourcentage de murs (Aléatoire) :");
-        pourcentageTitreLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
-        pourcentageTitreLabel.setTextFill(Color.DARKGRAY);
+        pourcentageTitreLabel.setFont(Font.font("Arial", FontWeight.BOLD, 18));
+        pourcentageTitreLabel.setTextFill(Color.web("#8B4513")); // Marron
         pourcentageSlider = new Slider(50, 100, 75); // Valeur initiale modifiée à 75%
         pourcentageSlider.setShowTickLabels(true);
         pourcentageSlider.setShowTickMarks(true);
@@ -155,18 +166,19 @@ public class ModeLibreVue {
         VBox distanceContainer = new VBox(5);
         distanceContainer.setAlignment(Pos.CENTER);
         Label distanceLabel = new Label("Distance min Entrée/Sortie (Parfait) :");
-        distanceLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
-        distanceLabel.setTextFill(Color.DARKGRAY);
+        distanceLabel.setFont(Font.font("Arial", FontWeight.BOLD, 18));
+        distanceLabel.setTextFill(Color.web("#8B4513")); // Marron
         distanceMinField = new TextField();
         distanceMinField.setPromptText("distance min");
-        distanceMinField.setPrefSize(150, 35);
+        distanceMinField.setPrefSize(180, 40);
         distanceMinField.setStyle(
-                "-fx-font-size: 14px; " +
-                        "-fx-border-radius: 5px; " +
-                        "-fx-background-radius: 5px; " +
-                        "-fx-border-color: #cccccc; " +
-                        "-fx-border-width: 1px; " +
-                        "-fx-padding: 5px;"
+                "-fx-font-size: 16px; " +
+                        "-fx-border-radius: 8px; " +
+                        "-fx-background-radius: 8px; " +
+                        "-fx-border-color: #FFA500; " +
+                        "-fx-border-width: 2px; " +
+                        "-fx-padding: 8px; " +
+                        "-fx-background-color: white;"
         );
         parfaitSettings.getChildren().add(distanceContainer);
         distanceContainer.getChildren().addAll(distanceLabel, distanceMinField);
@@ -230,15 +242,16 @@ public class ModeLibreVue {
      */
     private Button creerBoutonType(String texte, double largeur) {
         Button bouton = new Button(texte);
-        bouton.setPrefSize(largeur, 35);
+        bouton.setPrefSize(largeur, 45);
         bouton.setStyle(
-                "-fx-background-color: #e0e0e0; " +
-                        "-fx-text-fill: #333333; " +
-                        "-fx-font-size: 14px; " +
-                        "-fx-border-radius: 5px; " +
-                        "-fx-background-radius: 5px; " +
-                        "-fx-border-color: #cccccc; " +
-                        "-fx-border-width: 1px;"
+                "-fx-background-color: #FFD700; " +
+                        "-fx-text-fill: #8B4513; " +
+                        "-fx-font-size: 16px; " +
+                        "-fx-font-weight: bold; " +
+                        "-fx-border-radius: 8px; " +
+                        "-fx-background-radius: 8px; " +
+                        "-fx-border-color: #FFA500; " +
+                        "-fx-border-width: 2px;"
         );
         return bouton;
     }
@@ -254,15 +267,15 @@ public class ModeLibreVue {
             aleatoireSettings.setManaged(true);
             parfaitSettings.setVisible(false);
             parfaitSettings.setManaged(false);
-            typeAleatoireButton.setStyle("-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;");
-            typeParfaitButton.setStyle("-fx-background-color: #e0e0e0; -fx-text-fill: #333333; -fx-font-weight: normal;");
+            typeAleatoireButton.setStyle("-fx-background-color: #FFA500; -fx-text-fill: #8B4513; -fx-font-weight: bold; -fx-border-color: #FF8C00; -fx-border-width: 2px; -fx-border-radius: 8px; -fx-background-radius: 8px;");
+            typeParfaitButton.setStyle("-fx-background-color: #FFD700; -fx-text-fill: #8B4513; -fx-font-weight: bold; -fx-border-color: #FFA500; -fx-border-width: 2px; -fx-border-radius: 8px; -fx-background-radius: 8px;");
         } else {
             aleatoireSettings.setVisible(false);
             aleatoireSettings.setManaged(false);
             parfaitSettings.setVisible(true);
             parfaitSettings.setManaged(true);
-            typeAleatoireButton.setStyle("-fx-background-color: #e0e0e0; -fx-text-fill: #333333; -fx-font-weight: normal;");
-            typeParfaitButton.setStyle("-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;");
+            typeAleatoireButton.setStyle("-fx-background-color: #FFD700; -fx-text-fill: #8B4513; -fx-font-weight: bold; -fx-border-color: #FFA500; -fx-border-width: 2px; -fx-border-radius: 8px; -fx-background-radius: 8px;");
+            typeParfaitButton.setStyle("-fx-background-color: #FFA500; -fx-text-fill: #8B4513; -fx-font-weight: bold; -fx-border-color: #FF8C00; -fx-border-width: 2px; -fx-border-radius: 8px; -fx-background-radius: 8px;");
         }
     }
     // --- FIN MODIF ---
@@ -273,43 +286,42 @@ public class ModeLibreVue {
      */
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
-        // ... (reste inchangé)
         bouton.setPrefSize(largeur, hauteur);
         bouton.setStyle(
-                "-fx-background-color: #e0e0e0; " +
-                        "-fx-text-fill: #333333; " +
+                "-fx-background-color: #FFD700; " +
+                        "-fx-text-fill: #8B4513; " +
                         "-fx-font-size: 16px; " +
                         "-fx-font-weight: bold; " +
-                        "-fx-border-radius: 5px; " +
-                        "-fx-background-radius: 5px; " +
-                        "-fx-border-color: #cccccc; " +
-                        "-fx-border-width: 1px;"
+                        "-fx-border-radius: 10px; " +
+                        "-fx-background-radius: 10px; " +
+                        "-fx-border-color: #FFA500; " +
+                        "-fx-border-width: 2px;"
         );
 
         // Effet de survol
         bouton.setOnMouseEntered(e ->
                 bouton.setStyle(
-                        "-fx-background-color: #d0d0d0; " +
-                                "-fx-text-fill: #333333; " +
+                        "-fx-background-color: #FFA500; " +
+                                "-fx-text-fill: #8B4513; " +
                                 "-fx-font-size: 16px; " +
                                 "-fx-font-weight: bold; " +
-                                "-fx-border-radius: 5px; " +
-                                "-fx-background-radius: 5px; " +
-                                "-fx-border-color: #bbbbbb; " +
-                                "-fx-border-width: 1px;"
+                                "-fx-border-radius: 10px; " +
+                                "-fx-background-radius: 10px; " +
+                                "-fx-border-color: #FF8C00; " +
+                                "-fx-border-width: 2px;"
                 )
         );
 
         bouton.setOnMouseExited(e ->
                 bouton.setStyle(
-                        "-fx-background-color: #e0e0e0; " +
-                                "-fx-text-fill: #333333; " +
+                        "-fx-background-color: #FFD700; " +
+                                "-fx-text-fill: #8B4513; " +
                                 "-fx-font-size: 16px; " +
                                 "-fx-font-weight: bold; " +
-                                "-fx-border-radius: 5px; " +
-                                "-fx-background-radius: 5px; " +
-                                "-fx-border-color: #cccccc; " +
-                                "-fx-border-width: 1px;"
+                                "-fx-border-radius: 10px; " +
+                                "-fx-background-radius: 10px; " +
+                                "-fx-border-color: #FFA500; " +
+                                "-fx-border-width: 2px;"
                 )
         );
 
