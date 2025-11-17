@@ -68,13 +68,9 @@ public class ModeProgression implements ModeDeJeu, Serializable {
                 int idx = Math.max(0, Math.min(Difficulte.values().length - 1, numeroDefi - 1));
                 Defi defi = new Defi(
                         Difficulte.getDifficulte(idx),
-                        new LabyrintheModele(largeur, hauteur, pourcentageMurs, etapeCourante, idx), etapeCourante
+                        new LabyrintheAleatoire(largeur, hauteur, pourcentageMurs, etapeCourante, idx), etapeCourante
                 );
-                if(etapeCourante <=3){
-                    defi.getLabyrinthe().genererLaby();
-                }else{
-                    defi.getLabyrinthe().genererParfait();
-                }
+
 
                 etapeEnCours.getDefis().add(defi);
             }
