@@ -420,7 +420,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         VBox statsContainer = new VBox();
         statsContainer.setSpacing(20);
         statsContainer.setAlignment(Pos.CENTER);
-        statsContainer.setPrefWidth(200);
+        statsContainer.setPrefWidth(250);
         statsContainer.setStyle("-fx-background-color: rgba(255, 255, 255, 0.8); -fx-padding: 15px; -fx-background-radius: 10px;");
 
         Label statsTitre = new Label("Vos stats");
