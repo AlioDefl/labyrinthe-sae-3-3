@@ -137,7 +137,10 @@ public class MenuBoutiqueVue {
                         "-fx-background-radius: 10px; " +
                         "-fx-border-width: 2px;"
         ));
-        retourButton.setOnAction(e -> appManager.afficherSelectionMode());
+        retourButton.setOnAction(e -> {
+            appManager.saveGame(); // permet de sauvegarder l'inventaire du joueur
+            appManager.afficherSelectionMode();
+        });
 
         root.getChildren().addAll(titre, argentLabel, articlesBox, retourButton);
 
