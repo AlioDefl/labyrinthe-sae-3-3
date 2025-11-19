@@ -38,7 +38,7 @@ public class EtapeVue {
     private void creerInterface() {
         // conteneur principal vertical
         VBox root = new VBox();
-        
+
         // Charger l'image d'arrière-plan
         try {
             Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
@@ -78,13 +78,27 @@ public class EtapeVue {
         etape5Button.setOnAction(e -> { appManager.afficherDefi(5); });
         etape6Button.setOnAction(e -> { appManager.afficherDefi(6); });
 
+        // Création de la grille 2x3 pour les étapes
+        GridPane gridPane = new GridPane();
+        gridPane.setAlignment(Pos.CENTER);
+        gridPane.setHgap(20); // espacement horizontal entre les colonnes
+        gridPane.setVgap(20); // espacement vertical entre les lignes
+
+        // Ajout des boutons dans la grille (colonne, ligne)
+        gridPane.add(etape1Button, 0, 0); // colonne 0, ligne 0
+        gridPane.add(etape2Button, 1, 0); // colonne 1, ligne 0
+        gridPane.add(etape3Button, 0, 1); // colonne 0, ligne 1
+        gridPane.add(etape4Button, 1, 1); // colonne 1, ligne 1
+        gridPane.add(etape5Button, 0, 2); // colonne 0, ligne 2
+        gridPane.add(etape6Button, 1, 2); // colonne 1, ligne 2
+
         // bouton pour revenir au menu précédent
         Button backButton = creerBouton("Retour au menu précédent", 250, 50);
         backButton.setOnAction(e -> { appManager.afficherModeProgression(); });
 
-        // ajout des boutons au conteneur
-        root.getChildren().addAll(etape1Button, etape2Button, etape3Button, etape4Button, etape5Button, etape6Button, backButton);
-        root.setSpacing(20);
+        // ajout de la grille et du bouton retour au conteneur principal
+        root.getChildren().addAll(gridPane, backButton);
+        root.setSpacing(30);
         root.setAlignment(Pos.CENTER);
 
         // création de la scène avec les dimensions de l'application
