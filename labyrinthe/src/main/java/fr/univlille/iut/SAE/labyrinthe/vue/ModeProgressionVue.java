@@ -64,17 +64,17 @@ public class ModeProgressionVue {
         // Actions des boutons
         nouvellePartieButton.setOnAction(e -> appManager.afficherNouvellePartie());
 
-        // CORRIGÉ : Continuer charge la sauvegarde ET affiche les étapes
+        //Continuer charge la sauvegarde ET reprend le défi en cours
         continuerButton.setOnAction(e -> {
             String nomJoueur = appManager.getJoueurActuel().getNom();
 
             // Charger la partie si elle existe
             if (appManager.hasSave(nomJoueur)) {
                 appManager.chargerPartie(nomJoueur);
-                // Après chargement, afficher les étapes pour continuer
-                appManager.afficherEtapes();
+                // Reprendre le défi en cours avec la position sauvegardée
+                appManager.continuerDefiEnCours();
             } else {
-                System.out.println("Aucune sauvegarde trouvée");
+                System.out.println("⚠️ Aucune sauvegarde trouvée");
                 appManager.afficherEtapes();
             }
         });

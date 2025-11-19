@@ -92,8 +92,8 @@ public class AppManager extends Application implements Serializable {
 
     //Afficher les defis d'une etapes
     public void afficherDefi(int etape) {
-        defisVue defisVue = new defisVue(this, etape);
-        changerScene(defisVue.getScene());
+        DefisVue DefisVue = new DefisVue(this, etape);
+        changerScene(DefisVue.getScene());
     }
     
     /**
@@ -241,6 +241,27 @@ public class AppManager extends Application implements Serializable {
      */
     public boolean hasSave(String nomJoueur) {
         return SauvegardeManager.hasSave(nomJoueur);
+    }
+
+    /**
+     * Continue le dernier défi en cours (avec sa position sauvegardée).
+     * Utilisé lors du chargement d'une partie.
+     */
+    public void continuerDefiEnCours() {
+        if (modeDeJeu instanceof ModeProgression) {
+            ModeProgression mode = (ModeProgression) modeDeJeu;
+            LabyrintheModele labyrinthe = mode.getLabyrintheActuel();
+
+            if (labyrinthe != null) {
+                System.out.println("🎮 Reprise du défi en cours - Position du joueur : " +
+                        labyrinthe.getPositionJoueur().getX() + "," +
+                        labyrinthe.getPositionJoueur().getY());
+                afficherJeu(labyrinthe);
+            } else {
+                System.out.println("⚠️ Aucun labyrinthe en cours, affichage des étapes");
+                afficherEtapes();
+            }
+        }
     }
 
 

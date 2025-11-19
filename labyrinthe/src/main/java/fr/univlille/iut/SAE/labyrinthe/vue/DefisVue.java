@@ -1,8 +1,6 @@
 package fr.univlille.iut.SAE.labyrinthe.vue;
 
-import fr.univlille.iut.SAE.labyrinthe.modele.Defi;
-import fr.univlille.iut.SAE.labyrinthe.modele.Difficulte;
-import fr.univlille.iut.SAE.labyrinthe.modele.LabyrintheModele;
+import fr.univlille.iut.SAE.labyrinthe.modele.*;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -17,12 +15,10 @@ import java.util.List;
 
 /**
  * Vue affichant la liste des défis pour une étape donnée.
- * <p>
  * Chaque défi est représenté par un bouton indiquant son nom et son état de réussite.
  * L'utilisateur peut sélectionner un défi pour commencer à jouer.
- * </p>
- */
-public class defisVue {
+ **/
+public class DefisVue {
     private Scene scene; // scène principale de la vue
     AppManager appManager; // référence au gestionnaire principal de l'application
     int etape; // numéro de l'étape sélectionnée
@@ -31,9 +27,9 @@ public class defisVue {
      * Constructeur de la vue.
      *
      * @param appManager référence au gestionnaire principal
-     * @param etape numéro de l'étape pour laquelle afficher les défis
+     * @param etape      numéro de l'étape pour laquelle afficher les défis
      */
-    public defisVue(AppManager appManager, int etape) {
+    public DefisVue(AppManager appManager, int etape) {
         this.appManager = appManager;
         this.etape = etape;
         creerInterface();
@@ -48,20 +44,15 @@ public class defisVue {
             System.err.println("Erreur : Le mode de jeu n'est pas défini !");
             return;
         }
-        
+
         // récupération de la liste des défis pour l'étape
-        List<Defi> defis = appManager.getModeDeJeu().getEtape(etape).getDefis();
-        
-        if (defis == null || defis.isEmpty()) {
-            System.err.println("Erreur : Aucun défi trouvé pour l'étape " + etape);
-            return;
-        }
+        List<Defi> defis = appManager.getModeDeJeu().getEtapes().get(etape - 1).getDefis();
 
         // conteneur principal vertical
         VBox root = new VBox();
         root.setSpacing(20);
         root.setAlignment(Pos.CENTER);
-        
+
         // Charger l'image d'arrière-plan
         try {
             Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
@@ -69,68 +60,64 @@ public class defisVue {
             BackgroundImage backgroundImage = new BackgroundImage(bgImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, bgSize);
             root.setBackground(new Background(backgroundImage));
         } catch (Exception e) {
-            // Si l'image ne charge pas, utiliser une couleur de fond marine
             root.setStyle("-fx-background-color: #87CEEB;");
             e.printStackTrace();
         }
 
-        // affichage du nom du joueur actuel
+        // affichage du joueur actuel
         Label joueurLabel = new Label("Joueur : " + appManager.getJoueurActuel().getNom());
         joueurLabel.setFont(Font.font("Arial", FontWeight.BOLD, 18));
         joueurLabel.setTextFill(Color.web("#8B4513")); // Marron
-        root.getChildren().addAll(joueurLabel);
 
         // titre de la vue
-        Label titre = new Label("Choisissez un défi");
+        Label titre = new Label("Sélection du défi - Étape " + etape);
         titre.setFont(Font.font("Arial", FontWeight.BOLD, 36));
         titre.setTextFill(Color.web("#FF1493")); // Rose Patrick
-        root.getChildren().add(titre);
 
-        // création des boutons pour les trois défis
+        root.getChildren().addAll(joueurLabel, titre);
+
+        // conteneur pour les boutons de défis
+        VBox boutonsDefis = new VBox();
+        boutonsDefis.setSpacing(15);
+        boutonsDefis.setAlignment(Pos.CENTER);
+
+        // création d'un bouton pour chaque défi
         for (int i = 0; i < defis.size(); i++) {
-            final Defi defi = defis.get(i); // Variable finale pour la lambda
-            String texteBouton = defi.getNomDifficulte() + " - " + (defi.estReussi().equals("Réussi") ? "✓" : "✗");
-            Button defiButton = creerBoutonDefi(texteBouton, 250, 60);
-            
-            // lance le labyrinthe du défi sélectionné
-            defiButton.setOnAction(e -> {
-                try {
-                    LabyrintheModele labyrinthe = defi.getLabyrinthe();
-                    if (labyrinthe != null) {
-                        // Réinitialiser la position du joueur à l'entrée
-                        labyrinthe.setPositionJoueur(labyrinthe.getEntree());
-                        labyrinthe.setReussi(false);
-                        
-                        // Réinitialiser les coups restants si nécessaire
-                        if (labyrinthe.getCoupsRestants() <= 0) {
-                            labyrinthe.setCoupsRestants(labyrinthe.getLargeur() * labyrinthe.getHauteur() / 2);
-                        }
-                        
-                        // Réinitialiser les observateurs du labyrinthe
-                        labyrinthe.reinitialiserObservateurs();
-                        
-                        System.out.println("Lancement du défi : " + defi.getNomDifficulte());
-                        System.out.println("Labyrinthe : " + labyrinthe.getLargeur() + "x" + labyrinthe.getHauteur());
-                        System.out.println("Étape : " + labyrinthe.getEtapeActuelle());
-                        
-                        appManager.afficherJeu(labyrinthe);
-                    } else {
-                        System.err.println("Erreur : Le labyrinthe du défi est null !");
-                    }
-                } catch (Exception ex) {
-                    System.err.println("Erreur lors du lancement du défi : " + ex.getMessage());
-                    ex.printStackTrace();
+            Defi defi = defis.get(i);
+            String nomDefi = "Défi " + (i + 1);
+            String etatDefi = defi.isReussi() ? " ✅" : "";
+
+            Button boutonDefi = creerBouton(nomDefi + etatDefi, 300, 60);
+
+            // 🔧 MODIFICATION IMPORTANTE : Utiliser le labyrinthe du défi (qui peut être sauvegardé)
+            boutonDefi.setOnAction(e -> {
+                LabyrintheModele labyrinthe = defi.getLabyrinthe();
+
+                // Mettre à jour le labyrinthe actuel dans le mode progression
+                if (appManager.getModeDeJeu() instanceof ModeProgression) {
+                    ((ModeProgression) appManager.getModeDeJeu()).setLabyrintheActuel(labyrinthe);
                 }
+
+                // Afficher le jeu avec ce labyrinthe (qui peut avoir une position sauvegardée)
+                System.out.println("🎮 Lancement du défi - Position : " +
+                        labyrinthe.getPositionJoueur().getX() + "," +
+                        labyrinthe.getPositionJoueur().getY());
+                appManager.afficherJeu(labyrinthe);
             });
-            root.getChildren().add(defiButton);
+
+            boutonsDefis.getChildren().add(boutonDefi);
         }
 
-        // bouton pour revenir au menu précédent
-        Button backButton = creerBoutonDefi("Retour au menu précédent", 250, 50);
-        backButton.setOnAction(e -> {
-            retourAuMenuPrecedent();
+        root.getChildren().add(boutonsDefis);
+
+        // bouton pour revenir à la sélection des étapes
+        Button retourButton = creerBouton("Retour", 250, 50);
+        retourButton.setOnAction(e -> {
+            EtapeVue etapeVue = new EtapeVue(appManager);
+            appManager.changerScene(etapeVue.getScene());
         });
-        root.getChildren().add(backButton);
+
+        root.getChildren().add(retourButton);
 
         // création de la scène avec les dimensions de l'application
         scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
@@ -139,7 +126,7 @@ public class defisVue {
     /**
      * Crée un bouton stylisé Bob l'Éponge.
      */
-    private Button creerBoutonDefi(String texte, double largeur, double hauteur) {
+    private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);
         bouton.setStyle(
@@ -176,14 +163,6 @@ public class defisVue {
         ));
 
         return bouton;
-    }
-
-    /**
-     * Retourne au menu précédent (sélection des étapes)
-     */
-    public void retourAuMenuPrecedent() {
-        EtapeVue etapeVue = new EtapeVue(appManager);
-        appManager.changerScene(etapeVue.getScene());
     }
 
     public Scene getScene() {
