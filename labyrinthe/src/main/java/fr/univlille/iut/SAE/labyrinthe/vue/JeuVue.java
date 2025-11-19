@@ -470,9 +470,18 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
 
     /**
      * Quitte le jeu et revient à l'écran approprié selon le mode de jeu.
+     * Sauvegarde automatiquement la progression si en mode progression.
      */
     public void quitterJeu() {
         labyrinthe.remove(this);
+
+        // Sauvegarde automatique avant de quitter (mode progression uniquement)
+        if (appManager.getModeDeJeu() instanceof ModeProgression &&
+                !appManager.getJoueurActuel().getNom().equals("invité")) {
+            appManager.saveGame();
+            System.out.println("Sauvegarde automatique effectuée");
+        }
+
         if(appManager.getModeDeJeu() instanceof ModeLibre) {
             appManager.afficherSelectionMode();
         } else {
@@ -480,6 +489,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
             appManager.changerScene(etapeVue.getScene());
         }
     }
+
 
     /**
      * Crée les boutons de contrôle pour le déplacement du joueur.
@@ -623,25 +633,30 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         Joueur joueur = appManager.getJoueurActuel();
 
         // Labyrinthe terminé avec succès
+        // Labyrinthe terminé avec succès
         if (modele.estReussi()) {
             labyrinthe.setReussi(true);
-
             // Calcul du score à ajouter
             int pointsGagnes = labyrinthe.getCoupsRestants() * 10;
             score += pointsGagnes;
-
-            // Ajout d'argent (exemple : moitié du score gagné)
+            // Ajout d'argent
             int argentGagne = pointsGagnes / 2;
             joueur.ajouterArgent(argentGagne);
-
-            System.out.println("Labyrinthe réussi !");
-            System.out.println("Score gagné : " + pointsGagnes);
-            System.out.println("Argent gagné : " + argentGagne);
 
             // Mise à jour des défis si en mode progression
             if (appManager.getModeDeJeu() instanceof ModeProgression) {
                 for (Etape etape : appManager.getModeDeJeu().getEtapes()) {
                     etape.UpdateDefis();
+                }
+
+                // Mettre à jour l'étape maximale atteinte
+                int etapeActuelle = labyrinthe.getEtapeActuelle();
+                joueur.updateEtapeMax(etapeActuelle + 1); // Débloquer l'étape suivante
+
+                // SAUVEGARDE AUTOMATIQUE après réussite d'un défi
+                if (!joueur.getNom().equals("invité")) {
+                    appManager.saveGame();
+                    System.out.println("Progression sauvegardée automatiquement");
                 }
             }
 

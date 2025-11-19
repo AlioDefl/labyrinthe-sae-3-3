@@ -99,6 +99,18 @@ public class Joueur implements Serializable {
     }
 
     /**
+     * Met à jour l'étape maximale atteinte si la nouvelle étape est supérieure.
+     *
+     * @param numeroEtape numéro de l'étape atteinte
+     */
+    public void updateEtapeMax(int numeroEtape) {
+        if (numeroEtape > this.etapeMax) {
+            this.etapeMax = numeroEtape;
+            System.out.println("🏆 Nouvelle étape débloquée : " + numeroEtape);
+        }
+    }
+
+    /**
      * Ajoute des points au score du joueur.
      *
      * @param point le nombre de points à ajouter

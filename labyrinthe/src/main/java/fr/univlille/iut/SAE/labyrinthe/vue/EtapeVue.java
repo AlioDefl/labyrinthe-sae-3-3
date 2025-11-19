@@ -38,7 +38,7 @@ public class EtapeVue {
     private void creerInterface() {
         // conteneur principal vertical
         VBox root = new VBox();
-        
+
         // Charger l'image d'arrière-plan
         try {
             Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
@@ -62,21 +62,24 @@ public class EtapeVue {
         titre.setTextFill(Color.web("#FF1493")); // Rose Patrick
         root.getChildren().add(titre);
 
-        // boutons pour chaque étape
-        Button etape1Button = creerBouton("Étape 1", 250, 60);
-        Button etape2Button = creerBouton("Étape 2", 250, 60);
-        Button etape3Button = creerBouton("Étape 3", 250, 60);
-        Button etape4Button = creerBouton("Étape 4", 250, 60);
-        Button etape5Button = creerBouton("Étape 5", 250, 60);
-        Button etape6Button = creerBouton("Étape 6", 250, 60);
+        // Récupérer l'étape maximale atteinte par le joueur
+        int etapeMax = appManager.getJoueurActuel().getEtapeMax();
+
+        // boutons pour chaque étape avec indicateurs
+        Button etape1Button = creerBoutonEtape(1, etapeMax);
+        Button etape2Button = creerBoutonEtape(2, etapeMax);
+        Button etape3Button = creerBoutonEtape(3, etapeMax);
+        Button etape4Button = creerBoutonEtape(4, etapeMax);
+        Button etape5Button = creerBoutonEtape(5, etapeMax);
+        Button etape6Button = creerBoutonEtape(6, etapeMax);
 
         // actions au clic sur chaque bouton
-        etape1Button.setOnAction(e -> { appManager.afficherDefi(1); });
-        etape2Button.setOnAction(e -> { appManager.afficherDefi(2); });
-        etape3Button.setOnAction(e -> { appManager.afficherDefi(3); });
-        etape4Button.setOnAction(e -> { appManager.afficherDefi(4); });
-        etape5Button.setOnAction(e -> { appManager.afficherDefi(5); });
-        etape6Button.setOnAction(e -> { appManager.afficherDefi(6); });
+        etape1Button.setOnAction(e -> appManager.afficherDefi(1));
+        etape2Button.setOnAction(e -> appManager.afficherDefi(2));
+        etape3Button.setOnAction(e -> appManager.afficherDefi(3));
+        etape4Button.setOnAction(e -> appManager.afficherDefi(4));
+        etape5Button.setOnAction(e -> appManager.afficherDefi(5));
+        etape6Button.setOnAction(e -> appManager.afficherDefi(6));
 
         // Création de la grille 2x3 pour les étapes
         GridPane gridPane = new GridPane();
@@ -94,7 +97,9 @@ public class EtapeVue {
 
         // bouton pour revenir au menu précédent
         Button backButton = creerBouton("Retour au menu précédent", 250, 50);
-        backButton.setOnAction(e -> { appManager.afficherModeProgression(); });
+        backButton.setOnAction(e -> {
+            appManager.afficherModeProgression();
+        });
 
         // ajout de la grille et du bouton retour au conteneur principal
         root.getChildren().addAll(gridPane, backButton);
@@ -103,6 +108,50 @@ public class EtapeVue {
 
         // création de la scène avec les dimensions de l'application
         scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
+    }
+
+
+    /**
+     * Crée un bouton d'étape avec indicateur de progression.
+     *
+     * @param numeroEtape numéro de l'étape
+     * @param etapeMax étape maximale atteinte par le joueur
+     * @return bouton stylisé avec indicateur
+     */
+    private Button creerBoutonEtape(int numeroEtape, int etapeMax) {
+        String texte = "Étape " + numeroEtape;
+        String indicateur = "";
+        boolean estDebloquee = numeroEtape <= etapeMax;
+        boolean estTerminee = numeroEtape < etapeMax;
+
+        // Ajouter un indicateur visuel
+        if (estTerminee) {
+            indicateur = " ✅"; // Étape complétée
+        } else if (estDebloquee) {
+            indicateur = " ▶️"; // Étape en cours
+        } else {
+            indicateur = " 🔒"; // Étape verrouillée
+        }
+
+        Button bouton = creerBouton(texte + indicateur, 250, 60);
+
+        // Désactiver les étapes verrouillées
+        if (!estDebloquee) {
+            bouton.setDisable(true);
+            bouton.setStyle(
+                    "-fx-background-color: #CCCCCC; " +
+                            "-fx-text-fill: #666666; " +
+                            "-fx-font-size: 16px; " +
+                            "-fx-font-weight: bold; " +
+                            "-fx-border-radius: 10px; " +
+                            "-fx-background-radius: 10px; " +
+                            "-fx-border-color: #999999; " +
+                            "-fx-border-width: 3px; " +
+                            "-fx-opacity: 0.6;"
+            );
+        }
+
+        return bouton;
     }
 
     /**
