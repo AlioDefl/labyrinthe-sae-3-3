@@ -66,18 +66,24 @@ public class EtapeVue {
         Button etape1Button = creerBouton("Étape 1", 250, 60);
         Button etape2Button = creerBouton("Étape 2", 250, 60);
         Button etape3Button = creerBouton("Étape 3", 250, 60);
+        Button etape4Button = creerBouton("Étape 4", 250, 60);
+        Button etape5Button = creerBouton("Étape 5", 250, 60);
+        Button etape6Button = creerBouton("Étape 6", 250, 60);
 
         // actions au clic sur chaque bouton
         etape1Button.setOnAction(e -> { appManager.afficherDefi(1); });
         etape2Button.setOnAction(e -> { appManager.afficherDefi(2); });
         etape3Button.setOnAction(e -> { appManager.afficherDefi(3); });
+        etape4Button.setOnAction(e -> { appManager.afficherDefi(4); });
+        etape5Button.setOnAction(e -> { appManager.afficherDefi(5); });
+        etape6Button.setOnAction(e -> { appManager.afficherDefi(6); });
 
         // bouton pour revenir au menu précédent
         Button backButton = creerBouton("Retour au menu précédent", 250, 50);
         backButton.setOnAction(e -> { appManager.afficherModeProgression(); });
 
         // ajout des boutons au conteneur
-        root.getChildren().addAll(etape1Button, etape2Button, etape3Button, backButton);
+        root.getChildren().addAll(etape1Button, etape2Button, etape3Button, etape4Button, etape5Button, etape6Button, backButton);
         root.setSpacing(20);
         root.setAlignment(Pos.CENTER);
 

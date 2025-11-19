@@ -17,6 +17,11 @@ public class Coordonnee implements java.io.Serializable {
         this.y = y;
     }
 
+    public int distance(Coordonnee tempSortie) {
+        return Math.abs(this.x - tempSortie.x) + Math.abs(this.y - tempSortie.y);
+    }
+
+
     public int getX() {
         return x;
     }

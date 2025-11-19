@@ -22,14 +22,22 @@ public class LabyrintheParfait extends LabyrintheModele implements Serializable 
         //Initialisation des murs
         initialiserMurs(largeur, hauteur);
         genererLaby();
+        //Positionner entrée et sortie random
+        this.entree = new Coordonnee(RAND.nextInt(hauteur), RAND.nextInt(largeur));
+        //Positionner le joueur à l'entrée
+        this.positionJoueur = new Coordonnee(entree.getX(), entree.getY());
+        Coordonnee tempSortie = new Coordonnee(RAND.nextInt(hauteur), RAND.nextInt(largeur));
+        while(entree.distance(tempSortie) < distanceMinimale){
+            tempSortie = new Coordonnee(RAND.nextInt(hauteur), RAND.nextInt(largeur));
+        }
+        this.sortie = tempSortie;
     }
 
     public LabyrintheParfait(int largeur, int hauteur,int distanceMinimale,  int etapeActuelle, int niveauDefi) {
         this(largeur, hauteur, distanceMinimale);
         this.etapeActuelle = etapeActuelle;
         this.niveauDefi = niveauDefi;
-        initialiserMurs(largeur, hauteur);
-        genererLaby();
+
     }
 
 
@@ -47,6 +55,13 @@ public class LabyrintheParfait extends LabyrintheModele implements Serializable 
         this.niveauDefi = niveauDefi;
         initialiserMurs(largeur, hauteur);
         genererLaby();
+        //Positionner entrée et sortie random
+        this.entree = new Coordonnee(RAND.nextInt(hauteur), RAND.nextInt(largeur));
+        Coordonnee tempSortie = new Coordonnee(RAND.nextInt(hauteur), RAND.nextInt(largeur));
+        while(entree.distance(tempSortie) < distanceMinimale){
+            tempSortie = new Coordonnee(RAND.nextInt(hauteur), RAND.nextInt(largeur));
+        }
+        this.sortie = tempSortie;
     }
 
 

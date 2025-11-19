@@ -28,6 +28,7 @@ public class LabyrintheAleatoire extends LabyrintheModele implements Serializabl
     public LabyrintheAleatoire(int largeur, int hauteur, int pourcentageMur) {
         super(largeur, hauteur);
         this.pourcentageMur = pourcentageMur;
+        genererLaby();
     }
 
     /**
@@ -42,6 +43,7 @@ public class LabyrintheAleatoire extends LabyrintheModele implements Serializabl
     public LabyrintheAleatoire(int largeur, int hauteur, int pourcentageMur, int etapeActuelle, int niveauDefi) {
         super(largeur, hauteur, etapeActuelle, niveauDefi);
         this.pourcentageMur = pourcentageMur;
+        genererLaby();
     }
 
     /**
@@ -53,35 +55,19 @@ public class LabyrintheAleatoire extends LabyrintheModele implements Serializabl
      */
     public LabyrintheAleatoire(boolean[][] laby, int largeur, int hauteur) {
         super(laby, largeur, hauteur);
-        initialiserMurs(largeur, hauteur);
+        genererLaby();
     }
 
     @Override
     public void genererLaby() {
         initialiserMurs(largeur, hauteur);
-        genererLabyrintheAleatoire(pourcentageMur);
+
     }
 
-    private void genererLabyrintheAleatoire(int pourcentageMur) {
-        int totalCells = largeur * hauteur;
-        int wallsToAdd = (totalCells * pourcentageMur) / 100;
 
-        Random rand = new Random();
 
-        while (wallsToAdd > 0) {
-            int x = rand.nextInt(largeur);
-            int y = rand.nextInt(hauteur);
 
-            if ((x == entree.getX() && y == entree.getY()) || (x == sortie.getX() && y == sortie.getY())) {
-                continue; // Ne pas placer de mur à l'entrée ou à la sortie
-            }
 
-            if (!grille[x][y]) {
-                grille[x][y] = true; // Placer un mur
-                wallsToAdd--;
-            }
-        }
-    }
 
     public int getPourcentageMur() { return pourcentageMur; }
     public void setPourcentageMur(int pourcentageMur) { this.pourcentageMur = pourcentageMur; }
