@@ -68,6 +68,10 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         this.labyrinthe = labyrinthe;
         this.controleur = new Controleur(labyrinthe);
 
+        //Restaurer le nombre de coups joués depuis la sauvegarde
+        this.coupsJoues = labyrinthe.getCoupsJoues();
+        System.out.println("🎮 Démarrage du jeu - Coups joués : " + this.coupsJoues);
+
         // Charger l'image de Bob une seule fois
         try {
             this.bobImage = new Image(getClass().getResourceAsStream("/images/bob.png"));
@@ -446,18 +450,41 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         Button sauvegarderButton = creerBouton("Sauvegarder", 150, 40);
         sauvegarderButton.setOnAction(e -> {
             if (!appManager.getJoueurActuel().getNom().equals("invité") && appManager.getModeDeJeu() instanceof ModeProgression) {
+                // Sauvegarder le nombre de coups joués dans le labyrinthe
+                labyrinthe.setCoupsJoues(coupsJoues);
                 appManager.saveGame();
-                System.out.println("Partie sauvegardée !");
+                System.out.println("Partie sauvegardée ! Coups joués : " + coupsJoues);
             } else {
                 erreurLabel.setText("Erreur, vous devez être connecté pour sauvegarder.");
                 erreurLabel.setTextFill(Color.RED);
             }
         });
 
+        Button recommencerButton = creerBouton("Recommencer", 150, 40);
+        recommencerButton.setOnAction(e -> {
+            // Réinitialiser le labyrinthe
+            labyrinthe.reinitialiser();
+
+            // Réinitialiser les statistiques locales
+            coupsJoues = 0;
+            // score = 0; // Décommenter si tu veux réinitialiser le score aussi
+
+            // Redessiner le labyrinthe
+            if(appManager.getModeDeJeu() instanceof ModeProgression && labyrinthe.getEtapeActuelle() == 3) {
+                dessinerGrilleAvecVisionReduite();
+            } else {
+                dessinerLabyrinthe();
+            }
+
+            mettreAJourStats();
+            System.out.println("Défi recommencé");
+        });
+
         Button quitterButton = creerBouton("Quitter", 150, 40);
         quitterButton.setOnAction(e -> quitterJeu());
 
-        boutonsContainer.getChildren().addAll(sauvegarderButton, quitterButton, erreurLabel);
+        boutonsContainer.getChildren().addAll(sauvegarderButton, recommencerButton, quitterButton, erreurLabel);
+
         Button inventaireButton = creerBouton("Inventaire", 150, 40);
         inventaireButton.setOnAction(e -> ouvrirInventaire());
         boutonsContainer.getChildren().add(inventaireButton);
@@ -478,8 +505,10 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         // Sauvegarde automatique avant de quitter (mode progression uniquement)
         if (appManager.getModeDeJeu() instanceof ModeProgression &&
                 !appManager.getJoueurActuel().getNom().equals("invité")) {
+            // 💾 Sauvegarder le nombre de coups joués
+            labyrinthe.setCoupsJoues(coupsJoues);
             appManager.saveGame();
-            System.out.println("Sauvegarde automatique effectuée");
+            System.out.println("Sauvegarde automatique effectuée - Coups joués : " + coupsJoues);
         }
 
         if(appManager.getModeDeJeu() instanceof ModeLibre) {
@@ -672,10 +701,11 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
                     System.out.println("Progression étape " + numeroEtapeActuelle + " : " + defisReussis + "/" + defisTotal + " défis réussis");
                 }
 
-                // SAUVEGARDE AUTOMATIQUE après réussite d'un défi
+                //SAUVEGARDE AUTOMATIQUE après réussite d'un défi
                 if (!joueur.getNom().equals("invité")) {
+                    labyrinthe.setCoupsJoues(coupsJoues);
                     appManager.saveGame();
-                    System.out.println("Progression sauvegardée automatiquement");
+                    System.out.println("💾 Progression sauvegardée automatiquement - Coups joués : " + coupsJoues);
                 }
             }
 

@@ -31,6 +31,7 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
     public int etapeActuelle;
     public int niveauDefi;
     private int coupsRestants = 0;
+    private int coupsJoues = 0; // Nombre de coups déjà joués
 
     public int getCoupsRestants() {
         return coupsRestants;
@@ -134,6 +135,8 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
     public boolean[][] getMurHorizontaux() { return murHorizontaux; }
     public void setMurHorizontaux(boolean[][] murHorizontaux) { this.murHorizontaux = murHorizontaux; }
 
+    public int getCoupsJoues() {return coupsJoues;}
+    public void setCoupsJoues(int coupsJoues){this.coupsJoues = coupsJoues;}
     public Random getRand() { return rand; }
     public void setRand(Random rand) { this.rand = rand; }
     public void setObservables(List<JeuObservateur> observables) { this.observables = observables; }
@@ -316,6 +319,43 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
             for (int j = 0; j < largeur; j++)
                 if (murHorizontaux[i][j]) count++;
         return count;
+    }
+    /**
+     * Réinitialise le labyrinthe : remet le joueur à l'entrée et restaure les coups.
+     */
+    public void reinitialiser() {
+        // Remettre le joueur à l'entrée
+        this.positionJoueur = new Coordonnee(entree.getX(), entree.getY());
+
+        // Réinitialiser les coups restants (calculer à partir du pourcentage)
+        this.coupsRestants = calculerCoupsInitiaux();
+
+        System.out.println("🔄 Labyrinthe réinitialisé - Position : " +
+                positionJoueur.getX() + "," + positionJoueur.getY() +
+                " - Coups : " + coupsRestants);
+
+        // Notifier les observateurs
+        notifyObservers();
+    }
+
+    /**
+     * Calcule le nombre de coups initiaux basé sur la taille du labyrinthe.
+     *
+     * @return nombre de coups initiaux
+     */
+    private int calculerCoupsInitiaux() {
+        // Formule : (largeur + hauteur) * facteur
+        // Tu peux ajuster le facteur selon la difficulté
+        return (largeur + hauteur) * 2;
+    }
+
+    /**
+     * Retourne le nombre de coups initiaux du labyrinthe.
+     *
+     * @return nombre de coups au début
+     */
+    public int getCoupsInitiaux() {
+        return calculerCoupsInitiaux();
     }
 
     private void retirerMurAleatoire() {
