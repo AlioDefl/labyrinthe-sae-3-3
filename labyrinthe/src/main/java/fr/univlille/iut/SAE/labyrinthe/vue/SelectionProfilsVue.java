@@ -10,6 +10,8 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import fr.univlille.iut.SAE.labyrinthe.modele.SauvegardeManager;
+
 
 import java.util.List;
 
@@ -40,9 +42,9 @@ public class SelectionProfilsVue {
      */
     private void creerInterface() {
         VBox root = new VBox();
-        root.setSpacing(15);
+        root.setSpacing(20);
         root.setAlignment(Pos.CENTER);
-        
+
         // Charger l'image d'arrière-plan
         try {
             Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
@@ -54,36 +56,55 @@ public class SelectionProfilsVue {
             e.printStackTrace();
         }
 
-        // titre
-        Label titre = new Label("Vos profils");
+        // Titre
+        Label titre = new Label("Sélection du profil");
         titre.setFont(Font.font("Arial", FontWeight.BOLD, 36));
-        titre.setTextFill(Color.web("#FF1493")); // Rose Patrick
+        titre.setTextFill(Color.web("#FF1493"));
+        root.getChildren().add(titre);
 
-        // liste des profils
-        VBox profilsContainer = new VBox();
-        profilsContainer.setSpacing(10);
-        profilsContainer.setAlignment(Pos.CENTER);
-
+        // Récupérer la liste des joueurs
         List<Joueur> joueurs = appManager.getJoueurs();
+
+        // Créer un bouton pour chaque joueur
+        VBox boutonsJoueurs = new VBox();
+        boutonsJoueurs.setSpacing(15);
+        boutonsJoueurs.setAlignment(Pos.CENTER);
+
         for (Joueur joueur : joueurs) {
-            Button profilButton = creerBoutonProfil(joueur.getNom(), 200, 40);
-            profilButton.setOnAction(e -> {
+            // NOUVEAU : Ajouter un indicateur si le joueur a une sauvegarde
+            String texte = joueur.getNom();
+            if (SauvegardeManager.hasSave(joueur.getNom())) {
+                texte += " 💾"; // Indicateur de sauvegarde
+            }
+
+            Button boutonJoueur = creerBouton(texte, 250, 50);
+
+            // IMPORTANT : Clic sur le joueur → connexion automatique
+            boutonJoueur.setOnAction(e -> {
                 appManager.connecterJoueur(joueur);
             });
-            profilsContainer.getChildren().add(profilButton);
+
+            boutonsJoueurs.getChildren().add(boutonJoueur);
         }
 
-        // boutons d'action
-        Button nouveauProfilButton = creerBouton("Nouveau Profil", 200, 40);
-        Button quitterButton = creerBouton("Quitter", 200, 40);
+        root.getChildren().add(boutonsJoueurs);
 
-        // Actions des boutons
-        nouveauProfilButton.setOnAction(e -> appManager.afficherNouveauProfil());
-        quitterButton.setOnAction(e -> appManager.afficherMenuPrincipal());
+        // Bouton "Nouveau profil"
+        Button nouveauProfilButton = creerBouton("Créer un nouveau profil", 250, 50);
+        nouveauProfilButton.setOnAction(e -> {
+            appManager.afficherNouveauProfil();
+        });
 
-        root.getChildren().addAll(titre, profilsContainer, nouveauProfilButton, quitterButton);
+        // Bouton "Retour"
+        Button retourButton = creerBouton("Retour", 250, 50);
+        retourButton.setOnAction(e -> {
+            appManager.afficherMenuPrincipal();
+        });
 
-        this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
+        root.getChildren().addAll(nouveauProfilButton, retourButton);
+
+        // Création de la scène
+        scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
     }
 
     /**

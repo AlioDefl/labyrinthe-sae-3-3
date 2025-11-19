@@ -158,13 +158,14 @@ public class AppManager extends Application implements Serializable {
         changerScene(etapeVue.getScene());
     }
     
-    /**
+    /* // je n'utilise plus la méthode
      * affiche la selection de partie a charger
-     */
+
     public void afficherChargerPartie() {
         ChargerPartieVue chargerPartieVue = new ChargerPartieVue(this);
         changerScene(chargerPartieVue.getScene());
     }
+     */
     
     /**
      * affiche l'interface de jeu
@@ -175,32 +176,63 @@ public class AppManager extends Application implements Serializable {
     }
 
 
-    
+
     /**
-     * connecte un joueur et affiche le menu principal connecte
+     * Connecte un joueur et charge automatiquement sa sauvegarde s'il en a une.
+     *
+     * @param joueur le joueur à connecter
      */
     public void connecterJoueur(Joueur joueur) {
         this.joueurActuel = joueur;
-        afficherMenuPrincipalConnecte();
+
+        // Vérifier si le joueur a une sauvegarde
+        if (SauvegardeManager.hasSave(joueur.getNom())) {
+            System.out.println("Sauvegarde détectée pour " + joueur.getNom() + ", chargement automatique...");
+            chargerPartie(joueur.getNom());
+        } else {
+            System.out.println("Pas de sauvegarde pour " + joueur.getNom() + ", nouvelle partie.");
+            afficherMenuPrincipalConnecte();
+        }
     }
 
     public void saveGame() {
         SauvegardeManager.saveGame(joueurActuel, modeDeJeu);
     }
 
-    public void chargerPartie(String nomFichier) {
-        SauvegardeManager.SauvegardeData data = SauvegardeManager.loadGame(nomFichier);
-        if (data != null) {
-            this.joueurActuel = data.joueurActuel();
-            this.modeDeJeu = data.modeDeJeu();
-            this.modeDeJeu.initialiserObs();
-            System.out.println("Partie chargée pour le joueur : " + joueurActuel.getNom());
-            System.out.println("Mode de jeu : " + modeDeJeu.getClass().getSimpleName());
-            EtapeVue etapeVue = new EtapeVue(this);
-            changerScene(etapeVue.getScene());
+    /**
+     * Charge la partie sauvegardée d'un joueur.
+     *
+     * @param nomJoueur le nom du joueur dont on veut charger la partie
+     */
+    public void chargerPartie(String nomJoueur) {
+        Object[] data = SauvegardeManager.loadGame(nomJoueur);
 
+        if (data != null) {
+            this.joueurActuel = (Joueur) data[0];
+            this.modeDeJeu = (ModeDeJeu) data[1];
+
+            // Réinitialiser les observateurs après le chargement
+            if (this.modeDeJeu != null) {
+                this.modeDeJeu.initialiserObs();
+            }
+
+            // Rediriger vers le mode progression (ou mode libre selon ta logique)
+            afficherModeProgression();
+        } else {
+            System.err.println("Impossible de charger la partie de " + nomJoueur);
+            afficherMenuPrincipalConnecte();
         }
     }
+    /**
+     * Vérifie si un joueur a une sauvegarde.
+     *
+     * @param nomJoueur le nom du joueur
+     * @return true si une sauvegarde existe, false sinon
+     */
+    public boolean hasSave(String nomJoueur) {
+        return SauvegardeManager.hasSave(nomJoueur);
+    }
+
 
 
 

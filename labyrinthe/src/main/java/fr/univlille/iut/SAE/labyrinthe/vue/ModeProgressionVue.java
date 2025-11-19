@@ -12,7 +12,7 @@ import javafx.scene.text.FontWeight;
 
 /**
  * Vue pour le mode progression.
- * Permet de charger une partie existante ou d'en créer une nouvelle.
+ * Permet de créer une nouvelle partie ou de retourner au menu.
  */
 public class ModeProgressionVue {
     private Scene scene;
@@ -34,7 +34,7 @@ public class ModeProgressionVue {
         VBox root = new VBox();
         root.setSpacing(20);
         root.setAlignment(Pos.CENTER);
-        
+
         // Charger l'image d'arrière-plan
         try {
             Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
@@ -57,17 +57,36 @@ public class ModeProgressionVue {
         joueurLabel.setTextFill(Color.web("#8B4513")); // Marron
 
         // Boutons
-        Button chargerPartieButton = creerBouton("Charger une partie", 200, 50);
         Button nouvellePartieButton = creerBouton("Nouvelle partie", 200, 50);
+        Button continuerButton = creerBouton("Continuer la partie", 200, 50);
         Button quitterButton = creerBouton("Retour", 200, 50);
 
         // Actions des boutons
-        chargerPartieButton.setOnAction(e -> appManager.afficherChargerPartie());
         nouvellePartieButton.setOnAction(e -> appManager.afficherNouvellePartie());
+
+        // Bouton "Continuer" : charge la sauvegarde du joueur actuel
+        continuerButton.setOnAction(e -> {
+            String nomJoueur = appManager.getJoueurActuel().getNom();
+            appManager.chargerPartie(nomJoueur);
+        });
+
         quitterButton.setOnAction(e -> appManager.afficherSelectionMode());
 
+        // Vérifier si le joueur a une sauvegarde pour afficher le bon bouton
+        VBox boutons = new VBox();
+        boutons.setSpacing(15);
+        boutons.setAlignment(Pos.CENTER);
+
+        // Si le joueur a une sauvegarde, afficher "Continuer" et "Nouvelle partie"
+        // Sinon, afficher seulement "Nouvelle partie"
+        if (appManager.hasSave(appManager.getJoueurActuel().getNom())) {
+            boutons.getChildren().addAll(continuerButton, nouvellePartieButton);
+        } else {
+            boutons.getChildren().add(nouvellePartieButton);
+        }
+
         // Ajouter les composants à la racine
-        root.getChildren().addAll(joueurLabel, titre, chargerPartieButton, nouvellePartieButton, quitterButton);
+        root.getChildren().addAll(joueurLabel, titre, boutons, quitterButton);
 
         this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
     }

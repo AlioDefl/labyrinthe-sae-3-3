@@ -13,8 +13,7 @@ import java.util.List;
 public class Joueur implements Serializable {
 
     /** Le nom du joueur */
-    public String nom;    
-    public int save = 0;
+    public String nom;
 
     /** Le score actuel du joueur */
     public int score;
@@ -85,14 +84,6 @@ public class Joueur implements Serializable {
 
     public void setEtapeMax(int etapeMax) {
         this.etapeMax = etapeMax;
-    }
-
-    public int getSave() {
-        return save;
-    }
-
-    public void incrSave() {
-        this.save += 1;
     }
     
     public void setScore(int score) {

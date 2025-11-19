@@ -6,73 +6,107 @@ import java.util.List;
 
 /**
  * Classe utilitaire pour gérer les sauvegardes de parties de joueurs.
- * Permet de sauvegarder, charger et lister les fichiers de sauvegarde.
+ * Chaque joueur possède UNE SEULE sauvegarde qui est écrasée à chaque fois.
  */
 public class SauvegardeManager {
 
-    private static final String SAVE_FILE = "labyrinthe/docs/ressources/save/";
+    private static final String SAVE_DIR = "labyrinthe/docs/ressources/save/";
 
     /**
      * Sauvegarde la partie d'un joueur dans un fichier .ser.
+     * Le fichier est toujours le même pour un joueur (écrase l'ancienne sauvegarde).
      *
      * @param joueurActuel le joueur dont la partie doit être sauvegardée
-     * @param modeDeJeu    le mode de jeu associé à la partie
+     * @param modeDeJeu le mode de jeu associé à la partie
      */
     public static void saveGame(Joueur joueurActuel, ModeDeJeu modeDeJeu) {
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(SAVE_FILE + joueurActuel.getNom() + joueurActuel.getSave() + ".ser"))) {
+        // Créer le dossier de sauvegarde s'il n'existe pas
+        File saveDir = new File(SAVE_DIR);
+        if (!saveDir.exists()) {
+            saveDir.mkdirs();
+        }
+
+        // Un seul fichier par joueur (pas de numéro)
+        String fichier = SAVE_DIR + joueurActuel.getNom() + ".ser";
+
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(fichier))) {
             oos.writeObject(joueurActuel);
             oos.writeObject(modeDeJeu);
-            joueurActuel.incrSave();
-            oos.close();
+            System.out.println("Partie sauvegardée pour " + joueurActuel.getNom());
         } catch (IOException e) {
+            System.err.println("Erreur lors de la sauvegarde : " + e.getMessage());
             e.printStackTrace();
         }
     }
 
     /**
-     * Charge une partie depuis un fichier .ser.
+     * Charge la partie d'un joueur depuis son fichier de sauvegarde.
      *
-     * @param fileName le nom du fichier de sauvegarde
-     * @return un objet SauvegardeData contenant le joueur et le mode de jeu, ou null si échec
+     * @param nomJoueur le nom du joueur dont on veut charger la partie
+     * @return un tableau contenant [Joueur, ModeDeJeu] ou null si erreur
      */
-    public static SauvegardeData loadGame(String fileName) {
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(SAVE_FILE + fileName))) {
-            Joueur joueurActuel = (Joueur) ois.readObject();
+    public static Object[] loadGame(String nomJoueur) {
+        String fichier = SAVE_DIR + nomJoueur + ".ser";
+
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(fichier))) {
+            Joueur joueur = (Joueur) ois.readObject();
             ModeDeJeu modeDeJeu = (ModeDeJeu) ois.readObject();
-            ois.close();
-            return new SauvegardeData(joueurActuel, modeDeJeu);
+            System.out.println("Partie chargée pour " + nomJoueur);
+            return new Object[]{joueur, modeDeJeu};
         } catch (IOException | ClassNotFoundException e) {
+            System.err.println("Erreur lors du chargement : " + e.getMessage());
             e.printStackTrace();
             return null;
         }
     }
 
     /**
-     * Record pour stocker les données d'une sauvegarde (joueur + mode de jeu).
+     * Vérifie si un joueur possède une sauvegarde.
+     *
+     * @param nomJoueur le nom du joueur
+     * @return true si une sauvegarde existe, false sinon
      */
-    public record SauvegardeData(Joueur joueurActuel, ModeDeJeu modeDeJeu) {
+    public static boolean hasSave(String nomJoueur) {
+        File fichier = new File(SAVE_DIR + nomJoueur + ".ser");
+        return fichier.exists();
     }
 
     /**
-     * Liste tous les fichiers de sauvegarde d'un joueur donné.
+     * Supprime la sauvegarde d'un joueur.
      *
      * @param nomJoueur le nom du joueur
-     * @return une liste de fichiers .ser correspondant aux sauvegardes du joueur
+     * @return true si la suppression a réussi, false sinon
      */
-    public static List<File> getSauvegardesJoueur(String nomJoueur) {
-        List<File> saves = new ArrayList<>();
-        File dossier = new File("labyrinthe/docs/ressources/save/");
-
-        if (!dossier.exists() || !dossier.isDirectory()) {
-            System.out.println("Le dossier de sauvegardes n'existe pas ou n'est pas un répertoire.");
-            return saves;
+    public static boolean deleteSave(String nomJoueur) {
+        File fichier = new File(SAVE_DIR + nomJoueur + ".ser");
+        if (fichier.exists()) {
+            boolean deleted = fichier.delete();
+            if (deleted) {
+                System.out.println("🗑️ Sauvegarde supprimée pour " + nomJoueur);
+            }
+            return deleted;
         }
+        return false;
+    }
 
-        File[] fichiers = dossier.listFiles((file) -> file.getName().startsWith(nomJoueur) && file.getName().endsWith(".ser"));
+    /**
+     * Liste tous les fichiers de sauvegarde disponibles.
+     *
+     * @return liste des noms de joueurs ayant une sauvegarde
+     */
+    public static List<String> listSaves() {
+        List<String> saves = new ArrayList<>();
+        File saveDir = new File(SAVE_DIR);
 
-        if (fichiers != null) {
-            System.out.println(fichiers.length);
-            for (File f : fichiers) saves.add(f);
+        if (saveDir.exists() && saveDir.isDirectory()) {
+            File[] files = saveDir.listFiles((dir, name) -> name.endsWith(".ser"));
+            if (files != null) {
+                for (File file : files) {
+                    // Enlever l'extension .ser pour obtenir le nom du joueur
+                    String nomJoueur = file.getName().replace(".ser", "");
+                    saves.add(nomJoueur);
+                }
+            }
         }
 
         return saves;

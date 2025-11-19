@@ -1,42 +1,41 @@
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/App.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/controleur/Controleur.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Article.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Boutique.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Coordonnee.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Defi.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Difficulte.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Etape.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Jeu.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/JeuObservateur.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Joueur.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Labyrinthe.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/LabyrintheModele.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/LabyrintheParfait.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Marteau.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/ModeDeJeu.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/ModeLibre.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/ModeProgression.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Partie.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/PotionVitesse.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/SauvegardeManager.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Teleporteur.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/AppManager.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/ChargerPartieVue.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/ChoixModeVue.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/EtapeVue.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/JeuObservateur.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/JeuVue.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/MenuBoutiqueVue.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/MenuPrincipalConnecteVue.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/MenuPrincipalVue.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/ModeLibreVue.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/ModeProgressionVue.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/NouveauJoueurVue.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/NouveauProfilVue.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/ProfilDetailleVue.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/ReussisVue.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/SelectionModeVue.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/SelectionProfilsVue.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/VueLab.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/VueModeLibre.java
-/home/infoetu/matthieu.calesse.etu/S3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/defisVue.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\App.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\controleur\Controleur.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Article.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Boutique.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Coordonnee.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Defi.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Difficulte.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Etape.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Jeu.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\JeuObservateur.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Joueur.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Labyrinthe.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\LabyrintheModele.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\LabyrintheParfait.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Marteau.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\ModeDeJeu.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\ModeLibre.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\ModeProgression.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Partie.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\PotionVitesse.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\SauvegardeManager.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Teleporteur.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\AppManager.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\ChoixModeVue.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\defisVue.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\EtapeVue.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\JeuObservateur.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\JeuVue.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\MenuBoutiqueVue.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\MenuPrincipalConnecteVue.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\MenuPrincipalVue.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\ModeLibreVue.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\ModeProgressionVue.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\NouveauJoueurVue.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\NouveauProfilVue.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\ProfilDetailleVue.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\ReussisVue.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\SelectionModeVue.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\SelectionProfilsVue.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\VueLab.java
+C:\Users\matca\Documents\BUT info\Semestre 3\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\VueModeLibre.java
