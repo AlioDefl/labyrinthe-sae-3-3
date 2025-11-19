@@ -1,5 +1,7 @@
 package fr.univlille.iut.SAE.labyrinthe.vue;
 
+import fr.univlille.iut.SAE.labyrinthe.modele.Etape;
+import fr.univlille.iut.SAE.labyrinthe.modele.ModeProgression;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -124,11 +126,24 @@ public class EtapeVue {
         boolean estDebloquee = numeroEtape <= etapeMax;
         boolean estTerminee = numeroEtape < etapeMax;
 
-        // Ajouter un indicateur visuel
+        // Récupérer l'étape pour afficher la progression
+        Etape etape = null;
+        if (appManager.getModeDeJeu() instanceof ModeProgression) {
+            for (Etape e : appManager.getModeDeJeu().getEtapes()) {
+                if (e.getNumero() == numeroEtape) {
+                    etape = e;
+                    break;
+                }
+            }
+        }
+
+        // Ajouter un indicateur visuel avec progression
         if (estTerminee) {
             indicateur = " ✅"; // Étape complétée
-        } else if (estDebloquee) {
-            indicateur = " ▶️"; // Étape en cours
+        } else if (estDebloquee && etape != null) {
+            int defisReussis = etape.getNombreDefisReussis();
+            int defisTotal = etape.getNombreTotalDefis();
+            indicateur = " ▶️ (" + defisReussis + "/" + defisTotal + ")"; // Étape en cours avec progression
         } else {
             indicateur = " 🔒"; // Étape verrouillée
         }

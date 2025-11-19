@@ -200,6 +200,14 @@ public class AppManager extends Application implements Serializable {
     }
 
     /**
+     * Affiche la vue de sélection des étapes.
+     */
+    public void afficherEtapes() {
+        EtapeVue etapeVue = new EtapeVue(this);
+        changerScene(etapeVue.getScene());
+    }
+
+    /**
      * Charge la partie sauvegardée d'un joueur.
      *
      * @param nomJoueur le nom du joueur dont on veut charger la partie
@@ -216,13 +224,15 @@ public class AppManager extends Application implements Serializable {
                 this.modeDeJeu.initialiserObs();
             }
 
-            // Rediriger vers le mode progression (ou mode libre selon ta logique)
-            afficherModeProgression();
+            System.out.println("Partie chargée pour " + nomJoueur + " - Étape max : " + joueurActuel.getEtapeMax());
+
+            // ⚠️ ON NE CHANGE PLUS DE VUE AUTOMATIQUEMENT
+            // La vue sera changée par celui qui appelle cette méthode
         } else {
             System.err.println("Impossible de charger la partie de " + nomJoueur);
-            afficherMenuPrincipalConnecte();
         }
     }
+
     /**
      * Vérifie si un joueur a une sauvegarde.
      *

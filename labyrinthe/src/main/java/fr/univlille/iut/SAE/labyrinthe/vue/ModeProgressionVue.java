@@ -64,11 +64,21 @@ public class ModeProgressionVue {
         // Actions des boutons
         nouvellePartieButton.setOnAction(e -> appManager.afficherNouvellePartie());
 
-        // Bouton "Continuer" : charge la sauvegarde du joueur actuel
+        // CORRIGÉ : Continuer charge la sauvegarde ET affiche les étapes
         continuerButton.setOnAction(e -> {
             String nomJoueur = appManager.getJoueurActuel().getNom();
-            appManager.chargerPartie(nomJoueur);
+
+            // Charger la partie si elle existe
+            if (appManager.hasSave(nomJoueur)) {
+                appManager.chargerPartie(nomJoueur);
+                // Après chargement, afficher les étapes pour continuer
+                appManager.afficherEtapes();
+            } else {
+                System.out.println("Aucune sauvegarde trouvée");
+                appManager.afficherEtapes();
+            }
         });
+
 
         quitterButton.setOnAction(e -> appManager.afficherSelectionMode());
 
@@ -79,11 +89,8 @@ public class ModeProgressionVue {
 
         // Si le joueur a une sauvegarde, afficher "Continuer" et "Nouvelle partie"
         // Sinon, afficher seulement "Nouvelle partie"
-        if (appManager.hasSave(appManager.getJoueurActuel().getNom())) {
+        appManager.hasSave(appManager.getJoueurActuel().getNom());
             boutons.getChildren().addAll(continuerButton, nouvellePartieButton);
-        } else {
-            boutons.getChildren().add(nouvellePartieButton);
-        }
 
         // Ajouter les composants à la racine
         root.getChildren().addAll(joueurLabel, titre, boutons, quitterButton);

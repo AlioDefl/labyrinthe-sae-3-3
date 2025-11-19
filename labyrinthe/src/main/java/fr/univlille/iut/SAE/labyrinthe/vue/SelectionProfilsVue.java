@@ -81,7 +81,16 @@ public class SelectionProfilsVue {
 
             // IMPORTANT : Clic sur le joueur → connexion automatique
             boutonJoueur.setOnAction(e -> {
-                appManager.connecterJoueur(joueur);
+                // Connecter le joueur
+                appManager.setJoueurActuel(joueur);
+
+                // Si le joueur a une sauvegarde, la charger
+                if (SauvegardeManager.hasSave(joueur.getNom())) {
+                    appManager.chargerPartie(joueur.getNom());
+                }
+
+                // Afficher le menu principal du joueur connecté
+                appManager.afficherMenuPrincipalConnecte();
             });
 
             boutonsJoueurs.getChildren().add(boutonJoueur);

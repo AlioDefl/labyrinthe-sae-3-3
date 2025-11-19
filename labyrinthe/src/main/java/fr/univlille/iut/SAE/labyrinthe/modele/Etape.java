@@ -63,6 +63,44 @@ public class Etape implements Serializable {
         }
     }
     /**
+     * Vérifie si tous les défis de cette étape sont terminés.
+     *
+     * @return true si tous les défis sont réussis, false sinon
+     */
+    public boolean estComplete() {
+        for (Defi defi : defis) {
+            if (!defi.isReussi()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Retourne le nombre de défis réussis dans cette étape.
+     *
+     * @return nombre de défis réussis
+     */
+    public int getNombreDefisReussis() {
+        int count = 0;
+        for (Defi defi : defis) {
+            if (defi.isReussi()) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    /**
+     * Retourne le nombre total de défis dans cette étape.
+     *
+     * @return nombre total de défis
+     */
+    public int getNombreTotalDefis() {
+        return defis.size();
+    }
+
+    /**
      * Met à jour l'état de réussite de tous les défis de l'étape.
      */
     public void UpdateDefis() {

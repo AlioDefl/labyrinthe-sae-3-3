@@ -649,9 +649,28 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
                     etape.UpdateDefis();
                 }
 
-                // Mettre à jour l'étape maximale atteinte
-                int etapeActuelle = labyrinthe.getEtapeActuelle();
-                joueur.updateEtapeMax(etapeActuelle + 1); // Débloquer l'étape suivante
+                // 🏆 Vérifier si l'étape actuelle est complète avant de débloquer la suivante
+                int numeroEtapeActuelle = labyrinthe.getEtapeActuelle();
+
+                // Récupérer l'étape actuelle
+                Etape etapeActuelle = null;
+                for (Etape e : appManager.getModeDeJeu().getEtapes()) {
+                    if (e.getNumero() == numeroEtapeActuelle) {
+                        etapeActuelle = e;
+                        break;
+                    }
+                }
+
+                // Si tous les défis de l'étape sont terminés, débloquer l'étape suivante
+                if (etapeActuelle != null && etapeActuelle.estComplete()) {
+                    joueur.updateEtapeMax(numeroEtapeActuelle + 1);
+                    System.out.println("Étape " + numeroEtapeActuelle + " complétée ! Étape " + (numeroEtapeActuelle + 1) + " débloquée !");
+                } else if (etapeActuelle != null) {
+                    // Afficher la progression
+                    int defisReussis = etapeActuelle.getNombreDefisReussis();
+                    int defisTotal = etapeActuelle.getNombreTotalDefis();
+                    System.out.println("Progression étape " + numeroEtapeActuelle + " : " + defisReussis + "/" + defisTotal + " défis réussis");
+                }
 
                 // SAUVEGARDE AUTOMATIQUE après réussite d'un défi
                 if (!joueur.getNom().equals("invité")) {
