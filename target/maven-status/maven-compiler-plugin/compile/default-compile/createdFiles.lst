@@ -1,8 +1,8 @@
 fr/univlille/iut/SAE/labyrinthe/vue/VueLab.class
 fr/univlille/iut/SAE/labyrinthe/vue/MenuBoutiqueVue.class
 fr/univlille/iut/SAE/labyrinthe/vue/ModeProgressionVue.class
-fr/univlille/iut/SAE/labyrinthe/modele/Jeu.class
 fr/univlille/iut/SAE/labyrinthe/App.class
+fr/univlille/iut/SAE/labyrinthe/modele/Jeu.class
 fr/univlille/iut/SAE/labyrinthe/vue/JeuVue$1.class
 fr/univlille/iut/SAE/labyrinthe/controleur/Controleur.class
 fr/univlille/iut/SAE/labyrinthe/vue/ModeLibreVue.class
@@ -20,8 +20,8 @@ fr/univlille/iut/SAE/labyrinthe/modele/Etape.class
 fr/univlille/iut/SAE/labyrinthe/vue/ChoixModeVue.class
 fr/univlille/iut/SAE/labyrinthe/modele/Boutique.class
 fr/univlille/iut/SAE/labyrinthe/modele/Joueur.class
-fr/univlille/iut/SAE/labyrinthe/modele/SauvegardeManager$SauvegardeData.class
 fr/univlille/iut/SAE/labyrinthe/vue/EtapeVue.class
+fr/univlille/iut/SAE/labyrinthe/modele/SauvegardeManager$SauvegardeData.class
 fr/univlille/iut/SAE/labyrinthe/vue/AppManager.class
 fr/univlille/iut/SAE/labyrinthe/modele/Coordonnee.class
 fr/univlille/iut/SAE/labyrinthe/modele/Partie.class
@@ -32,8 +32,8 @@ fr/univlille/iut/SAE/labyrinthe/modele/Marteau.class
 fr/univlille/iut/SAE/labyrinthe/vue/SelectionModeVue.class
 fr/univlille/iut/SAE/labyrinthe/vue/NouveauProfilVue.class
 fr/univlille/iut/SAE/labyrinthe/vue/ReussisVue.class
-fr/univlille/iut/SAE/labyrinthe/modele/SauvegardeManager.class
 fr/univlille/iut/SAE/labyrinthe/vue/ChargerPartieVue.class
+fr/univlille/iut/SAE/labyrinthe/modele/SauvegardeManager.class
 fr/univlille/iut/SAE/labyrinthe/modele/ModeDeJeu.class
 fr/univlille/iut/SAE/labyrinthe/vue/ProfilDetailleVue.class
 fr/univlille/iut/SAE/labyrinthe/modele/JeuObservateur.class
