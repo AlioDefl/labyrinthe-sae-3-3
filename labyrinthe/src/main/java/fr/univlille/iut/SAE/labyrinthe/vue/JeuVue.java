@@ -705,7 +705,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
                 if (!joueur.getNom().equals("invité")) {
                     labyrinthe.setCoupsJoues(coupsJoues);
                     appManager.saveGame();
-                    System.out.println("💾 Progression sauvegardée automatiquement - Coups joués : " + coupsJoues);
+                    System.out.println("Progression sauvegardée automatiquement - Coups joués : " + coupsJoues);
                 }
             }
 

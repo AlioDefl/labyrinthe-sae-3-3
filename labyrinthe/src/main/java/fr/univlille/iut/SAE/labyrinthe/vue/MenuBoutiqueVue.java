@@ -101,9 +101,9 @@ public class MenuBoutiqueVue {
                 boolean succes = joueur.acheterArticle(article);
                 if (succes) {
                     argentLabel.setText("Argent du joueur : " + joueur.getArgent() + " pièces");
-                    System.out.println("✅ Achat réussi : " + article.getNom());
+                    System.out.println("Achat réussi : " + article.getNom());
                 } else {
-                    System.out.println("❌ Pas assez d’argent pour acheter " + article.getNom());
+                    System.out.println("Pas assez d’argent pour acheter " + article.getNom());
                 }
             });
 

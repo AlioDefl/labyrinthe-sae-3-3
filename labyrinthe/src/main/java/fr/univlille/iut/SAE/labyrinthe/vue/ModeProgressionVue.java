@@ -74,7 +74,7 @@ public class ModeProgressionVue {
                 // Reprendre le défi en cours avec la position sauvegardée
                 appManager.continuerDefiEnCours();
             } else {
-                System.out.println("⚠️ Aucune sauvegarde trouvée");
+                System.out.println(" Aucune sauvegarde trouvée");
                 appManager.afficherEtapes();
             }
         });
@@ -87,11 +87,14 @@ public class ModeProgressionVue {
         boutons.setSpacing(15);
         boutons.setAlignment(Pos.CENTER);
 
-        // Si le joueur a une sauvegarde, afficher "Continuer" et "Nouvelle partie"
-        // Sinon, afficher seulement "Nouvelle partie"
-        appManager.hasSave(appManager.getJoueurActuel().getNom());
+        String nomJoueur = appManager.getJoueurActuel().getNom();
+        if (appManager.hasSave(nomJoueur)) {
+            // Le joueur a une sauvegarde : afficher "Continuer" + "Nouvelle partie"
             boutons.getChildren().addAll(continuerButton, nouvellePartieButton);
-
+        } else {
+            // Pas de sauvegarde : seulement "Nouvelle partie"
+            boutons.getChildren().add(nouvellePartieButton);
+        }
         // Ajouter les composants à la racine
         root.getChildren().addAll(joueurLabel, titre, boutons, quitterButton);
 
