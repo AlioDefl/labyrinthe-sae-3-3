@@ -64,17 +64,20 @@ public class ModeProgression implements ModeDeJeu, Serializable {
                     etapeEnCours = new Etape(numeroEtape);
                     etapeCourante = numeroEtape;
                 }
-
                 int idx = Math.max(0, Math.min(Difficulte.values().length - 1, numeroDefi - 1));
+
+                LabyrintheModele labyrinthe;
+                if(etapeCourante <=3){
+                    labyrinthe = new LabyrintheAleatoire(largeur, hauteur, pourcentageMurs, etapeCourante, idx);
+                } else {
+                    labyrinthe = new LabyrintheParfait(largeur, hauteur, pourcentageMurs, etapeCourante, idx);
+                }
+
                 Defi defi = new Defi(
                         Difficulte.getDifficulte(idx),
-                        new LabyrintheModele(largeur, hauteur, pourcentageMurs, etapeCourante, idx), etapeCourante
+                       labyrinthe, etapeCourante
                 );
-                if(etapeCourante <=3){
-                    defi.getLabyrinthe().genererLaby();
-                }else{
-                    defi.getLabyrinthe().genererParfait();
-                }
+
 
                 etapeEnCours.getDefis().add(defi);
             }
