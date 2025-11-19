@@ -27,22 +27,19 @@ public class ModeLibre implements ModeDeJeu, Serializable {
     public ModeLibre(int largeur, int hauteur, int pourcentage, String typeLabyrinthe, int distanceMinimale) {
         this.largeur = largeur;
         this.hauteur = hauteur;
-        this.pourcentage = pourcentage;
         this.typeLabyrinthe = typeLabyrinthe;
 
         if ("parfait".equalsIgnoreCase(typeLabyrinthe)) {
             this.labyrinthe = new LabyrintheParfait(largeur, hauteur, distanceMinimale);
         } else {
-            this.labyrinthe = new LabyrintheModele(largeur, hauteur, pourcentage);
+            this.labyrinthe = new LabyrintheAleatoire(largeur, hauteur, pourcentage);
         }
-        this.labyrinthe.genererLaby();
     }
 
     public ModeLibre(LabyrintheModele labyrinthe) {
         this.labyrinthe = labyrinthe;
         this.largeur = labyrinthe.getLargeur();
         this.hauteur = labyrinthe.getHauteur();
-        this.pourcentage = labyrinthe.getPourcentageMur();
     }
 
     /**
