@@ -1,4 +1,4 @@
-package main.java.fr.univlille.iut.SAE.labyrinthe;
+package fr.univlille.iut.SAE.labyrinthe;
 
 
 

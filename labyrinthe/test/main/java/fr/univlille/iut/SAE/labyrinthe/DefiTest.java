@@ -1,4 +1,4 @@
-package main.java.fr.univlille.iut.SAE.labyrinthe;
+package fr.univlille.iut.SAE.labyrinthe;
 
 import fr.univlille.iut.SAE.labyrinthe.modele.Defi;
 import fr.univlille.iut.SAE.labyrinthe.modele.Difficulte;

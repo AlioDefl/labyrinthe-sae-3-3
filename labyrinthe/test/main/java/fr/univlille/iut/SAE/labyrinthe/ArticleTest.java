@@ -1,4 +1,4 @@
-package main.java.fr.univlille.iut.SAE.labyrinthe;
+package fr.univlille.iut.SAE.labyrinthe;
 
 import fr.univlille.iut.SAE.labyrinthe.modele.*;
 import org.junit.jupiter.api.BeforeEach;
@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class TestArticle {
+public class ArticleTest {
 
     private Joueur joueur;
     private Boutique boutique;
