@@ -207,7 +207,116 @@ Nous rencontrons quelques difficultés dans l’organisation et l’attribution 
 
 
 
+### Semaine du 27 octobre
+<span style="background-color:#eef2f7; padding:6px 10px; border-radius:6px; display:block; color:black;"> <ul style="color:black"> <li>Période de vacances : pause et récupération afin de revenir plus efficaces pour le jalon 2.</li> </ul> </span>
 
 
 
 
+### Semaine du 3 novembre 
+
+<span style="background-color:#eef2f7; padding:6px 10px; border-radius:6px; display:block; color:black;"> 
+<ul style="color:black"> 
+<li>Lancement de la réalisation du jalon 2</li> 
+<li>Implémentation du déplacement du joueur avec les touches du clavier</li> 
+<li>Conception et intégration d’une boutique dans le jeu</li> 
+<li>Amélioration générale du JavaFX (visuels et ergonomie)</li> </ul>
+ </span>
+
+---
+
+
+
+### Tâches attribuées
+
+| Tâche                                                                                                                                   | Membre du groupe              |
+| --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Déplacement du joueur au clavier</span>        | Alex MARESCAUX, Enzo DEWAME   |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Implémentation de la boutique</span>           | Emile CAMARD                  |
+| <span style="background-color:#ADD8E6; padding:2px 6px; border-radius:4px; color:black;">Amélioration du JavaFX / visuel</span>         | Aliocha DEFLOU                |
+| <span style="background-color:#FFD700; padding:2px 6px; border-radius:4px; color:black;">Tests sur les nouvelles fonctionnalités</span> | Matthieu CALESSE, Enzo DEWAME |
+
+
+
+
+### Sur quoi avons-nous bloqué
+
+<span style="background-color:#f5f5f5; padding:6px 10px; border-radius:6px; display:block; color:black;"> Nous devons analyser l’architecture actuelle du projet pour pouvoir intégrer correctement les nouvelles fonctionnalités (boutique, score, déplacements). Cela demande d’ajuster certaines parties du code afin de l’améliorer et de le rendre plus extensible. </span>
+
+### Qu'allons-nous faire la semaine prochaine
+
+<span style="background-color:#f5f5f5; padding:6px 10px; border-radius:6px; display:block; color:black;"> <ul> <li>Corriger les bugs liés aux nouvelles fonctionnalités</li> <li>Réaliser les tests unitaires sur les nouvelles méthodes</li> <li>Continuer l’amélioration de l’interface (JavaFX)</li> <li>Implémenter les labyrinthe parfaits (génération sans boucle)</li> <li>Début de la réflexion et développement sur le score</li> <li>Gestion de l’accessibilité au labyrinthe dans le mode progression</li> </ul> </span>
+
+
+###  Semaine du 13 novembre
+
+<span style="background-color:#eef2f7; padding:6px 10px; border-radius:6px; display:block; color:black;">
+<ul style="color:black">
+<li>Ajout d’un thème Bob l’Éponge</li>
+<li>Correction du mode libre avec labyrinthe parfait</li>
+<li>Implémentation et stabilisation du labyrinthe parfait</li>
+<li>Ajout d’articles et corrections dans la boutique</li>
+<li>Corrections du pom.xml et amélioration des tests</li>
+</ul>
+</span>
+
+---
+
+###  Tâches attribuées
+
+| Tâche                                                                                                                                  | Membre du groupe                     |
+|----------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------|
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Thème Bob l’Éponge </span> | Aliocha DEFLOU     |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Correctifs mode libre et progression</span>      | Enzo DEWAME, Alex MARESCAUX          |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Implémentation labyrinthe parfait</span>         | Alex MARESCAUX                           |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Ajout d'Article et modifications boutique</span> | Émile CAMARD                         |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Corrections pom.xml & tests unitaires</span>     | Matthieu CALESSE, Alex MARESCAUX     |
+
+---
+
+###  Sur quoi avons-nous bloqué ?
+
+<span style="background-color:#f5f5f5; padding:6px 10px; border-radius:6px; display:block; color:black;">
+Quelques difficultés à stabiliser le labyrinthe parfait et la vue du mode libre, nécessitant plusieurs correctifs successifs.
+</span>
+
+---
+
+###  Objectifs pour la semaine prochaine
+
+<span style="background-color:#f5f5f5; padding:6px 10px; border-radius:6px; display:block; color:black;">
+<ul>
+<li>Finir les fonctionnalités du jalon 2 ainsi que le projet en général</li>
+<li>Vérifier que toutes les fonctionnalités fonctionnent correctement et résoudre les bugs actuels</li>
+</ul>
+</span>
+
+### Semaine du 17 au 21 novembre — Dernière semaine
+
+<span style="background-color:#eef2f7; padding:6px 10px; border-radius:6px; display:block; color:black;">
+<ul style="color:black">
+<li>Finalisation de la génération de labyrinthe</li>
+<li>Ajout d’étapes supplémentaires et ajustement de la progression (étapes 4, 5 et 6)</li>
+<li>Modification de la sauvegarde</li>
+<li>Nettoyage du dépôt (suppression des binaires/target, correction des branches, rebase, merge final)</li>
+<li>Rendu Dev Efficace</li>
+</ul>
+</span>
+
+---
+
+### Tâches attribuées
+
+| Tâche                                                                                                                                  | Membre du groupe                     |
+|----------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------|
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Finalisation de la génération de labyrinthe</span> | Alex MARESCAUX     |   |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Nettoyage du dépôt (suppression des binaires/target, correction des branches, rebase, merge final)</span>         | Alex MARESCAUX, Matthieu CALESSE                           |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Modification de la sauvegarde</span> | Matthieu CALESSE                          |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Ajout d’étapes supplémentaires et ajustement de la progression (étapes 4, 5 et 6)</span>     | Matthieu CALESSE   |
+| <span style="background-color:#FFB6C1; padding:2px 6px; border-radius:4px; color:black;">Rendu Dev Efficace</span>     | Emile CAMARD  , Enzo DEWAME    |
+
+###  Sur quoi avons-nous bloqué ?
+
+<span style="background-color:#f5f5f5; padding:6px 10px; border-radius:6px; display:block; color:black;">
+Nous avons rencontré des conflits avec Git, ainsi que des difficultés lors de l’intégration des nouvelles fonctionnalités. 
+</span>

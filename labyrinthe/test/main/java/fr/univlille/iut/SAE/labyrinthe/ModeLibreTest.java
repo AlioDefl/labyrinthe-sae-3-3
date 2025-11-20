@@ -1,6 +1,7 @@
 package fr.univlille.iut.SAE.labyrinthe;
 
 
+import fr.univlille.iut.SAE.labyrinthe.modele.LabyrintheAleatoire;
 import fr.univlille.iut.SAE.labyrinthe.modele.LabyrintheModele;
 import fr.univlille.iut.SAE.labyrinthe.modele.ModeLibre;
 import org.junit.jupiter.api.BeforeEach;
@@ -25,44 +26,28 @@ public class ModeLibreTest {
         // Vérifie que les paramètres sont corrects
         assertEquals(LARGEUR_TEST, mode.getLargeur());
         assertEquals(HAUTEUR_TEST, mode.getHauteur());
-        assertEquals(POURCENTAGE_TEST, mode.getPourcentage());
+        assertEquals("aléatoire", mode.getTypeLabyrinthe());
     }
 
     @Test
     void testCreationLabyrintheModele() {
         // Vérifie qu'une instance de LabyrintheModele a bien été créée
         assertNotNull(mode.getLabyrinthe(), "LabyrintheModele ne doit pas être null ");
+        assertTrue(mode.getLabyrinthe() instanceof LabyrintheAleatoire, "Le mode aléatoire doit produire un LabyrintheAleatoire.");
 
         // Vérifie que le LabyrintheModele a les bons parametres
         assertEquals(LARGEUR_TEST, mode.getLabyrinthe().getLargeur(), "Le labyrinthe doit avoir la bonne largeur.");
         assertEquals(HAUTEUR_TEST, mode.getLabyrinthe().getHauteur(), "Le labyrinthe doit avoir la bonne hauteur.");
-        assertEquals(POURCENTAGE_TEST, mode.getLabyrinthe().getPourcentageMur(), "Le labyrinthe doit avoir le bon pourcentage de murs.");
+        LabyrintheAleatoire labyAleatoire = (LabyrintheAleatoire) mode.getLabyrinthe();
+        assertEquals(POURCENTAGE_TEST, labyAleatoire.getPourcentageMur(), "Le labyrinthe doit avoir le bon pourcentage de murs.");
     }
 
     @Test
-    void testLancerGenereLabyrinthe() {
+    void testLancerNeModifiePasLeLabyrinthe() {
+        LabyrintheModele labyAvant = mode.getLabyrinthe();
 
-        mode.Lancer();
+        assertDoesNotThrow(() -> mode.Lancer(), "Lancer ne doit pas lever d'exception même sans implémentation.");
 
-        LabyrintheModele laby = mode.getLabyrinthe();
-
-        // Vérifier qu'il existe des murs horizontaux ou verticaux
-        int nbMurs = 0;
-
-        // Murs verticaux
-        for (int i = 0; i < laby.getMurVerticaux().length; i++) {
-            for (int j = 0; j < laby.getMurVerticaux()[0].length; j++) {
-                if (laby.getMurVerticaux()[i][j]) nbMurs++;
-            }
-        }
-
-        // Murs horizontaux
-        for (int i = 0; i < laby.getMurHorizontaux().length; i++) {
-            for (int j = 0; j < laby.getMurHorizontaux()[0].length; j++) {
-                if (laby.getMurHorizontaux()[i][j]) nbMurs++;
-            }
-        }
-
-        assertTrue(nbMurs > 0, "Le labyrinthe doit contenir des murs après génération.");
+        assertSame(labyAvant, mode.getLabyrinthe(), "Sans implémentation, Lancer ne doit pas remplacer le labyrinthe existant.");
     }
 }

@@ -19,14 +19,17 @@ public class LabyrintheParfaitTest {
         assertEquals(8, laby.getDistanceMinimale());
     }
 
-    // Test la grille vide avant génération
+    // Vérifie l'initialisation des murs
     @Test
-    public void testGrilleAvantGeneration() {
+    public void testMursInitialisesAvecBonneTaille() {
         LabyrintheParfait laby = new LabyrintheParfait(4, 4, 2);
-        boolean[][] grille = laby.getGrille();
-        // La grille doit être initialisée (toutes cases peuvent être murs ou vides selon implémentation)
-        assertEquals(4, grille.length);
-        assertEquals(4, grille[0].length);
+        boolean[][] mursVerticaux = laby.getMurVerticaux();
+        boolean[][] mursHorizontaux = laby.getMurHorizontaux();
+
+        assertEquals(3, mursVerticaux.length);
+        assertEquals(4, mursVerticaux[0].length);
+        assertEquals(3, mursHorizontaux.length);
+        assertEquals(4, mursHorizontaux[0].length);
     }
 
     // Test génération parfaite : la méthode genererLaby crée bien les murs selon l’algo
@@ -34,22 +37,26 @@ public class LabyrintheParfaitTest {
     public void testGenerationParfaitMurs() {
         LabyrintheParfait laby = new LabyrintheParfait(4, 4, 3);
         laby.genererLaby(); // doit appeler genererParfait
-        boolean[][] grille = laby.getGrille();
+        int passages = 0;
 
-        // On vérifie qu'il existe au moins un passage (case libre) : entrée ou sortie
-        int libres = 0;
-        for (int i = 0; i < laby.getLargeur(); i++) {
-            for (int j = 0; j < laby.getHauteur(); j++) {
-                if (!grille[i][j]) libres++;
+        for (boolean[] ligne : laby.getMurVerticaux()) {
+            for (boolean mur : ligne) {
+                if (!mur) passages++;
             }
         }
-        assertTrue(libres > 0, "Le labyrinthe parfait doit contenir au moins un passage libre.");
+        for (boolean[] ligne : laby.getMurHorizontaux()) {
+            for (boolean mur : ligne) {
+                if (!mur) passages++;
+            }
+        }
+        assertTrue(passages > 0, "Des murs doivent être retirés pour créer des passages.");
     }
 
     // Test position entrée/sortie atteignable
     @Test
     public void testEntreeSortieAccessibles() {
-        LabyrintheParfait laby = new LabyrintheParfait(5, 5, 3);
+        int distanceMin = 3;
+        LabyrintheParfait laby = new LabyrintheParfait(5, 5, distanceMin);
         laby.genererLaby();
         // Entrée et sortie définies dans le constructeur parent
         Coordonnee entree = laby.getEntree();
@@ -57,9 +64,12 @@ public class LabyrintheParfaitTest {
         // On vérifie que entrée et sortie sont dans la grille
         assertNotNull(entree);
         assertNotNull(sortie);
-        // Vérifie bien que les cases entrée et sortie ne sont pas des murs
-        assertFalse(laby.getGrille()[entree.getX()][entree.getY()]);
-        assertFalse(laby.getGrille()[sortie.getX()][sortie.getY()]);
+        assertTrue(entree.getX() >= 0 && entree.getX() < laby.getHauteur());
+        assertTrue(entree.getY() >= 0 && entree.getY() < laby.getLargeur());
+        assertTrue(sortie.getX() >= 0 && sortie.getX() < laby.getHauteur());
+        assertTrue(sortie.getY() >= 0 && sortie.getY() < laby.getLargeur());
+        assertNotEquals(entree, sortie);
+        assertTrue(entree.distance(sortie) >= distanceMin, "La distance respecte le minimum demandé.");
     }
 
     // Test la distance minimale (ce test est conceptuel, car la vérification de parcours n'est pas triviale sans BFS)

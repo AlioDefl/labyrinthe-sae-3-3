@@ -15,7 +15,7 @@ public class DefiTest {
 
     @BeforeEach
     public void setUp() {
-        labtest = new LabyrintheModele(10, 10, 10);
+        labtest = new LabyrintheModeleStub(10, 10);
         // 2. Création défi difficulté FACILE
         defiFacile = new Defi(Difficulte.FACILE, labtest, 1);
     }
