@@ -853,10 +853,9 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         int jx = posJoueur.getX(); // ligne
         int jy = posJoueur.getY(); // colonne
 
-        // position de la mini‑carte sur le canvas (à droite de la grande carte)
         double miniOffsetX = largeur * size + 40;
         double miniOffsetY = 40;
-        double miniCase = size; // taille d’une case de la mini‑carte (peut être = tailleCase)
+        double miniCase = size;
 
         // fond de la mini‑carte
         Rectangle fondMini = new Rectangle(
@@ -871,65 +870,93 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         fondMini.setStroke(Color.BLACK);
         canvas.getChildren().add(fondMini);
 
-        // titre / indication
         Label miniTitre = new Label("Autour de vous");
         miniTitre.setLayoutX(miniOffsetX - 5);
         miniTitre.setLayoutY(miniOffsetY - 30);
         canvas.getChildren().add(miniTitre);
 
-        int visionRayon = 1; // 3x3 autour du joueur
+        int visionRayon = 1;
 
-        // dx, dy balayent le carré 3x3 centré sur le joueur
         for (int dy = -visionRayon; dy <= visionRayon; dy++) {
             for (int dx = -visionRayon; dx <= visionRayon; dx++) {
-
-                // Coordonnées dans le labyrinthe
-                int cellMazeX = jx + dy;  // ligne
-                int cellMazeY = jy + dx;  // colonne
-
-                // Position dans la mini‑carte (0..2)
-                int rowMini = dy + visionRayon; // 0,1,2
-                int colMini = dx + visionRayon; // 0,1,2
+                int cellMazeX = jx + dy;
+                int cellMazeY = jy + dx;
+                int rowMini = dy + visionRayon;
+                int colMini = dx + visionRayon;
 
                 double cellX = miniOffsetX + colMini * miniCase;
                 double cellY = miniOffsetY + rowMini * miniCase;
 
-                // grille de base (carré léger pour chaque case)
                 Rectangle caseRect = new Rectangle(cellX, cellY, miniCase, miniCase);
                 caseRect.setFill(Color.TRANSPARENT);
                 caseRect.setStroke(Color.LIGHTGRAY);
                 canvas.getChildren().add(caseRect);
 
-                // si la case est hors du labyrinthe, on ne trace pas de murs
                 if (cellMazeX < 0 || cellMazeX >= hauteur || cellMazeY < 0 || cellMazeY >= largeur) {
+                    //case hors du labyrinthe : case noire mais pas accessible
+                    Rectangle caseNoire = new Rectangle(cellX, cellY, miniCase, miniCase);
+                    caseNoire.setFill(Color.DARKGRAY);
+                    canvas.getChildren().add(caseNoire);
                     continue;
+
                 }
 
-                // murs verticaux entre colonne cellMazeY et cellMazeY+1 sur cette ligne
+                // murs verticaux internes
                 if (cellMazeY < largeur - 1 && mursV[cellMazeY][cellMazeX]) {
-                    double x = cellX + miniCase;  // bord droit de cette case
+                    double x = cellX + miniCase;
                     Line lineV = new Line(x, cellY, x, cellY + miniCase);
                     lineV.setStroke(Color.BLACK);
                     canvas.getChildren().add(lineV);
                 }
 
-                // murs horizontaux entre ligne cellMazeX et cellMazeX+1 sur cette colonne
+                // murs horizontaux internes
                 if (cellMazeX < hauteur - 1 && mursH[cellMazeX][cellMazeY]) {
-                    double y = cellY + miniCase;  // bord bas de cette case
+                    double y = cellY + miniCase;
                     Line lineH = new Line(cellX, y, cellX + miniCase, y);
+                    lineH.setStroke(Color.BLACK);
+                    canvas.getChildren().add(lineH);
+                }
+
+                // murs extérieurs si la case est sur un bord du labyrinthe
+                if (cellMazeY == 0) { // mur gauche
+                    Line lineV = new Line(cellX, cellY, cellX, cellY + miniCase);
+                    lineV.setStroke(Color.BLACK);
+                    canvas.getChildren().add(lineV);
+                }
+                if (cellMazeY == largeur - 1) { // mur droit
+                    Line lineV = new Line(cellX + miniCase, cellY, cellX + miniCase, cellY + miniCase);
+                    lineV.setStroke(Color.BLACK);
+                    canvas.getChildren().add(lineV);
+                }
+                if (cellMazeX == 0) { // mur haut
+                    Line lineH = new Line(cellX, cellY, cellX + miniCase, cellY);
+                    lineH.setStroke(Color.BLACK);
+                    canvas.getChildren().add(lineH);
+                }
+                if (cellMazeX == hauteur - 1) { // mur bas
+                    Line lineH = new Line(cellX, cellY + miniCase, cellX + miniCase, cellY + miniCase);
                     lineH.setStroke(Color.BLACK);
                     canvas.getChildren().add(lineH);
                 }
             }
         }
 
-        // marquer la position exacte du joueur au centre de la mini‑carte
+        // image du joueur
         double joueurMiniX = miniOffsetX + visionRayon * miniCase + miniCase / 2;
         double joueurMiniY = miniOffsetY + visionRayon * miniCase + miniCase / 2;
-        Circle joueurPoint = new Circle(joueurMiniX, joueurMiniY, miniCase / 4, Color.BLUE);
-        canvas.getChildren().add(joueurPoint);
+        try {
+            Image joueurImage = bobImage;
+            ImageView joueurView = new ImageView(joueurImage);
+            joueurView.setFitWidth(miniCase);
+            joueurView.setFitHeight(miniCase);
+            joueurView.setX(joueurMiniX - miniCase / 2);
+            joueurView.setY(joueurMiniY - miniCase / 2);
+            canvas.getChildren().add(joueurView);
+        } catch (Exception e) {
+            Circle joueurPoint = new Circle(joueurMiniX, joueurMiniY, miniCase / 4, Color.BLUE);
+            canvas.getChildren().add(joueurPoint);
+        }
 
-        // ajuster la taille du canvas
         double totalWidth = miniOffsetX + miniCase * 3 + 60;
         double totalHeight = Math.max(hauteur * size, miniOffsetY + miniCase * 3 + 60);
         canvas.setPrefSize(totalWidth, totalHeight);
