@@ -13,25 +13,35 @@ import java.util.*;
  * aléatoirement, observé par des {@link JeuObservateur} et le joueur peut s'y déplacer.
  * </p>
  */
-public class LabyrintheModele implements Labyrinthe, Serializable {
+public abstract class LabyrintheModele implements  Serializable {
 
-    private boolean[][] grille;
-    private int largeur;
-    private int hauteur;
-    private int pourcentageMur;
-    private boolean[][] murVerticaux;
-    private boolean[][] murHorizontaux;
-    private Coordonnee entree;
-    private Coordonnee sortie;
-    private Coordonnee positionJoueur;
+    protected boolean[][] grille;
+    protected int largeur;
+    protected int hauteur;
+    protected boolean[][] murVerticaux;
+    protected boolean[][] murHorizontaux;
+    protected Coordonnee entree;
+    protected Coordonnee sortie;
+    protected Coordonnee positionJoueur;
     transient Random rand = new Random();
-    private transient List<JeuObservateur> observables;
-    private boolean reussi;
+    protected transient List<JeuObservateur> observables;
+    protected boolean reussi;
     public static final Random RAND = new Random();
     public int etapeActuelle;
     public int niveauDefi;
-    private int coupsRestants = 0;
-    private int coupsJoues = 0; // Nombre de coups déjà joués
+    protected int coupsRestants = 0;
+
+    public int getCoupsJoues() {
+        return coupsJoues;
+    }
+
+    public void setCoupsJoues(int coupsJoues) {
+        this.coupsJoues = coupsJoues;
+    }
+
+    protected int coupsJoues = 0; // Nombre de coups déjà joués
+
+
 
     public int getCoupsRestants() {
         return coupsRestants;
@@ -52,13 +62,10 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
      *
      * @param largeur       largeur de la grille
      * @param hauteur       hauteur de la grille
-     * @param pourcentageMur pourcentage de murs à ajouter
      */
-    public LabyrintheModele(int largeur, int hauteur, int pourcentageMur) {
+    public LabyrintheModele(int largeur, int hauteur) {
         this.largeur = largeur;
-        this.hauteur = hauteur;
-        this.pourcentageMur = pourcentageMur;
-        this.entree = new Coordonnee(0, 0);
+        this.hauteur = hauteur;this.entree = new Coordonnee(0, 0);
         this.sortie = new Coordonnee(hauteur - 1, largeur - 1);
         this.positionJoueur = new Coordonnee(0, 0);
         this.grille = new boolean[largeur][hauteur];
@@ -68,8 +75,6 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
         this.murHorizontaux = new boolean[hauteur - 1][largeur];
         this.coupsRestants = largeur * hauteur / 2;
 
-
-        initialiserMurs(largeur, hauteur);
     }
 
     /**
@@ -77,15 +82,15 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
      *
      * @param largeur       largeur du labyrinthe
      * @param hauteur       hauteur du labyrinthe
-     * @param pourcentageMur pourcentage de murs
      * @param etapeActuelle numéro de l'étape actuelle
      * @param niveauDefi    numéro du défi
      */
-    public LabyrintheModele(int largeur, int hauteur, int pourcentageMur, int etapeActuelle, int niveauDefi) {
-        this(largeur, hauteur, pourcentageMur);
+    public LabyrintheModele(int largeur, int hauteur, int etapeActuelle, int niveauDefi) {
+        this(largeur, hauteur);
         this.etapeActuelle = etapeActuelle;
         this.niveauDefi = niveauDefi;
     }
+
 
     /**
      * Constructeur pour créer un labyrinthe existant à partir d'une grille donnée.
@@ -102,7 +107,6 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
         this.rand = new Random();
         this.murVerticaux = new boolean[largeur - 1][hauteur];
         this.murHorizontaux = new boolean[hauteur - 1][largeur];
-        initialiserMurs(largeur, hauteur);
     }
 
     /**
@@ -111,7 +115,7 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
      * @param largeur largeur de la grille
      * @param longueur hauteur de la grille
      */
-    public void initialiserMurs(int largeur, int longueur){
+    protected void initialiserMurs(int largeur, int longueur){
         for (int i = 0; i < largeur - 1; i++) {
             for (int j = 0; j < hauteur; j++) {
                 murVerticaux[i][j] = true;
@@ -122,6 +126,20 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
                 murHorizontaux[i][j] = true;
             }
         }
+    }
+
+    public List<Coordonnee> voisins(int ligne, int colonne){
+        List<Coordonnee> listeVoisins = new ArrayList<>();
+        if(ligne > 0) listeVoisins.add(new Coordonnee(ligne -1, colonne));
+        if(ligne < hauteur -1) listeVoisins.add(new Coordonnee(ligne +1, colonne));
+        if(colonne > 0) listeVoisins.add(new Coordonnee(ligne, colonne -1));
+        if(colonne < largeur -1) listeVoisins.add(new Coordonnee(ligne, colonne +1));
+        return listeVoisins;
+
+    }
+
+    public void genererLaby(){
+        // Méthode abstraite à implémenter dans les sous-classes
     }
 
     // Getters et setters pour étapes et niveaux
@@ -135,8 +153,6 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
     public boolean[][] getMurHorizontaux() { return murHorizontaux; }
     public void setMurHorizontaux(boolean[][] murHorizontaux) { this.murHorizontaux = murHorizontaux; }
 
-    public int getCoupsJoues() {return coupsJoues;}
-    public void setCoupsJoues(int coupsJoues){this.coupsJoues = coupsJoues;}
     public Random getRand() { return rand; }
     public void setRand(Random rand) { this.rand = rand; }
     public void setObservables(List<JeuObservateur> observables) { this.observables = observables; }
@@ -154,10 +170,10 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
         this.positionJoueur = new Coordonnee(0, 0);
     }
 
-    @Override
+
     public void add(JeuObservateur observateur) { this.observables.add(observateur); }
 
-    @Override
+
     public void remove(JeuObservateur observateur) { this.observables.remove(observateur); }
 
     /**
@@ -182,6 +198,18 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
         return true;
     }
 
+    //Algorithme de génération de labyrinthe Parfait
+    public void enleverMurs(int ligne1, int colonne1, int ligne2, int colonne2){
+        if(estMur(ligne1, colonne1, ligne2, colonne2)){
+            if(ligne1 == ligne2){
+                murVerticaux[Math.min(colonne1,colonne2)][ligne1] = false;
+            } else if (colonne1 == colonne2) {
+                murHorizontaux[Math.min(ligne1,ligne2)][colonne1] = false;
+            }
+        }
+
+    }
+
     private boolean positionCorrecte(int ligne, int colonne) {
         return ligne >= 0 && ligne < hauteur && colonne >= 0 && colonne < largeur;
     }
@@ -189,186 +217,6 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
     private boolean adjacent(int ligne, int colonne, int ligne1, int colonne1) {
         return (ligne == ligne1 && Math.abs(colonne - colonne1) == 1)
                 || (colonne == colonne1 && Math.abs(ligne - ligne1) == 1);
-    }
-
-    /**
-     * Enlève un mur entre deux cases adjacentes.
-     *
-     * @param ligne1  ligne première case
-     * @param colonne1 colonne première case
-     * @param ligne2  ligne deuxième case
-     * @param colonne2 colonne deuxième case
-     */
-    public void enleverMurs(int ligne1, int colonne1, int ligne2, int colonne2){
-        if(estMur(ligne1, colonne1, ligne2, colonne2)){
-            if(ligne1 == ligne2) murVerticaux[Math.min(colonne1,colonne2)][ligne1] = false;
-            else if (colonne1 == colonne2) murHorizontaux[Math.min(ligne1,ligne2)][colonne1] = false;
-        }
-    }
-
-    /**
-     * Retourne les coordonnées des voisins directs d'une case.
-     *
-     * @param ligne ligne de la case
-     * @param colonne colonne de la case
-     * @return liste des coordonnées des voisins
-     */
-    public List<Coordonnee> voisins(int ligne, int colonne){
-        List<Coordonnee> listeVoisins = new ArrayList<>();
-        if(ligne > 0) listeVoisins.add(new Coordonnee(ligne -1, colonne));
-        if(ligne < hauteur -1) listeVoisins.add(new Coordonnee(ligne +1, colonne));
-        if(colonne > 0) listeVoisins.add(new Coordonnee(ligne, colonne -1));
-        if(colonne < largeur -1) listeVoisins.add(new Coordonnee(ligne, colonne +1));
-        return listeVoisins;
-    }
-
-    /**
-     * Génère un labyrinthe aléatoire avec suppression partielle de murs.
-     */
-    @Override
-    public void genererLaby() {
-        initialiserMurs(largeur, hauteur);
-        genererParfait();
-        genererAleatoire();
-    }
-
-    protected void genererParfait() {
-        boolean[][] visite = new boolean[hauteur][largeur];
-        Stack<Coordonnee> pile = new Stack<>();
-
-        Coordonnee start = new Coordonnee(RAND.nextInt(hauteur), RAND.nextInt(largeur));
-        pile.push(start);
-        visite[start.getX()][start.getY()] = true;
-
-        while (true) {
-
-            if (!pile.isEmpty()) {
-                Coordonnee current = pile.peek();
-
-                List<Coordonnee> voisinsNonVisites = voisins(current.getX(), current.getY()).stream()
-                        .filter(c -> !visite[c.getX()][c.getY()])
-                        .toList();
-
-                if (!voisinsNonVisites.isEmpty()) {
-                    Coordonnee next = voisinsNonVisites.get(RAND.nextInt(voisinsNonVisites.size()));
-                    enleverMurs(current.getX(), current.getY(), next.getX(), next.getY());
-                    visite[next.getX()][next.getY()] = true;
-                    pile.push(next);
-                } else {
-                    pile.pop();
-                }
-            }
-
-            if (pile.isEmpty()) {
-                Coordonnee newStart = null;
-                Coordonnee connectedNeighbor = null;
-
-                boolean foundNewStart = false;
-
-                for(int i = 0; i < hauteur; i++) {
-                    if (foundNewStart) break;
-                    for(int j = 0; j < largeur; j++) {
-                        if (!visite[i][j]) {
-                            newStart = new Coordonnee(i, j);
-
-                            connectedNeighbor = voisins(i, j).stream()
-                                    .filter(c -> visite[c.getX()][c.getY()])
-                                    .findAny()
-                                    .orElse(null);
-
-                            if (connectedNeighbor != null) {
-                                foundNewStart = true;
-                                break;
-                            }
-                        }
-                    }
-                }
-
-                if (newStart == null) {
-                    break;
-                } else if (connectedNeighbor != null) {
-                    enleverMurs(newStart.getX(), newStart.getY(), connectedNeighbor.getX(), connectedNeighbor.getY());
-                    visite[newStart.getX()][newStart.getY()] = true;
-                    pile.push(newStart);
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-
-    /**
-     * Retire des murs aléatoirement pour créer des cycles (labyrinthe imparfait).
-     */
-    private void genererAleatoire() {
-        if (pourcentageMur > 0) {
-            int totalMurs = compterMurs();
-            int mursASupprimer = (int)(totalMurs * ((100.0 - pourcentageMur) / 100.0));
-            for (int i = 0; i < mursASupprimer; i++) {
-                retirerMurAleatoire();
-            }
-        }
-    }
-
-    private int compterMurs() {
-        int count = 0;
-        for (int i = 0; i < largeur - 1; i++)
-            for (int j = 0; j < hauteur; j++)
-                if (murVerticaux[i][j]) count++;
-        for (int i = 0; i < hauteur - 1; i++)
-            for (int j = 0; j < largeur; j++)
-                if (murHorizontaux[i][j]) count++;
-        return count;
-    }
-    /**
-     * Réinitialise le labyrinthe : remet le joueur à l'entrée et restaure les coups.
-     */
-    public void reinitialiser() {
-        // Remettre le joueur à l'entrée
-        this.positionJoueur = new Coordonnee(entree.getX(), entree.getY());
-
-        // Réinitialiser les coups restants (calculer à partir du pourcentage)
-        this.coupsRestants = calculerCoupsInitiaux();
-
-        System.out.println("🔄 Labyrinthe réinitialisé - Position : " +
-                positionJoueur.getX() + "," + positionJoueur.getY() +
-                " - Coups : " + coupsRestants);
-
-        // Notifier les observateurs
-        notifyObservers();
-    }
-
-    /**
-     * Calcule le nombre de coups initiaux basé sur la taille du labyrinthe.
-     *
-     * @return nombre de coups initiaux
-     */
-    private int calculerCoupsInitiaux() {
-        // Formule : (largeur + hauteur) * facteur
-        // Tu peux ajuster le facteur selon la difficulté
-        return (largeur + hauteur) * 2;
-    }
-
-    /**
-     * Retourne le nombre de coups initiaux du labyrinthe.
-     *
-     * @return nombre de coups au début
-     */
-    public int getCoupsInitiaux() {
-        return calculerCoupsInitiaux();
-    }
-
-    private void retirerMurAleatoire() {
-        boolean murRetire = false;
-        while (!murRetire) {
-            int x = RAND.nextInt(largeur);
-            int y = RAND.nextInt(hauteur);
-            if (RAND.nextBoolean()) {
-                if (x < largeur - 1 && murVerticaux[x][y]) { murVerticaux[x][y] = false; murRetire = true; }
-            } else {
-                if (y < hauteur - 1 && murHorizontaux[y][x]) { murHorizontaux[y][x] = false; murRetire = true; }
-            }
-        }
     }
 
     /**
@@ -426,8 +274,7 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
     public void setLargeur(int largeur) { this.largeur = largeur; }
     public int getHauteur() { return hauteur; }
     public void setHauteur(int hauteur) { this.hauteur = hauteur; }
-    public int getPourcentageMur() { return pourcentageMur; }
-    public void setPourcentageMur(int pourcentageMur) { this.pourcentageMur = pourcentageMur; }
+
     public Coordonnee getEntree() { return entree; }
     public void setEntree(Coordonnee entree) { this.entree = entree; }
     public Coordonnee getSortie() { return sortie; }
@@ -446,4 +293,42 @@ public class LabyrintheModele implements Labyrinthe, Serializable {
     public void enelverCoupsRestants(int nb) {
         this.coupsRestants -= nb;
     }
+
+    /**
+     * Réinitialise le labyrinthe : remet le joueur à l'entrée et restaure les coups.
+     */
+    public void reinitialiser() {
+        // Remettre le joueur à l'entrée
+        this.positionJoueur = new Coordonnee(entree.getX(), entree.getY());
+
+        // Réinitialiser les coups restants (calculer à partir du pourcentage)
+        this.coupsRestants = calculerCoupsInitiaux();
+
+        System.out.println("🔄 Labyrinthe réinitialisé - Position : " +
+                positionJoueur.getX() + "," + positionJoueur.getY() +
+                " - Coups : " + coupsRestants);
+
+        // Notifier les observateurs
+        notifyObservers();
+    }
+    /**
+     * Calcule le nombre de coups initiaux basé sur la taille du labyrinthe.
+     *
+     * @return nombre de coups initiaux
+     */
+    private int calculerCoupsInitiaux() {
+        // Formule : (largeur + hauteur) * facteur
+        // Tu peux ajuster le facteur selon la difficulté
+        return (largeur + hauteur) * 2;
+    }
+
+    /**
+     * Retourne le nombre de coups initiaux du labyrinthe.
+     *
+     * @return nombre de coups au début
+     */
+    public int getCoupsInitiaux() {
+        return calculerCoupsInitiaux();
+    }
+
 }
