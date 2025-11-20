@@ -15,7 +15,7 @@ import java.util.*;
  */
 public abstract class LabyrintheModele implements  Serializable {
 
-    protected boolean[][] grille;
+
     protected int largeur;
     protected int hauteur;
     protected boolean[][] murVerticaux;
@@ -68,7 +68,6 @@ public abstract class LabyrintheModele implements  Serializable {
         this.hauteur = hauteur;this.entree = new Coordonnee(0, 0);
         this.sortie = new Coordonnee(hauteur - 1, largeur - 1);
         this.positionJoueur = new Coordonnee(0, 0);
-        this.grille = new boolean[largeur][hauteur];
         this.observables = new ArrayList<>();
         this.reussi = false;
         this.murVerticaux = new boolean[largeur - 1][hauteur];
@@ -100,7 +99,6 @@ public abstract class LabyrintheModele implements  Serializable {
      * @param hauteur hauteur de la grille
      */
     public LabyrintheModele(boolean[][] laby, int largeur, int hauteur) {
-        this.grille = laby;
         this.largeur = largeur;
         this.hauteur = hauteur;
         this.observables = new ArrayList<>();
@@ -268,8 +266,7 @@ public abstract class LabyrintheModele implements  Serializable {
     }
 
     // Getters et setters pour les attributs restants
-    public boolean[][] getGrille() { return grille; }
-    public void setGrille(boolean[][] grille) { this.grille = grille; }
+
     public int getLargeur() { return largeur; }
     public void setLargeur(int largeur) { this.largeur = largeur; }
     public int getHauteur() { return hauteur; }

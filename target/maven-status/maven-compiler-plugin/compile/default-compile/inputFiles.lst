@@ -22,7 +22,6 @@
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/SauvegardeManager.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Teleporteur.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/AppManager.java
-/Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/ChoixModeVue.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/DefisVue.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/EtapeVue.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/JeuObservateur.java
@@ -37,5 +36,3 @@
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/ReussisVue.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/SelectionModeVue.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/SelectionProfilsVue.java
-/Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/VueLab.java
-/Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/VueModeLibre.java

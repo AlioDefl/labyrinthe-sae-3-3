@@ -14,7 +14,7 @@ import java.util.List;
  */
 public class AppManager extends Application implements Serializable {
     private Stage primaryStage;
-    private Joueur joueurActuel = new Joueur("invité", 0, 0);
+    private Joueur joueurActuel = new Joueur("invité", 0, 1);
     private List<Joueur> joueurs;
     private ModeDeJeu modeDeJeu;
     
