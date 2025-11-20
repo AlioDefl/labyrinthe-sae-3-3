@@ -111,9 +111,13 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         jeuContainer.setAlignment(Pos.CENTER);
 
         canvas = new Pane();
-        if(appManager.getModeDeJeu() instanceof ModeProgression && labyrinthe.getEtapeActuelle() == 3) {
+        // Dessiner le labyrinthe selon le mode et l'étape
+        System.out.println("Redessin du labyrinthe avec direction : " + directionActuelle);
+        if (appManager.getModeDeJeu() instanceof ModeProgression && labyrinthe.getEtapeActuelle() == 3 || labyrinthe.getEtapeActuelle() == 5) {
             dessinerGrilleAvecVisionReduite();
-        } else {
+        } else if (appManager.getModeDeJeu() instanceof ModeProgression && labyrinthe.getEtapeActuelle() == 6) {
+            dessinerLabyrintheCarte();
+        }else {
             dessinerLabyrinthe();
         }
         jeuContainer.getChildren().addAll(canvas);
@@ -470,12 +474,14 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
             // score = 0; // Décommenter si tu veux réinitialiser le score aussi
 
             // Redessiner le labyrinthe
-            if(appManager.getModeDeJeu() instanceof ModeProgression && labyrinthe.getEtapeActuelle() == 3) {
+            System.out.println("Redessin du labyrinthe avec direction : " + directionActuelle);
+            if (appManager.getModeDeJeu() instanceof ModeProgression && labyrinthe.getEtapeActuelle() == 3 || labyrinthe.getEtapeActuelle() == 5) {
                 dessinerGrilleAvecVisionReduite();
-            } else {
+            } else if (appManager.getModeDeJeu() instanceof ModeProgression && labyrinthe.getEtapeActuelle() == 6) {
+                dessinerLabyrintheCarte();
+            }else {
                 dessinerLabyrinthe();
             }
-
             mettreAJourStats();
             System.out.println("Défi recommencé");
         });
@@ -724,15 +730,211 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
 
         // Dessiner le labyrinthe selon le mode et l'étape
         System.out.println("Redessin du labyrinthe avec direction : " + directionActuelle);
-        if (appManager.getModeDeJeu() instanceof ModeProgression && labyrinthe.getEtapeActuelle() == 3) {
+        if (appManager.getModeDeJeu() instanceof ModeProgression && labyrinthe.getEtapeActuelle() == 3 || labyrinthe.getEtapeActuelle() == 5) {
             dessinerGrilleAvecVisionReduite();
-        } else {
+        } else if (appManager.getModeDeJeu() instanceof ModeProgression && labyrinthe.getEtapeActuelle() == 6) {
+            dessinerLabyrintheCarte();
+        }else {
             dessinerLabyrinthe();
         }
 
         // Mettre à jour les statistiques à l'écran
         mettreAJourStats();
     }
+
+    /**
+     * Dessine le labyrinthe complet en "carte" (sans joueur)
+     * + une mini‑carte 3x3 centrée sur la position du joueur.
+     */
+    private void dessinerLabyrintheCarte() {
+        canvas.getChildren().clear();
+
+        double size = tailleCase;          // taille normale des cases
+
+        int largeur = labyrinthe.getLargeur();
+        int hauteur = labyrinthe.getHauteur();
+
+        boolean[][] mursV = labyrinthe.getMurVerticaux();
+        boolean[][] mursH = labyrinthe.getMurHorizontaux();
+
+        // ----------------------------------------------------
+        // 1) GRANDE CARTE DU LABYRINTHE (SANS JOUEUR)
+        // ----------------------------------------------------
+
+        // Fond légèrement transparent derrière la grande carte
+        Rectangle fondCarte = new Rectangle(0, 0, largeur * size, hauteur * size);
+        fondCarte.setFill(Color.rgb(255, 255, 255, 0.7));
+        canvas.getChildren().add(fondCarte);
+
+        // murs verticaux
+        for (int i = 0; i < largeur - 1; i++) {
+            for (int j = 0; j < hauteur; j++) {
+                if (mursV[i][j]) {
+                    double x = (i + 1) * size;
+                    double y1 = j * size;
+                    double y2 = y1 + size;
+                    Line line = new Line(x, y1, x, y2);
+                    line.setStroke(Color.BLACK);
+                    canvas.getChildren().add(line);
+                }
+            }
+        }
+
+        // murs horizontaux
+        for (int j = 0; j < hauteur - 1; j++) {
+            for (int i = 0; i < largeur; i++) {
+                if (mursH[j][i]) {
+                    double x1 = i * size;
+                    double x2 = x1 + size;
+                    double y = (j + 1) * size;
+                    Line line = new Line(x1, y, x2, y);
+                    line.setStroke(Color.BLACK);
+                    canvas.getChildren().add(line);
+                }
+            }
+        }
+
+        // bordures extérieures de la grande carte
+        Line top = new Line(0, 0, largeur * size, 0);
+        Line bottom = new Line(0, hauteur * size, largeur * size, hauteur * size);
+        Line left = new Line(0, 0, 0, hauteur * size);
+        Line right = new Line(largeur * size, 0, largeur * size, hauteur * size);
+        top.setStroke(Color.BLACK);
+        bottom.setStroke(Color.BLACK);
+        left.setStroke(Color.BLACK);
+        right.setStroke(Color.BLACK);
+        canvas.getChildren().addAll(top, bottom, left, right);
+
+        // entrée (sur la grande carte)
+        Coordonnee entree = labyrinthe.getEntree();
+        try {
+            Image departImage = new Image(getClass().getResourceAsStream("/images/depart.png"));
+            ImageView departView = new ImageView(departImage);
+            departView.setFitWidth(size);
+            departView.setFitHeight(size);
+            departView.setX(entree.getY() * size);
+            departView.setY(entree.getX() * size);
+            canvas.getChildren().add(departView);
+        } catch (Exception e) {
+            Circle start = new Circle(
+                    entree.getY() * size + size / 2,
+                    entree.getX() * size + size / 2,
+                    size / 3,
+                    Color.GREEN
+            );
+            canvas.getChildren().add(start);
+        }
+
+        // sortie (sur la grande carte)
+        Coordonnee sortie = labyrinthe.getSortie();
+        try {
+            Image arriveImage = new Image(getClass().getResourceAsStream("/images/Arrive.jpg"));
+            ImageView arriveView = new ImageView(arriveImage);
+            arriveView.setFitWidth(size);
+            arriveView.setFitHeight(size);
+            arriveView.setX(sortie.getY() * size);
+            arriveView.setY(sortie.getX() * size);
+            canvas.getChildren().add(arriveView);
+        } catch (Exception e) {
+            Circle end = new Circle(
+                    sortie.getY() * size + size / 2,
+                    sortie.getX() * size + size / 2,
+                    size / 3,
+                    Color.RED
+            );
+            canvas.getChildren().add(end);
+        }
+
+        // ----------------------------------------------------
+        // 2) MINI‑CARTE 3x3 AUTOUR DU JOUEUR
+        // ----------------------------------------------------
+
+        Coordonnee posJoueur = labyrinthe.getPositionJoueur();
+        int jx = posJoueur.getX(); // ligne
+        int jy = posJoueur.getY(); // colonne
+
+        // position de la mini‑carte sur le canvas (à droite de la grande carte)
+        double miniOffsetX = largeur * size + 40;
+        double miniOffsetY = 40;
+        double miniCase = size; // taille d’une case de la mini‑carte (peut être = tailleCase)
+
+        // fond de la mini‑carte
+        Rectangle fondMini = new Rectangle(
+                miniOffsetX - 10,
+                miniOffsetY - 10,
+                miniCase * 3 + 20,
+                miniCase * 3 + 20
+        );
+        fondMini.setArcWidth(10);
+        fondMini.setArcHeight(10);
+        fondMini.setFill(Color.rgb(255, 255, 255, 0.9));
+        fondMini.setStroke(Color.BLACK);
+        canvas.getChildren().add(fondMini);
+
+        // titre / indication
+        Label miniTitre = new Label("Autour de vous");
+        miniTitre.setLayoutX(miniOffsetX - 5);
+        miniTitre.setLayoutY(miniOffsetY - 30);
+        canvas.getChildren().add(miniTitre);
+
+        int visionRayon = 1; // 3x3 autour du joueur
+
+        // dx, dy balayent le carré 3x3 centré sur le joueur
+        for (int dy = -visionRayon; dy <= visionRayon; dy++) {
+            for (int dx = -visionRayon; dx <= visionRayon; dx++) {
+
+                // Coordonnées dans le labyrinthe
+                int cellMazeX = jx + dy;  // ligne
+                int cellMazeY = jy + dx;  // colonne
+
+                // Position dans la mini‑carte (0..2)
+                int rowMini = dy + visionRayon; // 0,1,2
+                int colMini = dx + visionRayon; // 0,1,2
+
+                double cellX = miniOffsetX + colMini * miniCase;
+                double cellY = miniOffsetY + rowMini * miniCase;
+
+                // grille de base (carré léger pour chaque case)
+                Rectangle caseRect = new Rectangle(cellX, cellY, miniCase, miniCase);
+                caseRect.setFill(Color.TRANSPARENT);
+                caseRect.setStroke(Color.LIGHTGRAY);
+                canvas.getChildren().add(caseRect);
+
+                // si la case est hors du labyrinthe, on ne trace pas de murs
+                if (cellMazeX < 0 || cellMazeX >= hauteur || cellMazeY < 0 || cellMazeY >= largeur) {
+                    continue;
+                }
+
+                // murs verticaux entre colonne cellMazeY et cellMazeY+1 sur cette ligne
+                if (cellMazeY < largeur - 1 && mursV[cellMazeY][cellMazeX]) {
+                    double x = cellX + miniCase;  // bord droit de cette case
+                    Line lineV = new Line(x, cellY, x, cellY + miniCase);
+                    lineV.setStroke(Color.BLACK);
+                    canvas.getChildren().add(lineV);
+                }
+
+                // murs horizontaux entre ligne cellMazeX et cellMazeX+1 sur cette colonne
+                if (cellMazeX < hauteur - 1 && mursH[cellMazeX][cellMazeY]) {
+                    double y = cellY + miniCase;  // bord bas de cette case
+                    Line lineH = new Line(cellX, y, cellX + miniCase, y);
+                    lineH.setStroke(Color.BLACK);
+                    canvas.getChildren().add(lineH);
+                }
+            }
+        }
+
+        // marquer la position exacte du joueur au centre de la mini‑carte
+        double joueurMiniX = miniOffsetX + visionRayon * miniCase + miniCase / 2;
+        double joueurMiniY = miniOffsetY + visionRayon * miniCase + miniCase / 2;
+        Circle joueurPoint = new Circle(joueurMiniX, joueurMiniY, miniCase / 4, Color.BLUE);
+        canvas.getChildren().add(joueurPoint);
+
+        // ajuster la taille du canvas
+        double totalWidth = miniOffsetX + miniCase * 3 + 60;
+        double totalHeight = Math.max(hauteur * size, miniOffsetY + miniCase * 3 + 60);
+        canvas.setPrefSize(totalWidth, totalHeight);
+    }
+
 
 
 
