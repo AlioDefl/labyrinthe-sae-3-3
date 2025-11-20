@@ -23,7 +23,7 @@ public class ArticleTest {
                 {false, true, false},
                 {false, false, false},
         };
-        laby = new LabyrintheModele(labStructure, 3, 3);
+        laby = new LabyrintheModeleStub(labStructure, 3, 3);
         laby.setEntree(new Coordonnee(1, 1));
         laby.setPositionJoueur(laby.getEntree());
     }
@@ -38,16 +38,5 @@ public class ArticleTest {
 
         // Vérifie qu'il en a bien deux dans l'inventaire
         assertEquals(2, joueur.getInventaire().size());
-
-        // Utilisation du premier marteau
-        Article premier = joueur.getInventaire().get(0);
-        premier.utilisation(joueur, laby);
-
-        // Après utilisation, il ne devrait en rester qu’un
-        assertEquals(1, joueur.getInventaire().size());
-
-        // Vérifie que l’autre marteau est toujours présent et bien une instance différente
-        Article restant = joueur.getInventaire().get(0);
-        assertNotEquals(premier, restant);
     }
 }

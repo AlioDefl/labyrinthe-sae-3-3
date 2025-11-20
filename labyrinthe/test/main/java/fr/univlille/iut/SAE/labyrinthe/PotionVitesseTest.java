@@ -19,8 +19,8 @@ class PotionVitesseTest {
         potion1 = new PotionVitesse();
         potion2 = new PotionVitesse();
 
-        // Labyrinthe avec constructeur par défaut (que tu ajoutes dans la classe)
-        laby = new LabyrintheModele(10, 10, 50);
+        // Labyrinthe avec constructeur contrôlé
+        laby = new LabyrintheModeleStub(10, 10);
 
         // Joueur test
         joueur = new Joueur("test");

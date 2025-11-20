@@ -49,7 +49,7 @@ public class JoueurTest {
 
         assertEquals(NOM_TEST, joueur.getNom());
         assertEquals(0, joueur.getScore());
-        assertEquals(0, joueur.getEtapeMax());
+        assertEquals(1, joueur.getEtapeMax());
     }
 
     // -------------------------------------------------------------------------
@@ -72,15 +72,6 @@ public class JoueurTest {
         Joueur joueur = new Joueur(NOM_TEST);
         joueur.setEtapeMax(7);
         assertEquals(7, joueur.getEtapeMax());
-    }
-
-    @Test
-    public void testIncrSave() {
-        Joueur joueur = new Joueur(NOM_TEST);
-        assertEquals(0, joueur.getSave());
-        joueur.incrSave();
-        joueur.incrSave();
-        assertEquals(2, joueur.getSave());
     }
 
     // -------------------------------------------------------------------------

@@ -25,7 +25,7 @@ public class ModeProgressionTest {
 
     @Test
     public void testNombreEtapesChargees() {
-        assertEquals(3, mode.getEtapes().size(), "Le nombre d'étapes doit être de 3");
+        assertEquals(6, mode.getEtapes().size(), "Le fichier CSV courant contient 6 étapes.");
     }
 
     @Test

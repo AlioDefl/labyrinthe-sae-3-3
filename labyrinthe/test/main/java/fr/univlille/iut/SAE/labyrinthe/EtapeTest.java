@@ -20,7 +20,7 @@ class EtapeTest {
     @BeforeEach
     public void setUp() {
         etape = new Etape(1);
-        LabyrintheModele lb = new LabyrintheModele(10,10,70);
+        LabyrintheModele lb = new LabyrintheModeleStub(10,10);
         defi1 = new Defi(Difficulte.FACILE, lb,2);
         defi2 = new Defi(Difficulte.DIFFICILE, lb,1);
         etape.getDefis().add(defi1);

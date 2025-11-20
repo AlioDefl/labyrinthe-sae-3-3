@@ -21,7 +21,7 @@ public class LabyrintheTest {
 
     @BeforeEach
     public void setUp() {
-        lab = new LabyrintheModele(l, 3, 3);
+        lab = new LabyrintheModeleStub(l, 3, 3);
 
         // Supprimer tous les murs pour les tests
         for (int i = 0; i < 2; i++)
