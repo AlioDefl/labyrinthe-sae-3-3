@@ -1,0 +1,15 @@
+fr/univlille/iut/SAE/labyrinthe/modele/Defi.class
+fr/univlille/iut/SAE/labyrinthe/modele/Etape.class
+fr/univlille/iut/SAE/labyrinthe/modele/Boutique.class
+fr/univlille/iut/SAE/labyrinthe/modele/Joueur.class
+fr/univlille/iut/SAE/labyrinthe/modele/ModeDeJeu.class
+fr/univlille/iut/SAE/labyrinthe/App.class
+fr/univlille/iut/SAE/labyrinthe/modele/Jeu.class
+fr/univlille/iut/SAE/labyrinthe/controleur/Controleur.class
+fr/univlille/iut/SAE/labyrinthe/modele/Coordonnee.class
+fr/univlille/iut/SAE/labyrinthe/modele/Partie.class
+fr/univlille/iut/SAE/labyrinthe/modele/Labyrinthe.class
+fr/univlille/iut/SAE/labyrinthe/modele/JeuObservateur.class
+fr/univlille/iut/SAE/labyrinthe/modele/LabyrintheModele.class
+fr/univlille/iut/SAE/labyrinthe/modele/Article.class
+fr/univlille/iut/SAE/labyrinthe/modele/Difficulte.class
