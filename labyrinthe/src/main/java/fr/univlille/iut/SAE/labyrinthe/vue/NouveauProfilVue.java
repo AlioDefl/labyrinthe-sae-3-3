@@ -127,7 +127,7 @@ public class NouveauProfilVue {
         }
 
         // Créer le nouveau joueur
-        Joueur nouveauJoueur = new Joueur(nom, 0, 0);
+        Joueur nouveauJoueur = new Joueur(nom, 0, 1);
         appManager.ajouterJoueur(nouveauJoueur);
 
         // Connecter le joueur

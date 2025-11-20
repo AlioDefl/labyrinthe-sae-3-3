@@ -36,13 +36,8 @@ public class Joueur implements Serializable {
      * @param etapeMax l'étape maximale initiale
      */
     public Joueur(String nom, int score, int etapeMax) {
-        this.nom = nom;
-        this.score = score;
-        this.etapeMax = etapeMax;
-        this.difficultesDebloquees = new boolean[3]; // FACILE, MOYEN, DIFFICILE
-        this.difficultesDebloquees[0] = true; // Le niveau facile est toujours débloqué
-        this.argent = 100;
-        this.inventaire = new ArrayList<>();
+        this(nom, score, etapeMax, 100, new ArrayList<>());
+
     }
 
     public Joueur(String nom, int score, int etapeMax, int argent, ArrayList<Article> inventaire) {
@@ -53,6 +48,7 @@ public class Joueur implements Serializable {
         this.difficultesDebloquees[0] = true; // Le niveau facile est toujours débloqué
         this.argent = argent;
         this.inventaire = inventaire;
+        System.out.println("🎮 Joueur créé : " + this.toString());
     }
 
 
@@ -62,7 +58,7 @@ public class Joueur implements Serializable {
      * @param nom le nom du joueur
      */
     public Joueur(String nom) {
-        this(nom, 0, 0);
+        this(nom, 0, 1);
     }
 
     // Getters et setters

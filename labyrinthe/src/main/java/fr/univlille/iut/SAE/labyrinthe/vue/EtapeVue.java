@@ -66,6 +66,7 @@ public class EtapeVue {
 
         // Récupérer l'étape maximale atteinte par le joueur
         int etapeMax = appManager.getJoueurActuel().getEtapeMax();
+        System.out.println("Etape maximale atteinte par le joueur " + appManager.getJoueurActuel().getNom() + " : " + etapeMax);
 
         // boutons pour chaque étape avec indicateurs
         Button etape1Button = creerBoutonEtape(1, etapeMax);
@@ -146,6 +147,7 @@ public class EtapeVue {
             indicateur = " ▶️ (" + defisReussis + "/" + defisTotal + ")"; // Étape en cours avec progression
         } else {
             indicateur = " 🔒"; // Étape verrouillée
+            System.out.println("🔒 Étape " + numeroEtape + " verrouillée pour le joueur " + appManager.getJoueurActuel().getNom());
         }
 
         Button bouton = creerBouton(texte + indicateur, 250, 60);
