@@ -1,40 +1,40 @@
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/App.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/controleur/Controleur.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Article.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Boutique.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Coordonnee.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Defi.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Difficulte.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Etape.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Jeu.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/JeuObservateur.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Joueur.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Labyrinthe.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/LabyrintheAleatoire.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/LabyrintheModele.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/LabyrintheParfait.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Marteau.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/ModeDeJeu.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/ModeLibre.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/ModeProgression.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Partie.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/PotionVitesse.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/SauvegardeManager.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/SoundManager.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Teleporteur.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/AppManager.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/DefisVue.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/EtapeVue.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/JeuObservateur.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/JeuVue.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/MenuBoutiqueVue.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/MenuPrincipalConnecteVue.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/MenuPrincipalVue.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/ModeLibreVue.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/ModeProgressionVue.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/NouveauProfilVue.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/ParametresAudioVue.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/ProfilDetailleVue.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/ReussisVue.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/SelectionModeVue.java
-/home/infoetu/aliocha.deflou.etu/Semestre 3/devS3/H4_SAE3.3/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/SelectionProfilsVue.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\App.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\controleur\Controleur.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Article.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Boutique.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Coordonnee.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Defi.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Difficulte.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Etape.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Jeu.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\JeuObservateur.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Joueur.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Labyrinthe.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\LabyrintheAleatoire.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\LabyrintheModele.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\LabyrintheParfait.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Marteau.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\ModeDeJeu.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\ModeLibre.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\ModeProgression.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Partie.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\PotionVitesse.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\SauvegardeManager.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\SoundManager.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\modele\Teleporteur.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\AppManager.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\DefisVue.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\EtapeVue.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\JeuObservateur.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\JeuVue.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\MenuBoutiqueVue.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\MenuPrincipalConnecteVue.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\MenuPrincipalVue.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\ModeLibreVue.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\ModeProgressionVue.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\NouveauProfilVue.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\ParametresAudioVue.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\ProfilDetailleVue.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\ReussisVue.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\SelectionModeVue.java
+C:\Users\alioc\Desktop\IUT\H4_SAE3.3\labyrinthe\src\main\java\fr\univlille\iut\SAE\labyrinthe\vue\SelectionProfilsVue.java

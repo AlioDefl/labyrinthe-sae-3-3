@@ -10,18 +10,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * gestionnaire principal de l'application qui gere la navigation entre les differentes vues
+ * gestionnaire principal de l'application qui gere la navigation entre les
+ * differentes vues
  */
 public class AppManager extends Application implements Serializable {
     private Stage primaryStage;
     private Joueur joueurActuel = new Joueur("invité", 0, 6);
     private List<Joueur> joueurs;
     private ModeDeJeu modeDeJeu;
-    
+
     // Constantes pour les dimensions des fenêtres
     private static final int WINDOW_WIDTH = 800;
     private static final int WINDOW_HEIGHT = 600;
-    
+
     @Override
     public void start(Stage primaryStage) {
         this.primaryStage = primaryStage;
@@ -41,9 +42,9 @@ public class AppManager extends Application implements Serializable {
         primaryStage.setResizable(true);
         primaryStage.setMinWidth(600);
         primaryStage.setMinHeight(400);
+        primaryStage.setFullScreen(true);
         primaryStage.show();
     }
-
 
     public void quitterApplication() {
         // Arrêter la musique avant de quitter
@@ -61,16 +62,16 @@ public class AppManager extends Application implements Serializable {
         joueurs.add(new Joueur("Enzo", 600, 1));
         joueurs.add(new Joueur("Emile", 1500, 2));
     }
-    
+
     /**
      * change la scene actuelle
      */
     public void changerScene(Scene nouvelleScene) {
         primaryStage.setScene(nouvelleScene);
     }
-    
+
     // ========== MÉTHODES DE NAVIGATION ==========
-    
+
     /**
      * affiche le menu principal (non connecte)
      */
@@ -78,7 +79,7 @@ public class AppManager extends Application implements Serializable {
         MenuPrincipalVue menuVue = new MenuPrincipalVue(this);
         changerScene(menuVue.getScene());
     }
-    
+
     /**
      * affiche le menu principal avec un joueur connecte
      */
@@ -86,7 +87,7 @@ public class AppManager extends Application implements Serializable {
         MenuPrincipalConnecteVue menuVue = new MenuPrincipalConnecteVue(this);
         changerScene(menuVue.getScene());
     }
-    
+
     /**
      * affiche la selection des profils
      */
@@ -95,12 +96,12 @@ public class AppManager extends Application implements Serializable {
         changerScene(profilsVue.getScene());
     }
 
-    //Afficher les defis d'une etapes
+    // Afficher les defis d'une etapes
     public void afficherDefi(int etape) {
         DefisVue DefisVue = new DefisVue(this, etape);
         changerScene(DefisVue.getScene());
     }
-    
+
     /**
      * affiche la creation d'un nouveau profil
      */
@@ -108,7 +109,7 @@ public class AppManager extends Application implements Serializable {
         NouveauProfilVue nouveauProfilVue = new NouveauProfilVue(this);
         changerScene(nouveauProfilVue.getScene());
     }
-    
+
     /**
      * affiche les details d'un profil
      */
@@ -118,12 +119,12 @@ public class AppManager extends Application implements Serializable {
         changerScene(profilVue.getScene());
     }
 
-    //ReussisVue
+    // ReussisVue
     public void afficherReussis() {
         ReussisVue reussisVue = new ReussisVue(this);
         changerScene(reussisVue.getScene());
     }
-    
+
     /**
      * affiche la selection du mode de jeu
      */
@@ -131,7 +132,7 @@ public class AppManager extends Application implements Serializable {
         SelectionModeVue modeVue = new SelectionModeVue(this);
         changerScene(modeVue.getScene());
     }
-    
+
     /**
      * affiche le mode libre avec parametres
      */
@@ -139,7 +140,7 @@ public class AppManager extends Application implements Serializable {
         ModeLibreVue modeLibreVue = new ModeLibreVue(this);
         changerScene(modeLibreVue.getScene());
     }
-    
+
     /**
      * affiche le mode progression
      */
@@ -153,7 +154,6 @@ public class AppManager extends Application implements Serializable {
         primaryStage.setScene(vue.getScene());
     }
 
-
     /**
      * affiche la selection de difficulte pour une nouvelle partie
      */
@@ -162,16 +162,17 @@ public class AppManager extends Application implements Serializable {
         EtapeVue etapeVue = new EtapeVue(this);
         changerScene(etapeVue.getScene());
     }
-    
-    /* // je n'utilise plus la méthode
-     * affiche la selection de partie a charger
 
-    public void afficherChargerPartie() {
-        ChargerPartieVue chargerPartieVue = new ChargerPartieVue(this);
-        changerScene(chargerPartieVue.getScene());
-    }
+    /*
+     * // je n'utilise plus la méthode
+     * affiche la selection de partie a charger
+     * 
+     * public void afficherChargerPartie() {
+     * ChargerPartieVue chargerPartieVue = new ChargerPartieVue(this);
+     * changerScene(chargerPartieVue.getScene());
+     * }
      */
-    
+
     /**
      * affiche l'interface de jeu
      */
@@ -179,8 +180,6 @@ public class AppManager extends Application implements Serializable {
         JeuVue jeuVue = new JeuVue(this, labyrinthe);
         changerScene(jeuVue.getScene());
     }
-
-
 
     /**
      * Connecte un joueur et charge automatiquement sa sauvegarde s'il en a une.
@@ -269,11 +268,7 @@ public class AppManager extends Application implements Serializable {
         }
     }
 
-
-
-
     // ========== MÉTHODES UTILITAIRES ==========
-
 
     public Stage getPrimaryStage() {
         return primaryStage;
@@ -305,21 +300,21 @@ public class AppManager extends Application implements Serializable {
     public void ajouterJoueur(Joueur joueur) {
         joueurs.add(joueur);
     }
-    
+
     /**
      * retourne la liste des joueurs
      */
     public List<Joueur> getJoueurs() {
         return joueurs;
     }
-    
+
     /**
      * retourne le joueur actuellement connecte
      */
     public Joueur getJoueurActuel() {
         return joueurActuel;
     }
-    
+
     /**
      * deconnecte le joueur actuel
      */
@@ -327,14 +322,14 @@ public class AppManager extends Application implements Serializable {
         this.joueurActuel = new Joueur("invité", 0, 6);
         this.modeDeJeu = null;
     }
-    
+
     /**
      * retourne les dimensions de la fenetre
      */
     public int getWindowWidth() {
         return WINDOW_WIDTH;
     }
-    
+
     public int getWindowHeight() {
         return WINDOW_HEIGHT;
     }
