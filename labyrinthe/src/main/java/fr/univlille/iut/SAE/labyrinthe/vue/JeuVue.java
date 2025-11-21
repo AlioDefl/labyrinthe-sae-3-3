@@ -904,7 +904,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
                 // murs verticaux internes
                 if (cellMazeY < largeur - 1 && mursV[cellMazeY][cellMazeX]) {
                     double x = cellX + miniCase;
-                    Line lineV = new Line(x, cellY, x, cellY + miniCase);
+                    Line lineV = new Line(x-1, cellY, x-1, cellY + miniCase);
                     lineV.setStroke(Color.BLACK);
                     canvas.getChildren().add(lineV);
                 }
@@ -912,7 +912,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
                 // murs horizontaux internes
                 if (cellMazeX < hauteur - 1 && mursH[cellMazeX][cellMazeY]) {
                     double y = cellY + miniCase;
-                    Line lineH = new Line(cellX, y, cellX + miniCase, y);
+                    Line lineH = new Line(cellX, y+1, cellX + miniCase, y+1);
                     lineH.setStroke(Color.BLACK);
                     canvas.getChildren().add(lineH);
                 }
