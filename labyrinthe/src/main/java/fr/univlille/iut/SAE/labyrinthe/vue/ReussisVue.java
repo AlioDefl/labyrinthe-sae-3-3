@@ -1,6 +1,7 @@
 package fr.univlille.iut.SAE.labyrinthe.vue;
 
 import fr.univlille.iut.SAE.labyrinthe.modele.ModeLibre;
+import fr.univlille.iut.SAE.labyrinthe.modele.SoundManager;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;

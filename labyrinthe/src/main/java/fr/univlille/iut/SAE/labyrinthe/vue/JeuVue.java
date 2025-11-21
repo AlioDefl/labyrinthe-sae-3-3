@@ -495,6 +495,10 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         inventaireButton.setOnAction(e -> ouvrirInventaire());
         boutonsContainer.getChildren().add(inventaireButton);
 
+        Button parametresButton = creerBouton("⚙ Audio", 150, 40);
+        parametresButton.setOnAction(e -> new ParametresAudioVue());
+        boutonsContainer.getChildren().add(parametresButton);
+
 
         statsContainer.getChildren().addAll(statsTitre, statsVBox, controlesContainer, boutonsContainer);
 
@@ -670,6 +674,9 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         // Labyrinthe terminé avec succès
         // Labyrinthe terminé avec succès
         if (modele.estReussi()) {
+            // Jouer le son de victoire
+            SoundManager.getInstance().jouerEffet("victoire");
+
             labyrinthe.setReussi(true);
             // Calcul du score à ajouter
             int pointsGagnes = labyrinthe.getCoupsRestants() * 10;

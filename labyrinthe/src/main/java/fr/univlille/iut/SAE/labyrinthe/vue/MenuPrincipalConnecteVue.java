@@ -86,6 +86,10 @@ public class MenuPrincipalConnecteVue {
             }
         });
 
+        // Bouton Paramètres Audio
+        Button parametresButton = creerBouton("⚙ Paramètres Audio", 200, 50);
+        parametresButton.setOnAction(e -> new ParametresAudioVue());
+
         // Bouton de déconnexion
         Button deconnecterButton = creerBouton("Se déconnecter", 200, 50);
         deconnecterButton.setOnAction(e -> {
@@ -94,7 +98,7 @@ public class MenuPrincipalConnecteVue {
         });
 
         // Ajouter tous les éléments à la VBox principale
-        root.getChildren().addAll(titre, joueurLabel, scoreLabel, jouerButton, profilButton, deconnecterButton);
+        root.getChildren().addAll(titre, joueurLabel, scoreLabel, jouerButton, profilButton, parametresButton, deconnecterButton);
 
         // Créer la scène principale avec les dimensions de la fenêtre
         this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());

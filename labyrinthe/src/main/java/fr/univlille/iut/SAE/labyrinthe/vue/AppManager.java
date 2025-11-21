@@ -27,13 +27,16 @@ public class AppManager extends Application implements Serializable {
         this.primaryStage = primaryStage;
         this.joueurs = new ArrayList<>();
         this.modeDeJeu = null;
-        
+
         // Initialiser avec quelques joueurs de test
         initialiserJoueursTest();
-        
+
+        // Démarrer la musique de fond
+        SoundManager.getInstance().demarrerMusique();
+
         // Démarrer avec le menu principal
         afficherMenuPrincipal();
-        
+
         primaryStage.setTitle("Labyrinthe");
         primaryStage.setResizable(true);
         primaryStage.setMinWidth(600);
@@ -43,6 +46,8 @@ public class AppManager extends Application implements Serializable {
 
 
     public void quitterApplication() {
+        // Arrêter la musique avant de quitter
+        SoundManager.getInstance().arreterMusique();
         primaryStage.close();
     }
 
