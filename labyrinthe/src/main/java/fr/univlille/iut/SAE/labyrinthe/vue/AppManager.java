@@ -319,7 +319,8 @@ public class AppManager extends Application implements Serializable {
      * deconnecte le joueur actuel
      */
     public void deconnecterJoueur() {
-        this.joueurActuel = null;
+        this.joueurActuel = new Joueur("invité", 0, 6);
+        this.modeDeJeu = null;
     }
     
     /**

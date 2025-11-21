@@ -11,9 +11,11 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
 /**
- * Vue du menu principal lorsqu'un joueur est connecté et qu'un profil est sélectionné.
+ * Vue du menu principal lorsqu'un joueur est connecté et qu'un profil est
+ * sélectionné.
  * <p>
- * Affiche le nom et le score du joueur, ainsi que les boutons pour accéder au jeu, au profil ou se déconnecter.
+ * Affiche le nom et le score du joueur, ainsi que les boutons pour accéder au
+ * jeu, au profil ou se déconnecter.
  * </p>
  */
 public class MenuPrincipalConnecteVue {
@@ -22,6 +24,7 @@ public class MenuPrincipalConnecteVue {
 
     /**
      * Constructeur.
+     * 
      * @param appManager gestionnaire principal
      */
     public MenuPrincipalConnecteVue(AppManager appManager) {
@@ -36,12 +39,14 @@ public class MenuPrincipalConnecteVue {
         VBox root = new VBox(); // container vertical
         root.setSpacing(20); // espacement entre les éléments
         root.setAlignment(Pos.CENTER); // centrer les éléments
-        
+
         // Charger l'image d'arrière-plan
         try {
             Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
-            BackgroundSize bgSize = new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false, true);
-            BackgroundImage backgroundImage = new BackgroundImage(bgImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, bgSize);
+            BackgroundSize bgSize = new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false,
+                    true);
+            BackgroundImage backgroundImage = new BackgroundImage(bgImage, BackgroundRepeat.NO_REPEAT,
+                    BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, bgSize);
             root.setBackground(new Background(backgroundImage));
         } catch (Exception e) {
             root.setStyle("-fx-background-color: #87CEEB;");
@@ -52,7 +57,8 @@ public class MenuPrincipalConnecteVue {
         Label titre = new Label("Labyrinthe");
         titre.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, 80)); // Police amusante et plus grande
         titre.setTextFill(Color.web("#FFD700")); // Jaune vif de Bob l'Éponge
-        titre.setStyle("-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 10, 0, 0, 2);"); // Ombre pour plus de relief
+        titre.setStyle("-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 10, 0, 0, 2);"); // Ombre pour plus de
+                                                                                                 // relief
 
         // Informations du joueur connecté
         Label joueurLabel = new Label("Connecté en tant que : " + appManager.getJoueurActuel().getNom());
@@ -82,7 +88,10 @@ public class MenuPrincipalConnecteVue {
 
         // Bouton de déconnexion
         Button deconnecterButton = creerBouton("Se déconnecter", 200, 50);
-        deconnecterButton.setOnAction(e -> appManager.afficherMenuPrincipal());
+        deconnecterButton.setOnAction(e -> {
+            appManager.deconnecterJoueur();
+            appManager.afficherMenuPrincipal();
+        });
 
         // Ajouter tous les éléments à la VBox principale
         root.getChildren().addAll(titre, joueurLabel, scoreLabel, jouerButton, profilButton, deconnecterButton);
@@ -93,7 +102,8 @@ public class MenuPrincipalConnecteVue {
 
     /**
      * Crée un bouton stylisé avec effet de survol.
-     * @param texte texte affiché sur le bouton
+     * 
+     * @param texte   texte affiché sur le bouton
      * @param largeur largeur du bouton
      * @param hauteur hauteur du bouton
      * @return bouton stylisé
@@ -109,35 +119,28 @@ public class MenuPrincipalConnecteVue {
                         "-fx-border-radius: 10px; " +
                         "-fx-background-radius: 10px; " +
                         "-fx-border-color: #FFA500; " +
-                        "-fx-border-width: 3px;"
-        );
+                        "-fx-border-width: 3px;");
 
         // Effet survol : couleur orange
-        bouton.setOnMouseEntered(e ->
-                bouton.setStyle(
-                        "-fx-background-color: #FFA500; " +
-                                "-fx-text-fill: #8B4513; " +
-                                "-fx-font-size: 18px; " +
-                                "-fx-font-weight: bold; " +
-                                "-fx-border-radius: 10px; " +
-                                "-fx-background-radius: 10px; " +
-                                "-fx-border-color: #FF8C00; " +
-                                "-fx-border-width: 3px;"
-                )
-        );
+        bouton.setOnMouseEntered(e -> bouton.setStyle(
+                "-fx-background-color: #FFA500; " +
+                        "-fx-text-fill: #8B4513; " +
+                        "-fx-font-size: 18px; " +
+                        "-fx-font-weight: bold; " +
+                        "-fx-border-radius: 10px; " +
+                        "-fx-background-radius: 10px; " +
+                        "-fx-border-color: #FF8C00; " +
+                        "-fx-border-width: 3px;"));
 
-        bouton.setOnMouseExited(e ->
-                bouton.setStyle(
-                        "-fx-background-color: #FFD700; " +
-                                "-fx-text-fill: #8B4513; " +
-                                "-fx-font-size: 18px; " +
-                                "-fx-font-weight: bold; " +
-                                "-fx-border-radius: 10px; " +
-                                "-fx-background-radius: 10px; " +
-                                "-fx-border-color: #FFA500; " +
-                                "-fx-border-width: 3px;"
-                )
-        );
+        bouton.setOnMouseExited(e -> bouton.setStyle(
+                "-fx-background-color: #FFD700; " +
+                        "-fx-text-fill: #8B4513; " +
+                        "-fx-font-size: 18px; " +
+                        "-fx-font-weight: bold; " +
+                        "-fx-border-radius: 10px; " +
+                        "-fx-background-radius: 10px; " +
+                        "-fx-border-color: #FFA500; " +
+                        "-fx-border-width: 3px;"));
 
         return bouton;
     }
