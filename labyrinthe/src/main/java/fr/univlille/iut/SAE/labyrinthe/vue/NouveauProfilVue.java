@@ -12,37 +12,26 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
-/**
- * Classe représentant la vue de création d'un nouveau profil joueur.
- * Permet à l'utilisateur de saisir un nom, vérifier sa validité et créer un nouveau joueur.
- * Affiche également des messages d'erreur si le nom est vide ou déjà existant.
- */
 public class NouveauProfilVue {
-    /** La scène JavaFX contenant l'interface */
+    
     private Scene scene;
 
-    /** Gestionnaire principal de l'application */
+    
     private AppManager appManager;
 
-    /** Champ de saisie pour le nom du joueur */
+    
     private TextField nomField;
 
-    /** Label affichant les messages d'erreur */
+    
     private Label erreurLabel;
 
-    /**
-     * Constructeur qui initialise la vue et crée l'interface.
-     *
-     * @param appManager le gestionnaire principal de l'application
-     */
+    
     public NouveauProfilVue(AppManager appManager) {
         this.appManager = appManager;
         creerInterface();
     }
 
-    /**
-     * Crée l'interface utilisateur avec les champs de saisie, labels et boutons.
-     */
+    
     private void creerInterface() {
         VBox root = new VBox();
         root.setSpacing(20);
@@ -105,11 +94,7 @@ public class NouveauProfilVue {
         this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
     }
 
-    /**
-     * Crée un nouveau profil joueur si le nom saisi est valide.
-     * Vérifie que le champ n'est pas vide et que le nom n'existe pas déjà.
-     * Ajoute le joueur au gestionnaire et le connecte.
-     */
+    
     private void creerProfil() {
         String nom = nomField.getText().trim();
 
@@ -134,14 +119,7 @@ public class NouveauProfilVue {
         appManager.connecterJoueur(nouveauJoueur);
     }
 
-    /**
-     * Crée un bouton stylisé selon les maquettes.
-     *
-     * @param texte le texte du bouton
-     * @param largeur la largeur du bouton
-     * @param hauteur la hauteur du bouton
-     * @return le bouton stylisé
-     */
+    
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);
@@ -186,11 +164,7 @@ public class NouveauProfilVue {
         return bouton;
     }
 
-    /**
-     * Retourne la scène de la vue.
-     *
-     * @return la scène JavaFX
-     */
+    
     public Scene getScene() {
         return scene;
     }

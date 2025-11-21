@@ -26,13 +26,6 @@ import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.Background;
 import javafx.scene.transform.Rotate;
 
-/**
- * Vue de jeu améliorée avec affichage du labyrinthe et des statistiques.
- * <p>
- * Permet le déplacement du joueur, l'affichage des murs, de l'entrée/sortie, et la gestion des étapes
- * et des statistiques de la partie.
- * </p>
- */
 public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObservateur {
     private Scene scene; // scène principale de la vue
     private AppManager appManager; // référence au gestionnaire principal
@@ -54,15 +47,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
     private String directionActuelle = "droite"; // Direction actuelle du personnage (pour la rotation)
     private Image bobImage; // Image de Bob chargée une seule fois
 
-    /**
-     * Constructeur de la vue de jeu.
-     * <p>
-     * Initialise les composants graphiques et ajoute cette vue en tant qu'observateur du labyrinthe.
-     * </p>
-     *
-     * @param appManager gestionnaire principal
-     * @param labyrinthe modèle du labyrinthe
-     */
+    
     public JeuVue(AppManager appManager, LabyrintheModele labyrinthe ) {
         this.appManager = appManager;
         this.labyrinthe = labyrinthe;
@@ -84,9 +69,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         labyrinthe.add(this); // s'abonner aux mises à jour du labyrinthe
     }
 
-    /**
-     * Crée l'interface graphique principale du jeu.
-     */
+    
     // Dans JeuVue.java
 
     private void creerInterface() {
@@ -170,15 +153,12 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         mettreAJourStats();
     }
 
-    /**
-     * Dessine le labyrinthe complet avec le joueur, l'entrée et la sortie.
-     */
+    
     private void dessinerLabyrinthe() {
         canvas.getChildren().clear();
         double size = tailleCase;
         int largeur = labyrinthe.getLargeur();
         int hauteur = labyrinthe.getHauteur();
-
 
         Rectangle fond = new Rectangle(0, 0, largeur * size, hauteur * size);
         fond.setFill(Color.rgb(255, 255, 255, 0.65)); // 50 % transparent
@@ -301,9 +281,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         canvas.setPrefSize(largeur * size, hauteur * size);
     }
 
-    /**
-     * Dessine uniquement les murs visibles autour du joueur pour l'étape 3.
-     */
+    
     private void dessinerGrilleAvecVisionReduite() {
         canvas.getChildren().clear();
         double size = tailleCase;
@@ -421,9 +399,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         canvas.setPrefSize(largeur * size, hauteur * size);
     }
 
-    /**
-     * Crée le container vertical pour afficher les statistiques et les contrôles.
-     */
+    
     private VBox creerStatsContainer() {
         VBox statsContainer = new VBox();
         statsContainer.setSpacing(20);
@@ -499,16 +475,12 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         parametresButton.setOnAction(e -> new ParametresAudioVue());
         boutonsContainer.getChildren().add(parametresButton);
 
-
         statsContainer.getChildren().addAll(statsTitre, statsVBox, controlesContainer, boutonsContainer);
 
         return statsContainer;
     }
 
-    /**
-     * Quitte le jeu et revient à l'écran approprié selon le mode de jeu.
-     * Sauvegarde automatiquement la progression si en mode progression.
-     */
+    
     public void quitterJeu() {
         labyrinthe.remove(this);
 
@@ -529,10 +501,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         }
     }
 
-
-    /**
-     * Crée les boutons de contrôle pour le déplacement du joueur.
-     */
+    
     private VBox creerControlesContainer() {
         VBox controlesContainer = new VBox();
         controlesContainer.setSpacing(10);
@@ -584,9 +553,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         return controlesContainer;
     }
 
-    /**
-     * Crée un bouton de contrôle stylisé.
-     */
+    
     private Button creerBoutonControle(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);
@@ -608,20 +575,14 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         return bouton;
     }
 
-    /**
-     * Met à jour les labels des statistiques.
-     */
+    
     private void mettreAJourStats() {
         scoreLabel.setText("Score : " + score);
         coupsJouesLabel.setText("Nombres de coups joué : " + coupsJoues);
         coupsRestantsLabel.setText("Nombres de coups Restant : " + labyrinthe.getCoupsRestants());
     }
 
-    /**
-     * Retourne l'angle de rotation en degrés selon la direction du personnage.
-     * @param direction la direction ("haut", "bas", "gauche", "droite")
-     * @return l'angle de rotation en degrés
-     */
+    
     private double getRotationPourDirection(String direction) {
         switch (direction.toLowerCase()) {
             case "haut":
@@ -640,11 +601,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         }
     }
 
-
-
-    /**
-     * Crée un bouton stylisé simple.
-     */
+    
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);
@@ -664,9 +621,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         return bouton;
     }
 
-    /**
-     * Méthode appelée lorsque le modèle du labyrinthe est mis à jour.
-     */
+    
     @Override
     public void update(LabyrintheModele modele) {
         Joueur joueur = appManager.getJoueurActuel();
@@ -752,10 +707,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         mettreAJourStats();
     }
 
-    /**
-     * Dessine le labyrinthe complet en "carte" (sans joueur)
-     * + une mini‑carte 3x3 centrée sur la position du joueur.
-     */
+    
     private void dessinerLabyrintheCarte() {
         canvas.getChildren().clear();
 
@@ -972,17 +924,11 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         canvas.setPrefSize(totalWidth, totalHeight);
     }
 
-
-
-
     public Scene getScene() {
         return scene;
     }
 
-    /**
-     * Ouvre une petite fenêtre affichant l'inventaire du joueur.
-     * Chaque article peut être utilisé directement depuis cette interface.
-     */
+    
     private void ouvrirInventaire() {
         Joueur joueur = appManager.getJoueurActuel();
 
@@ -1047,7 +993,4 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
     }
 
 }
-
-
-
 

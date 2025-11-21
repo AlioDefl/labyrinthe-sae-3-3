@@ -13,32 +13,20 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
-/**
- * Classe représentant la vue affichée lorsque le joueur réussit un labyrinthe.
- * Affiche un message de félicitations et un bouton pour revenir au menu approprié
- * selon le mode de jeu (Mode Libre ou Mode Progression).
- */
 public class ReussisVue {
-    /** La scène JavaFX contenant l'interface */
+    
     private Scene scene;
 
-    /** Gestionnaire principal de l'application */
+    
     private AppManager appManager;
 
-    /**
-     * Constructeur qui initialise la vue.
-     *
-     * @param appManager le gestionnaire principal de l'application
-     */
+    
     public ReussisVue(AppManager appManager) {
         this.appManager = appManager;
         creerInterface();
     }
 
-    /**
-     * Crée l'interface utilisateur avec le message de félicitations
-     * et le bouton permettant de revenir au menu correspondant.
-     */
+    
     private void creerInterface() {
         StackPane root = new StackPane();
         
@@ -110,11 +98,7 @@ public class ReussisVue {
         scene = new Scene(root, 800, 600);
     }
 
-    /**
-     * Retourne la scène de la vue.
-     *
-     * @return la scène JavaFX
-     */
+    
     public Scene getScene() {
         return scene;
     }

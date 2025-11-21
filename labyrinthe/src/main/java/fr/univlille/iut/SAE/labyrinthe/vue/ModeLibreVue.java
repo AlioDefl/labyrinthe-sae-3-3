@@ -15,10 +15,6 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
-/**
- * Vue pour le mode libre avec paramètres personnalisables :
- * longueur, largeur, pourcentage de murs.
- */
 public class ModeLibreVue {
     private Scene scene;
     private AppManager appManager;
@@ -33,19 +29,14 @@ public class ModeLibreVue {
     private TextField distanceMinField;
     private String typeLabyrinthe = "aleatoire";
 
-    /**
-     * Constructeur.
-     * @param appManager gestionnaire principal
-     */
+    
     public ModeLibreVue(AppManager appManager) {
         this.appManager = appManager;
         creerInterface();
         setTypeLabyrinthe("aleatoire");
     }
 
-    /**
-     * Crée l'interface graphique du mode libre.
-     */
+    
     private void creerInterface() {
         VBox root = new VBox();
         root.setSpacing(20);
@@ -80,11 +71,9 @@ public class ModeLibreVue {
         typeAleatoireButton.setOnAction(e -> { setTypeLabyrinthe("aleatoire"); });
         typeParfaitButton.setOnAction(e -> { setTypeLabyrinthe("parfait"); });
 
-
         VBox tailleContainer = new VBox();
         tailleContainer.setSpacing(15);
         tailleContainer.setAlignment(Pos.CENTER);
-
 
         // --- Paramètre : longueur ---
         VBox longueurContainer = new VBox();
@@ -128,7 +117,6 @@ public class ModeLibreVue {
         );
         largeurContainer.getChildren().addAll(largeurLabel, largeurField);
 
-
         tailleContainer.getChildren().addAll(longueurContainer, largeurContainer);
 
         aleatoireSettings = new VBox(15);
@@ -159,7 +147,6 @@ public class ModeLibreVue {
         pourcentageContainer.getChildren().addAll(pourcentageTitreLabel, pourcentageSlider, pourcentageLabel);
         aleatoireSettings.getChildren().add(pourcentageContainer);
 
-
         parfaitSettings = new VBox(15);
         parfaitSettings.setAlignment(Pos.CENTER);
 
@@ -182,7 +169,6 @@ public class ModeLibreVue {
         );
         parfaitSettings.getChildren().add(distanceContainer);
         distanceContainer.getChildren().addAll(distanceLabel, distanceMinField);
-
 
         // --- Boutons ---
         Button jouerButton = creerBouton("Jouer", 200, 50);
@@ -209,12 +195,7 @@ public class ModeLibreVue {
         this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
     }
 
-    /**
-     * Lance le labyrinthe en mode libre avec les paramètres choisis.
-     * @param longueur longueur du labyrinthe
-     * @param largeur largeur du labyrinthe
-     * @param pourcentage pourcentage de murs
-     */
+    
     // --- DEBUT MODIF : Mise à jour de la signature de lancerModeLibre ---
     public void lancerModeLibre(int longueur, int largeur, int pourcentage, String type, int distanceMin) {
         try {
@@ -237,9 +218,7 @@ public class ModeLibreVue {
             System.out.println("Veuillez entrer des nombres valides");
         }
     }
-    /**
-     * Crée un bouton stylisé pour le choix du type.
-     */
+    
     private Button creerBoutonType(String texte, double largeur) {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, 45);
@@ -256,10 +235,7 @@ public class ModeLibreVue {
         return bouton;
     }
 
-    /**
-     * Gère l'affichage des paramètres spécifiques en fonction du type de labyrinthe choisi.
-     * @param type le type de labyrinthe ("aleatoire" ou "parfait")
-     */
+    
     private void setTypeLabyrinthe(String type) {
         this.typeLabyrinthe = type;
         if ("aleatoire".equals(type)) {
@@ -280,10 +256,7 @@ public class ModeLibreVue {
     }
     // --- FIN MODIF ---
 
-
-    /**
-     * Crée un bouton stylisé avec effet de survol.
-     */
+    
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);

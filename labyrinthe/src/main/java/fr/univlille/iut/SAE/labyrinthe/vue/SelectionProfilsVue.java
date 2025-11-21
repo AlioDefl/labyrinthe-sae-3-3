@@ -12,34 +12,19 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import fr.univlille.iut.SAE.labyrinthe.modele.SauvegardeManager;
 
-
 import java.util.List;
 
-/**
- * Vue permettant à l'utilisateur de sélectionner un profil parmi les joueurs existants.
- * <p>
- * Cette classe affiche la liste des profils disponibles sous forme de boutons,
- * ainsi que des boutons pour créer un nouveau profil ou quitter la sélection.
- * </p>
- */
 public class SelectionProfilsVue {
     private Scene scene;
     private AppManager appManager;
 
-    /**
-     * Constructeur qui initialise et crée l'interface de sélection des profils.
-     *
-     * @param appManager le gestionnaire principal de l'application
-     */
+    
     public SelectionProfilsVue(AppManager appManager) {
         this.appManager = appManager;
         creerInterface();
     }
 
-    /**
-     * Crée l'interface graphique de la vue.
-     * Affiche le titre, la liste des profils, et les boutons d'action.
-     */
+    
     private void creerInterface() {
         VBox root = new VBox();
         root.setSpacing(20);
@@ -116,14 +101,7 @@ public class SelectionProfilsVue {
         scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
     }
 
-    /**
-     * Crée un bouton représentant un profil.
-     *
-     * @param texte   le texte affiché sur le bouton (nom du joueur)
-     * @param largeur la largeur préférée du bouton
-     * @param hauteur la hauteur préférée du bouton
-     * @return le bouton stylisé pour un profil
-     */
+    
     private Button creerBoutonProfil(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);
@@ -168,14 +146,7 @@ public class SelectionProfilsVue {
         return bouton;
     }
 
-    /**
-     * Crée un bouton stylisé générique selon les maquettes.
-     *
-     * @param texte   le texte affiché sur le bouton
-     * @param largeur la largeur préférée du bouton
-     * @param hauteur la hauteur préférée du bouton
-     * @return le bouton stylisé
-     */
+    
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);
@@ -220,11 +191,7 @@ public class SelectionProfilsVue {
         return bouton;
     }
 
-    /**
-     * Retourne la scène principale de cette vue.
-     *
-     * @return la scène contenant l'interface de sélection des profils
-     */
+    
     public Scene getScene() {
         return scene;
     }

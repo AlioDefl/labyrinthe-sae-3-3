@@ -14,24 +14,17 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 
-/**
- * Vue pour gérer les paramètres audio (volume musique, volume effets, activation/désactivation)
- */
 public class ParametresAudioVue {
     private Stage stage;
     private SoundManager soundManager;
 
-    /**
-     * Constructeur qui ouvre une nouvelle fenêtre de paramètres audio
-     */
+    
     public ParametresAudioVue() {
         this.soundManager = SoundManager.getInstance();
         creerInterface();
     }
 
-    /**
-     * Crée l'interface graphique des paramètres audio
-     */
+    
     private void creerInterface() {
         stage = new Stage();
         stage.setTitle("Paramètres Audio");
@@ -63,9 +56,7 @@ public class ParametresAudioVue {
         stage.show();
     }
 
-    /**
-     * Crée la section de contrôle de la musique de fond
-     */
+    
     private VBox creerSectionMusique() {
         VBox box = new VBox(10);
         box.setAlignment(Pos.CENTER);
@@ -116,9 +107,7 @@ public class ParametresAudioVue {
         return box;
     }
 
-    /**
-     * Crée la section de contrôle des effets sonores
-     */
+    
     private VBox creerSectionEffets() {
         VBox box = new VBox(10);
         box.setAlignment(Pos.CENTER);
@@ -158,9 +147,7 @@ public class ParametresAudioVue {
         return box;
     }
 
-    /**
-     * Crée un bouton stylisé
-     */
+    
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);
@@ -200,9 +187,7 @@ public class ParametresAudioVue {
         return bouton;
     }
 
-    /**
-     * Crée un petit bouton stylisé
-     */
+    
     private Button creerPetitBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);

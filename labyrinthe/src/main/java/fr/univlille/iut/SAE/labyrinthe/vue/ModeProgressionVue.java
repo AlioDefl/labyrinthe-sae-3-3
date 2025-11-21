@@ -10,26 +10,17 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
-/**
- * Vue pour le mode progression.
- * Permet de créer une nouvelle partie ou de retourner au menu.
- */
 public class ModeProgressionVue {
     private Scene scene;
     private AppManager appManager;
 
-    /**
-     * Constructeur.
-     * @param appManager gestionnaire principal
-     */
+    
     public ModeProgressionVue(AppManager appManager) {
         this.appManager = appManager;
         creerInterface();
     }
 
-    /**
-     * Crée l'interface graphique du mode progression.
-     */
+    
     private void creerInterface() {
         VBox root = new VBox();
         root.setSpacing(20);
@@ -79,7 +70,6 @@ public class ModeProgressionVue {
             }
         });
 
-
         quitterButton.setOnAction(e -> appManager.afficherSelectionMode());
 
         // Vérifier si le joueur a une sauvegarde pour afficher le bon bouton
@@ -101,13 +91,7 @@ public class ModeProgressionVue {
         this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
     }
 
-    /**
-     * Crée un bouton stylisé avec effet de survol.
-     * @param texte texte du bouton
-     * @param largeur largeur du bouton
-     * @param hauteur hauteur du bouton
-     * @return le bouton stylisé
-     */
+    
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);

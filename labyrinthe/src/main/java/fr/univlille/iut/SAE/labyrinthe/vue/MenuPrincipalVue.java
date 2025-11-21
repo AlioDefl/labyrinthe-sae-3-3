@@ -11,28 +11,17 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
-/**
- * Vue du menu principal lorsqu'aucun joueur n'est connecté.
- * <p>
- * Affiche le titre du jeu et propose les options : jouer, se connecter / créer un profil, quitter.
- * </p>
- */
 public class MenuPrincipalVue {
     private Scene scene; // Scène principale
     private AppManager appManager; // Gestionnaire principal
 
-    /**
-     * Constructeur.
-     * @param appManager gestionnaire principal
-     */
+    
     public MenuPrincipalVue(AppManager appManager) {
         this.appManager = appManager;
         creerInterface();
     }
 
-    /**
-     * Crée l'interface graphique.
-     */
+    
     private void creerInterface() {
         VBox root = new VBox(); // Container vertical
         root.setSpacing(20); // espacement entre les éléments
@@ -62,7 +51,6 @@ public class MenuPrincipalVue {
         view.setFitWidth(500);
         view.setPreserveRatio(true);
 
-
         /*Label titre = new Label("Labyrinthe");
         titre.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, 80)); // Police amusante et plus grande
         titre.setTextFill(Color.web("#FFD700")); // Jaune vif de Bob l'Éponge
@@ -85,13 +73,7 @@ public class MenuPrincipalVue {
         this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
     }
 
-    /**
-     * Crée un bouton stylisé avec effet de survol.
-     * @param texte texte du bouton
-     * @param largeur largeur
-     * @param hauteur hauteur
-     * @return bouton stylisé
-     */
+    
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);

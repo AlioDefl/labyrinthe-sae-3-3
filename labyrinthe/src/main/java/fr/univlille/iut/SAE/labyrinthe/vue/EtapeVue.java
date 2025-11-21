@@ -12,31 +12,18 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
-/**
- * Vue affichant la sélection des étapes pour le joueur.
- * <p>
- * Chaque étape est représentée par un bouton. Le joueur peut choisir une étape
- * pour accéder aux défis correspondants. Un bouton permet également de revenir au menu précédent.
- * </p>
- */
 public class EtapeVue {
 
     private Scene scene; // scène principale de la vue
     private AppManager appManager; // référence au gestionnaire principal de l'application
 
-    /**
-     * Constructeur de la vue.
-     *
-     * @param appManager référence au gestionnaire principal
-     */
+    
     public EtapeVue(AppManager appManager) {
         this.appManager = appManager;
         creerInterface();
     }
 
-    /**
-     * Crée l'interface graphique pour la sélection des étapes.
-     */
+    
     private void creerInterface() {
         // conteneur principal vertical
         VBox root = new VBox();
@@ -113,14 +100,7 @@ public class EtapeVue {
         scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
     }
 
-
-    /**
-     * Crée un bouton d'étape avec indicateur de progression.
-     *
-     * @param numeroEtape numéro de l'étape
-     * @param etapeMax étape maximale atteinte par le joueur
-     * @return bouton stylisé avec indicateur
-     */
+    
     private Button creerBoutonEtape(int numeroEtape, int etapeMax) {
         String texte = "Étape " + numeroEtape;
         String indicateur = "";
@@ -171,9 +151,7 @@ public class EtapeVue {
         return bouton;
     }
 
-    /**
-     * Crée un bouton stylisé Bob l'Éponge.
-     */
+    
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);

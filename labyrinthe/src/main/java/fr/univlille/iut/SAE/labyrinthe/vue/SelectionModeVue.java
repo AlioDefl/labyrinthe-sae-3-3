@@ -10,32 +10,20 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
-/**
- * Classe représentant la vue de sélection du mode de jeu.
- * Permet à l'utilisateur de choisir entre le Mode Libre et le Mode Progression.
- * Affiche également un bouton de retour vers le menu principal ou le menu connecté selon l'état du joueur.
- */
 public class SelectionModeVue {
-    /** La scène JavaFX contenant l'interface */
+    
     private Scene scene;
 
-    /** Gestionnaire principal de l'application */
+    
     private AppManager appManager;
 
-    /**
-     * Constructeur qui initialise la vue.
-     *
-     * @param appManager le gestionnaire principal de l'application
-     */
+    
     public SelectionModeVue(AppManager appManager) {
         this.appManager = appManager;
         creerInterface();
     }
 
-    /**
-     * Crée l'interface utilisateur avec les options de mode de jeu
-     * et le bouton de retour.
-     */
+    
     private void creerInterface() {
         VBox root = new VBox();
         root.setSpacing(30);
@@ -96,13 +84,7 @@ public class SelectionModeVue {
         this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
     }
 
-    /**
-     * Crée un conteneur pour un mode de jeu contenant un titre et une description.
-     *
-     * @param titre le titre du mode de jeu
-     * @param description la description du mode de jeu
-     * @return le VBox contenant le titre et la description
-     */
+    
     private VBox creerModeContainer(String titre, String description) {
         VBox container = new VBox();
         container.setSpacing(15);
@@ -123,14 +105,7 @@ public class SelectionModeVue {
         return container;
     }
 
-    /**
-     * Crée un bouton stylisé selon les maquettes avec effet de survol.
-     *
-     * @param texte le texte du bouton
-     * @param largeur la largeur du bouton
-     * @param hauteur la hauteur du bouton
-     * @return le bouton stylisé
-     */
+    
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);
@@ -175,11 +150,7 @@ public class SelectionModeVue {
         return bouton;
     }
 
-    /**
-     * Retourne la scène de la vue.
-     *
-     * @return la scène JavaFX
-     */
+    
     public Scene getScene() {
         return scene;
     }

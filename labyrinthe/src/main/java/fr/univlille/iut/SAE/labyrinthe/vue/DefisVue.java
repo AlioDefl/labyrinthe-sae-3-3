@@ -13,31 +13,19 @@ import javafx.scene.text.FontWeight;
 
 import java.util.List;
 
-/**
- * Vue affichant la liste des défis pour une étape donnée.
- * Chaque défi est représenté par un bouton indiquant son nom et son état de réussite.
- * L'utilisateur peut sélectionner un défi pour commencer à jouer.
- **/
 public class DefisVue {
     private Scene scene; // scène principale de la vue
     AppManager appManager; // référence au gestionnaire principal de l'application
     int etape; // numéro de l'étape sélectionnée
 
-    /**
-     * Constructeur de la vue.
-     *
-     * @param appManager référence au gestionnaire principal
-     * @param etape      numéro de l'étape pour laquelle afficher les défis
-     */
+    
     public DefisVue(AppManager appManager, int etape) {
         this.appManager = appManager;
         this.etape = etape;
         creerInterface();
     }
 
-    /**
-     * Crée l'interface graphique de la vue avec les boutons des défis.
-     */
+    
     public void creerInterface() {
         // Vérifier que le mode de jeu est bien défini
         if (appManager.getModeDeJeu() == null) {
@@ -123,9 +111,7 @@ public class DefisVue {
         scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
     }
 
-    /**
-     * Crée un bouton stylisé Bob l'Éponge.
-     */
+    
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);
