@@ -1,15 +1,8 @@
 package fr.univlille.iut.SAE.labyrinthe.modele;
 
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
-/**
- * Labyrinthe aléatoire simple :
- * - Crée un chemin garanti de l'entrée à la sortie
- * - Ajoute des murs selon un pourcentage
- */
 public class LabyrintheAleatoire extends LabyrintheModele implements Serializable {
 
     private int pourcentageMur;
@@ -26,57 +19,121 @@ public class LabyrintheAleatoire extends LabyrintheModele implements Serializabl
         genererLaby();
     }
 
-
     @Override
     public void genererLaby() {
-        Random r = (rand != null) ? rand : new Random();
 
-        // 1) Tout ouvert
-        for (int i = 0; i < murVerticaux.length; i++)
-            for (int j = 0; j < murVerticaux[i].length; j++)
-                murVerticaux[i][j] = false;
+        viderMurs();
+        placerEntreeSortie();
 
-        for (int i = 0; i < murHorizontaux.length; i++)
-            for (int j = 0; j < murHorizontaux[i].length; j++)
-                murHorizontaux[i][j] = false;
+        int nbCases = hauteur * largeur;
+        int nbMursCibles = (nbCases * pourcentageMur) / 100;
 
-        // 2) Générer un chemin garanti du haut-gauche à la sortie
-        List<Coordonnee> chemin = new ArrayList<>();
-        int x = 0, y = 0;
-        chemin.add(new Coordonnee(x, y));
-        while (x < hauteur - 1 || y < largeur - 1) {
-            boolean peutBas = x < hauteur - 1;
-            boolean peutDroite = y < largeur - 1;
-            if (peutBas && peutDroite) {
-                if (r.nextBoolean()) x++; else y++;
-            } else if (peutBas) {
-                x++;
-            } else {
-                y++;
-            }
-            chemin.add(new Coordonnee(x, y));
-        }
+        ajouterMursAleatoiresSansCouperConnexite(nbMursCibles);
 
-        // 3) Ajouter des murs aléatoires hors du chemin
-        for (int i = 0; i < hauteur; i++) {
-            for (int j = 0; j < largeur; j++) {
-                Coordonnee c = new Coordonnee(i, j);
-                if (chemin.contains(c)) continue; // ne pas bloquer le chemin
+        notifyObservers();
+    }
 
-                // Plus de chance d'avoir un mur : on peut créer vertical et horizontal
-                if (r.nextInt(100) < pourcentageMur) {
-                    if (j > 0 && r.nextBoolean()) murVerticaux[j - 1][i] = true;
-                    if (i > 0 && r.nextBoolean()) murHorizontaux[i - 1][j] = true;
-                }
-            }
-        }
+    private void viderMurs() {
+        for (boolean[] l : murVerticaux) Arrays.fill(l, false);
+        for (boolean[] l : murHorizontaux) Arrays.fill(l, false);
+    }
 
-        // 4) Définir entrée / sortie / joueur
+    private void placerEntreeSortie() {
         this.entree = new Coordonnee(0, 0);
         this.positionJoueur = new Coordonnee(0, 0);
         this.sortie = new Coordonnee(hauteur - 1, largeur - 1);
+    }
 
-        notifyObservers();
+    private void ajouterMursAleatoiresSansCouperConnexite(int nbMursCibles) {
+
+        Random r = (rand != null) ? rand : new Random();
+        int mursAjoutes = 0;
+
+        List<int[]> mursCandidats = genererListeMursCandidats();
+        Collections.shuffle(mursCandidats, r);
+
+        for (int[] m : mursCandidats) {
+            if (mursAjoutes >= nbMursCibles) break;
+
+            int type = m[0]; // 0 = horizontal, 1 = vertical
+            int i = m[1];
+            int j = m[2];
+
+            // Déjà mur → ignore
+            if (type == 0 && murHorizontaux[i][j]) continue;
+            if (type == 1 && murVerticaux[j][i]) continue;
+
+            placerMur(type, i, j, true);
+
+            // Vérification : toute la grille reste accessible ?
+            if (toutAccessibleDepuisEntree()) {
+                mursAjoutes++;
+            } else {
+                // Sinon on annule
+                placerMur(type, i, j, false);
+            }
+        }
+    }
+
+    private void placerMur(int type, int i, int j, boolean valeur) {
+        if (type == 0) murHorizontaux[i][j] = valeur;
+        else murVerticaux[j][i] = valeur;
+    }
+
+    private List<int[]> genererListeMursCandidats() {
+        List<int[]> liste = new ArrayList<>();
+
+        for (int i = 0; i < murHorizontaux.length; i++) {
+            for (int j = 0; j < murHorizontaux[i].length; j++) {
+                liste.add(new int[]{0, i, j});
+            }
+        }
+        for (int j = 0; j < murVerticaux.length; j++) {
+            for (int i = 0; i < murVerticaux[j].length; i++) {
+                liste.add(new int[]{1, i, j});
+            }
+        }
+        return liste;
+    }
+
+
+    private boolean toutAccessibleDepuisEntree() {
+
+        boolean[][] visite = new boolean[hauteur][largeur];
+        Queue<Coordonnee> q = new LinkedList<>();
+
+        q.add(new Coordonnee(0, 0));
+        visite[0][0] = true;
+
+        while (!q.isEmpty()) {
+            Coordonnee c = q.poll();
+            int i = c.getX();
+            int j = c.getY();
+
+            if (i > 0 && !murHorizontaux[i - 1][j] && !visite[i - 1][j]) {
+                visite[i - 1][j] = true;
+                q.add(new Coordonnee(i - 1, j));
+            }
+            if (i < hauteur - 1 && !murHorizontaux[i][j] && !visite[i + 1][j]) {
+                visite[i + 1][j] = true;
+                q.add(new Coordonnee(i + 1, j));
+            }
+            if (j > 0 && !murVerticaux[j - 1][i] && !visite[i][j - 1]) {
+                visite[i][j - 1] = true;
+                q.add(new Coordonnee(i, j - 1));
+            }
+            if (j < largeur - 1 && !murVerticaux[j][i] && !visite[i][j + 1]) {
+                visite[i][j + 1] = true;
+                q.add(new Coordonnee(i, j + 1));
+            }
+        }
+
+        for (int a = 0; a < hauteur; a++)
+            for (int b = 0; b < largeur; b++)
+                if (!visite[a][b])
+                    return false;
+
+        return true;
     }
 
 
