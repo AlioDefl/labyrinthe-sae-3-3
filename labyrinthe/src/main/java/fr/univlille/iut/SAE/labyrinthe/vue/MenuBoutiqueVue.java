@@ -15,6 +15,36 @@ import javafx.scene.text.FontWeight;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Crée la vue de la boutique et initialise tous les composants UI associés.
+ *
+ * Cette construction :
+ * - récupère le joueur courant via l'AppManager fourni,
+ * - prépare la liste d'articles disponibles (PotionVitesse, Marteau, Teleporteur),
+ * - construit la hiérarchie JavaFX (VBox racine, titres, étiquette de l'argent, liste d'articles,
+ *   boutons d'achat et bouton de retour),
+ * - charge une image d'arrière-plan si elle est disponible (sinon applique une couleur de fond par défaut),
+ * - configure les styles et effets visuels des éléments (polices, couleurs, bordures, comportements au survol),
+ * - attache les handlers des actions : achat d'un article (met à jour l'étiquette d'argent du joueur et affiche
+ *   des messages dans la console) et retour (sauvegarde via AppManager.saveGame() et navigation vers la sélection
+ *   de mode via AppManager.afficherSelectionMode()).
+ *
+ * Effets de bord :
+ * - Enregistre des handlers d'événements qui interagissent avec l'AppManager et le Joueur (achat, sauvegarde, navigation).
+ * - Peut écrire des traces d'erreur dans la console si le chargement de l'image d'arrière-plan échoue.
+ *
+ * Remarques :
+ * - La taille de la scène est initialisée à partir des dimensions fournies par l'AppManager.
+ *
+ * @param appManager le gestionnaire d'application utilisé pour accéder au joueur courant, aux dimensions de fenêtre,
+ *                   et pour gérer la navigation/sauvegarde. Doit être non null.
+ */
+ 
+/**
+ * Retourne la Scene JavaFX représentant la vue de la boutique.
+ *
+ * @return la Scene initialisée par le constructeur et contenant l'interface de la boutique.
+ */
 public class MenuBoutiqueVue {
     private final Scene scene;
     private final AppManager appManager;

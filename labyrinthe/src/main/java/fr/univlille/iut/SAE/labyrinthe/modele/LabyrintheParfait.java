@@ -33,6 +33,15 @@ public class LabyrintheParfait extends LabyrintheModele implements Serializable 
         this.sortie = tempSortie;
     }
 
+    /**
+     * Constructeur pour créer un labyrinthe parfait avec dimensions, distance minimale, étape et niveau de défi.
+     *
+     * @param largeur largeur de la grille
+     * @param hauteur hauteur de la grille
+     * @param distanceMinimale distance minimale entre l'entrée et la sortie
+     * @param etapeActuelle l'étape actuelle du labyrinthe
+     * @param niveauDefi le niveau de défi du labyrinthe
+     */
     public LabyrintheParfait(int largeur, int hauteur,int distanceMinimale,  int etapeActuelle, int niveauDefi) {
         this(largeur, hauteur, distanceMinimale);
         this.etapeActuelle = etapeActuelle;
@@ -44,9 +53,12 @@ public class LabyrintheParfait extends LabyrintheModele implements Serializable 
     /**
      * Constructeur pour créer un labyrinthe existant à partir d'une grille donnée.
      *
-     * @param laby    la grille de labyrinthe
+     * @param laby la grille de labyrinthe
      * @param largeur largeur de la grille
      * @param hauteur hauteur de la grille
+     * @param distanceMinimale distance minimale entre l'entrée et la sortie
+     * @param etapeActuelle l'étape actuelle du labyrinthe
+     * @param niveauDefi le niveau de défi du labyrinthe
      */
     public LabyrintheParfait(boolean[][] laby, int largeur, int hauteur, int distanceMinimale, int etapeActuelle, int niveauDefi) {
         super(laby, largeur, hauteur);
@@ -65,7 +77,6 @@ public class LabyrintheParfait extends LabyrintheModele implements Serializable 
     }
 
 
-    // Getters et setters
     public int getDistanceMinimale() {
         return distanceMinimale;
     }
@@ -75,19 +86,15 @@ public class LabyrintheParfait extends LabyrintheModele implements Serializable 
     }
 
 
-
-
     /**
+     * Vérifie s'il y a un mur entre deux cellules adjacentes.
      *
-     * @param ligne
-     * @param colonne
-     * @param ligne1
-     * @param colonne1
-     * @return true s'il y a un mur entre la cellule située entre la cellule à la
-     *         position (ligne,colonne) et la cellule à la position
-     *         (ligne1,colonne1), false sinon
-     * @throws 'exception RuntimeException si les positions indiquées
-     *                     ne sont pas adjacentes
+     * @param ligne ligne de la première cellule
+     * @param colonne colonne de la première cellule
+     * @param ligne1 ligne de la deuxième cellule
+     * @param colonne1 colonne de la deuxième cellule
+     * @return true s'il y a un mur entre les deux cellules, false sinon
+     * @throws RuntimeException si les positions indiquées ne sont pas adjacentes
      */
     public boolean estMur(int ligne, int colonne, int ligne1, int colonne1) {
 
@@ -107,18 +114,36 @@ public class LabyrintheParfait extends LabyrintheModele implements Serializable 
         return true;
     }
 
+    /**
+     * Vérifie si une position est correcte dans la grille.
+     *
+     * @param ligne ligne de la position
+     * @param colonne colonne de la position
+     * @return true si la position est valide, false sinon
+     */
     private boolean positionCorrecte(int ligne, int colonne) {
         return ligne >= 0 && ligne < hauteur && colonne >= 0 && colonne < largeur;
     }
 
+    /**
+     * Vérifie si deux cellules sont adjacentes.
+     *
+     * @param ligne ligne de la première cellule
+     * @param colonne colonne de la première cellule
+     * @param ligne1 ligne de la deuxième cellule
+     * @param colonne1 colonne de la deuxième cellule
+     * @return true si les cellules sont adjacentes, false sinon
+     */
     private boolean adjacent(int ligne, int colonne, int ligne1, int colonne1) {
         return (ligne == ligne1 && (colonne == colonne1 - 1 || colonne == colonne1 + 1))
                 || (colonne == colonne1 && (ligne == ligne1 - 1 || ligne == ligne1 + 1));
     }
 
 
-
-
+    /**
+     * Génère le labyrinthe parfait en utilisant l'algorithme de parcours en profondeur (DFS).
+     * Crée un arbre couvrant en supprimant les murs entre les cellules visitées.
+     */
     public void genererLaby() {
         boolean[][] visite = new boolean[hauteur][largeur];
         Stack<Coordonnee> pile = new Stack<>();
@@ -143,9 +168,4 @@ public class LabyrintheParfait extends LabyrintheModele implements Serializable 
             }
         }
     }
-
-
-
-
-
 }

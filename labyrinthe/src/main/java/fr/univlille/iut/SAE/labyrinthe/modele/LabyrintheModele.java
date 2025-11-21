@@ -126,6 +126,13 @@ public abstract class LabyrintheModele implements  Serializable {
         }
     }
 
+    /**
+     * Retourne la liste des coordonnées voisines valides d'une case donnée.
+     *
+     * @param ligne   la ligne de la case
+     * @param colonne la colonne de la case
+     * @return une liste de {@link Coordonnee} représentant les voisins (haut, bas, gauche, droite)
+     */
     public List<Coordonnee> voisins(int ligne, int colonne){
         List<Coordonnee> listeVoisins = new ArrayList<>();
         if(ligne > 0) listeVoisins.add(new Coordonnee(ligne -1, colonne));
@@ -136,6 +143,10 @@ public abstract class LabyrintheModele implements  Serializable {
 
     }
 
+    /**
+     * Méthode de génération de labyrinthe à implémenter par les sous-classes.
+     * Le comportement exact dépend de l'algorithme choisi (ex : parfait, prim, kruskal, etc.).
+     */
     public void genererLaby(){
         // Méthode abstraite à implémenter dans les sous-classes
     }
@@ -169,9 +180,19 @@ public abstract class LabyrintheModele implements  Serializable {
     }
 
 
+    /**
+     * Enregistre un observateur pour être notifié des changements du modèle.
+     *
+     * @param observateur l'observateur à ajouter
+     */
     public void add(JeuObservateur observateur) { this.observables.add(observateur); }
 
 
+    /**
+     * Retire un observateur de la liste des observateurs.
+     *
+     * @param observateur l'observateur à retirer
+     */
     public void remove(JeuObservateur observateur) { this.observables.remove(observateur); }
 
     /**
@@ -197,6 +218,14 @@ public abstract class LabyrintheModele implements  Serializable {
     }
 
     //Algorithme de génération de labyrinthe Parfait
+    /**
+     * Supprime le mur entre deux cases adjacentes si celui-ci existe.
+     *
+     * @param ligne1  ligne de la première case
+     * @param colonne1 colonne de la première case
+     * @param ligne2  ligne de la deuxième case
+     * @param colonne2 colonne de la deuxième case
+     */
     public void enleverMurs(int ligne1, int colonne1, int ligne2, int colonne2){
         if(estMur(ligne1, colonne1, ligne2, colonne2)){
             if(ligne1 == ligne2){
@@ -208,10 +237,26 @@ public abstract class LabyrintheModele implements  Serializable {
 
     }
 
+    /**
+     * Vérifie qu'une position (ligne, colonne) est dans les limites du labyrinthe.
+     *
+     * @param ligne   la ligne à tester
+     * @param colonne la colonne à tester
+     * @return true si la position est valide, false sinon
+     */
     private boolean positionCorrecte(int ligne, int colonne) {
         return ligne >= 0 && ligne < hauteur && colonne >= 0 && colonne < largeur;
     }
 
+    /**
+     * Indique si deux cases sont adjacentes (voisines orthogonales).
+     *
+     * @param ligne  ligne de la première case
+     * @param colonne colonne de la première case
+     * @param ligne1  ligne de la deuxième case
+     * @param colonne1 colonne de la deuxième case
+     * @return true si les cases sont adjacentes, false sinon
+     */
     private boolean adjacent(int ligne, int colonne, int ligne1, int colonne1) {
         return (ligne == ligne1 && Math.abs(colonne - colonne1) == 1)
                 || (colonne == colonne1 && Math.abs(ligne - ligne1) == 1);

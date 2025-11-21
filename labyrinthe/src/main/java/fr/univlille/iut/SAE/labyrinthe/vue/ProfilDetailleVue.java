@@ -12,17 +12,51 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
+/**
+ * Vue détaillée du profil d'un joueur dans l'application.
+ * <p>
+ * Cette classe construit une interface JavaFX affichant les informations détaillées
+ * d'un {@code Joueur} : nom, score, nombre de niveaux terminés, difficulté maximale
+ * atteinte, argent et contenu de l'inventaire. L'interface utilise une image
+ * d'arrière-plan si disponible et propose un bouton de retour vers le menu principal
+ * connecté fourni par {@code AppManager}.
+ * </p>
+ */
 public class ProfilDetailleVue {
     private Scene scene;
     private AppManager appManager;
     private Joueur joueur;
 
+    /**
+     * Construit une vue détaillée pour le profil d'un joueur.
+     *
+     * @param appManager instance d'AppManager utilisée pour la navigation et
+     *                   pour récupérer les dimensions de la fenêtre
+     * @param joueur     instance de Joueur dont le profil doit être affiché
+     */
     public ProfilDetailleVue(AppManager appManager, Joueur joueur) {
         this.appManager = appManager;
         this.joueur = joueur;
         creerInterface();
     }
 
+    /**
+     * Construit l'interface JavaFX pour la vue de profil détaillée.
+     * <p>
+     * Cette méthode initialise la hiérarchie de nœuds (VBox) et crée les éléments
+     * visuels : image d'arrière-plan (avec gestion d'erreur), labels pour le nom,
+     * les statistiques et l'inventaire, ainsi qu'un bouton de retour stylisé.
+     * Elle assigne la scène résultante au champ {@code scene} de la classe.
+     * </p>
+     * <p>
+     * Comportements importants :
+     * - Tente de charger "/images/arriere-plan1.jpg" depuis les ressources ;
+     *   si l'image ne peut pas être chargée, applique une couleur d'arrière-plan
+     *   par défaut et journalise l'exception.
+     * - Crée dynamiquement la liste des articles à partir de {@code joueur.getInventaire()}.
+     * - Associe l'action du bouton "Retour" à {@code appManager.afficherMenuPrincipalConnecte()}.
+     * </p>
+     */
     private void creerInterface() {
         VBox root = new VBox();
         root.setSpacing(20);
@@ -107,6 +141,16 @@ public class ProfilDetailleVue {
         this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
     }
 
+    /**
+     * Détermine une étiquette de difficulté lisible à partir du numéro de l'étape maximale atteinte.
+     *
+     * @param etapeMax l'étape maximale atteinte par le joueur (nombre de niveaux terminés)
+     * @return une chaîne décrivant la difficulté maximale atteinte :
+     *         "Aucune" si {@code etapeMax == 0},
+     *         "Facile" si {@code 1 <= etapeMax <= 2},
+     *         "Moyen" si {@code 3 <= etapeMax <= 4},
+     *         "Difficile" si {@code etapeMax >= 5}
+     */
     private String determinerDifficulteMax(int etapeMax) {
         if (etapeMax == 0) {
             return "Aucune";
@@ -119,6 +163,18 @@ public class ProfilDetailleVue {
         }
     }
 
+    /**
+     * Crée et retourne un bouton JavaFX pré-stylisé avec gestion des événements de survol.
+     * <p>
+     * Le bouton résultant a une taille préférée définie par {@code largeur} et {@code hauteur},
+     * un style visuel par défaut et un style alternatif appliqué lors de l'entrée/sortie de la souris.
+     * </p>
+     *
+     * @param texte   le texte affiché sur le bouton
+     * @param largeur la largeur préférée du bouton en pixels
+     * @param hauteur la hauteur préférée du bouton en pixels
+     * @return un objet {@code Button} configuré et stylisé
+     */
     private Button creerBouton(String texte, double largeur, double hauteur) {
         Button bouton = new Button(texte);
         bouton.setPrefSize(largeur, hauteur);
@@ -162,6 +218,12 @@ public class ProfilDetailleVue {
         return bouton;
     }
 
+    /**
+     * Retourne la scène JavaFX contenant l'interface de cette vue.
+     *
+     * @return la {@code Scene} représentant l'interface complète de la vue de profil,
+     *         ou {@code null} si la scène n'a pas encore été initialisée
+     */
     public Scene getScene() {
         return scene;
     }

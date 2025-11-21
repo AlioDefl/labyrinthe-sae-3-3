@@ -18,11 +18,17 @@ public class PotionVitesse implements Article, Serializable {
         this.bonusCoups = 10;
     }
 
+    /**
+     * @return le nom de la potion
+     */
     @Override
     public String getNom() {
         return nom;
     }
 
+    /**
+     * @return le prix de la potion
+     */
     @Override
     public int getPrix() {
         return prix;
@@ -31,6 +37,10 @@ public class PotionVitesse implements Article, Serializable {
     /**
      * Utilisation de la potion :
      * Ajoute des coups supplémentaires au joueur.
+     *
+     * @param joueur le joueur qui utilise la potion
+     * @param laby   le labyrinthe dans lequel la potion est utilisée
+     * @return true si l'utilisation a réussi, false sinon
      */
     @Override
     public boolean utilisation(Joueur joueur, LabyrintheModele laby) {
@@ -42,6 +52,12 @@ public class PotionVitesse implements Article, Serializable {
         return true;
     }
 
+    /**
+     * Vérifie si deux objets sont égaux.
+     *
+     * @param o l'objet à comparer
+     * @return true si les objets sont égaux, false sinon
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -50,11 +66,17 @@ public class PotionVitesse implements Article, Serializable {
         return id == that.id;
     }
 
+    /**
+     * @return le code de hachage de l'objet
+     */
     @Override
     public int hashCode() {
         return Objects.hash(id);
     }
 
+    /**
+     * @return une représentation sous forme de chaîne de caractères de la potion
+     */
     @Override
     public String toString() {
         return nom + " (id: " + id + ", prix: " + prix + ", bonus coups: " + bonusCoups + ")";
