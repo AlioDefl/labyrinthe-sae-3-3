@@ -4,107 +4,82 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-import java.util.Stack;
 
 /**
- * Représente un labyrinthe dans le jeu.
- * <p>
- * Le labyrinthe possède une grille, des murs horizontaux et verticaux,
- * une entrée, une sortie et une position de joueur. Il peut être généré
- * aléatoirement, observé par des {@link JeuObservateur} et le joueur peut s'y déplacer.
- * </p>
+ * Labyrinthe aléatoire simple :
+ * - Crée un chemin garanti de l'entrée à la sortie
+ * - Ajoute des murs selon un pourcentage
  */
 public class LabyrintheAleatoire extends LabyrintheModele implements Serializable {
 
     private int pourcentageMur;
 
-    /**
-     * Constructeur principal pour créer un labyrinthe vide avec dimensions et densité de murs.
-     *
-     * @param largeur       largeur de la grille
-     * @param hauteur       hauteur de la grille
-     * @param pourcentageMur pourcentage de murs à ajouter
-     */
     public LabyrintheAleatoire(int largeur, int hauteur, int pourcentageMur) {
         super(largeur, hauteur);
         this.pourcentageMur = pourcentageMur;
         genererLaby();
     }
 
-    /**
-     * Constructeur avec étape et niveau de défi spécifiques.
-     *
-     * @param largeur       largeur du labyrinthe
-     * @param hauteur       hauteur du labyrinthe
-     * @param pourcentageMur pourcentage de murs
-     * @param etapeActuelle numéro de l'étape actuelle
-     * @param niveauDefi    numéro du défi
-     */
     public LabyrintheAleatoire(int largeur, int hauteur, int pourcentageMur, int etapeActuelle, int niveauDefi) {
         super(largeur, hauteur, etapeActuelle, niveauDefi);
         this.pourcentageMur = pourcentageMur;
         genererLaby();
     }
 
-    /**
-     * Constructeur pour créer un labyrinthe existant à partir d'une grille donnée.
-     *
-     * @param laby    la grille de labyrinthe
-     * @param largeur largeur de la grille
-     * @param hauteur hauteur de la grille
-     */
-    public LabyrintheAleatoire(boolean[][] laby, int largeur, int hauteur) {
-        super(laby, largeur, hauteur);
-        genererLaby();
-    }
 
     @Override
     public void genererLaby() {
-        LabyrintheParfait labyParfait = new LabyrintheParfait(largeur, hauteur, 0);
-        boolean[][] murVerticaux = labyParfait.getMurVerticaux();
-        boolean[][] murHorizontaux = labyParfait.getMurHorizontaux();
+        Random r = (rand != null) ? rand : new Random();
 
+        // 1) Tout ouvert
+        for (int i = 0; i < murVerticaux.length; i++)
+            for (int j = 0; j < murVerticaux[i].length; j++)
+                murVerticaux[i][j] = false;
 
-        // --- Densité de murs ---
-        int totalMursVert = (largeur - 1) * hauteur;
-        int totalMursHori = (hauteur - 1) * largeur;
-        int totalMurs = totalMursVert + totalMursHori;
+        for (int i = 0; i < murHorizontaux.length; i++)
+            for (int j = 0; j < murHorizontaux[i].length; j++)
+                murHorizontaux[i][j] = false;
 
-        int mursCibles = (int) (totalMurs * (pourcentageMur / 100.0));
+        // 2) Générer un chemin garanti du haut-gauche à la sortie
+        List<Coordonnee> chemin = new ArrayList<>();
+        int x = 0, y = 0;
+        chemin.add(new Coordonnee(x, y));
+        while (x < hauteur - 1 || y < largeur - 1) {
+            boolean peutBas = x < hauteur - 1;
+            boolean peutDroite = y < largeur - 1;
+            if (peutBas && peutDroite) {
+                if (r.nextBoolean()) x++; else y++;
+            } else if (peutBas) {
+                x++;
+            } else {
+                y++;
+            }
+            chemin.add(new Coordonnee(x, y));
+        }
 
-        List<int[]> mursRetires = new ArrayList<>();
+        // 3) Ajouter des murs aléatoires hors du chemin
+        for (int i = 0; i < hauteur; i++) {
+            for (int j = 0; j < largeur; j++) {
+                Coordonnee c = new Coordonnee(i, j);
+                if (chemin.contains(c)) continue; // ne pas bloquer le chemin
 
-        for (int c = 0; c < largeur - 1; c++) {
-            for (int l = 0; l < hauteur; l++) {
-                if (!murVerticaux[c][l]) mursRetires.add(new int[]{0, c, l});
+                // Plus de chance d'avoir un mur : on peut créer vertical et horizontal
+                if (r.nextInt(100) < pourcentageMur) {
+                    if (j > 0 && r.nextBoolean()) murVerticaux[j - 1][i] = true;
+                    if (i > 0 && r.nextBoolean()) murHorizontaux[i - 1][j] = true;
+                }
             }
         }
 
-        for (int l = 0; l < hauteur - 1; l++) {
-            for (int c = 0; c < largeur; c++) {
-                if (!murHorizontaux[l][c]) mursRetires.add(new int[]{1, l, c});
-            }
-        }
+        // 4) Définir entrée / sortie / joueur
+        this.entree = new Coordonnee(0, 0);
+        this.positionJoueur = new Coordonnee(0, 0);
+        this.sortie = new Coordonnee(hauteur - 1, largeur - 1);
 
-        while (mursRetires.size() > mursCibles) {
-            int idx = RAND.nextInt(mursRetires.size());
-            int[] m = mursRetires.remove(idx);
-
-            if (m[0] == 0) murVerticaux[m[1]][m[2]] = true;
-            else murHorizontaux[m[1]][m[2]] = true;
-        }
+        notifyObservers();
     }
-
-
-
-
-
-
 
 
     public int getPourcentageMur() { return pourcentageMur; }
     public void setPourcentageMur(int pourcentageMur) { this.pourcentageMur = pourcentageMur; }
-
-
-
 }
