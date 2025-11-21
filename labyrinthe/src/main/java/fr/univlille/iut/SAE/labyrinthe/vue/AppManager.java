@@ -20,22 +20,30 @@ public class AppManager extends Application implements Serializable {
     private static final int WINDOW_WIDTH = 800;
     private static final int WINDOW_HEIGHT = 600;
 
+    // sauvegarde dimensions pour eviter animation fullscreen
+    private static double lastWidth = 800;
+    private static double lastHeight = 600;
+    private static double lastX = 0;
+    private static double lastY = 0;
+
     @Override
     public void start(Stage primaryStage) {
         this.primaryStage = primaryStage;
         this.joueurs = new ArrayList<>();
         this.modeDeJeu = null;
 
-        initialiserJoueursTest();
-        SoundManager.getInstance().demarrerMusique();
-        afficherMenuPrincipal();
-
         primaryStage.setTitle("Labyrinthe");
         primaryStage.setResizable(true);
         primaryStage.setMinWidth(600);
         primaryStage.setMinHeight(400);
-        primaryStage.setFullScreen(true);
+
+        initialiserJoueursTest();
+        SoundManager.getInstance().demarrerMusique();
+        afficherMenuPrincipal();
+
         primaryStage.show();
+        primaryStage.setMaximized(true);
+        saveStageDimensions();
     }
 
     public void quitterApplication() {
@@ -53,8 +61,28 @@ public class AppManager extends Application implements Serializable {
         joueurs.add(new Joueur("Emile", 1500, 2));
     }
 
+    // sauvegarde dimensions avant changement
+    private void saveStageDimensions() {
+        lastWidth = primaryStage.getWidth();
+        lastHeight = primaryStage.getHeight();
+        lastX = primaryStage.getX();
+        lastY = primaryStage.getY();
+    }
+
+    // restaure dimensions apres changement
+    private void restoreStageDimensions() {
+        primaryStage.setWidth(lastWidth);
+        primaryStage.setHeight(lastHeight);
+        if (lastX >= 0 && lastY >= 0) {
+            primaryStage.setX(lastX);
+            primaryStage.setY(lastY);
+        }
+    }
+
     public void changerScene(Scene nouvelleScene) {
+        saveStageDimensions();
         primaryStage.setScene(nouvelleScene);
+        restoreStageDimensions();
     }
 
     public void afficherMenuPrincipal() {
