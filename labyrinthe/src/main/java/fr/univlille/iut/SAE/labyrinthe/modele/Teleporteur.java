@@ -28,6 +28,10 @@ public class Teleporteur implements Article, Serializable {
         int colonneAleatoire = rand.nextInt(laby.getLargeur());
         Coordonnee coordonnee = new Coordonnee(ligneAleatoire, colonneAleatoire);
         laby.setPositionJoueur(coordonnee);
+
+        // Jouer le son de téléportation
+        SoundManager.getInstance().jouerEffet("teleport");
+
         J.retirerArticle(this);
         laby.notifyObservers();
         return true;

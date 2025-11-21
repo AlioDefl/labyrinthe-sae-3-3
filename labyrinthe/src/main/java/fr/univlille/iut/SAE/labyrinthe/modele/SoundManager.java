@@ -57,12 +57,12 @@ public class SoundManager {
             }
 
             // Charger les effets sonores (si disponibles)
-            chargerEffetSonore("victoire", "/audio/victoire.wav");
-            chargerEffetSonore("defaite", "/audio/defaite.wav");
-            chargerEffetSonore("clic", "/audio/clic.wav");
-            chargerEffetSonore("collision", "/audio/collision.wav");
-            chargerEffetSonore("teleport", "/audio/teleport.wav");
-            chargerEffetSonore("bonus", "/audio/bonus.wav");
+            chargerEffetSonore("victoire", "/audio/victoire.mp3");
+            chargerEffetSonore("defaite", "/audio/defaite.mp3");
+            chargerEffetSonore("clic", "/audio/clic.mp3");
+            chargerEffetSonore("collision", "/audio/collision.mp3");
+            chargerEffetSonore("teleport", "/audio/teleport.mp3");
+            chargerEffetSonore("bonus", "/audio/bonus.mp3");
 
         } catch (Exception e) {
             System.err.println("Erreur lors du chargement des ressources audio : " + e.getMessage());

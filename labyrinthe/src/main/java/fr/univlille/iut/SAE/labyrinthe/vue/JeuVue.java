@@ -730,6 +730,9 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
 
         // Si le joueur n'a plus de coups
         if (labyrinthe.getCoupsRestants() <= 0) {
+            // Jouer le son de défaite
+            SoundManager.getInstance().jouerEffet("defaite");
+
             labyrinthe.remove(this);
             appManager.afficherSelectionMode();
             return;
