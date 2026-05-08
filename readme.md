@@ -1,5 +1,10 @@
 # PROJET LABYRINTHE
 
+> **Projet d'équipe — SAÉ 3.3, BUT2 Informatique, IUT de Lille (2025)**
+> Réalisé par **Alex MARESCAUX**, **Aliocha DEFLOU**, **Émile CAMARD**, **Matthieu CALESSE** et **Enzo DEWAME**.
+>
+> Ce miroir GitHub est hébergé sur le compte d'Aliocha Deflou pour la mise en avant portfolio. Le dépôt source vit sur le GitLab de l'Université de Lille.
+
 ---
 
 ## Description
